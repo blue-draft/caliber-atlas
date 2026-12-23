@@ -18,6 +18,7 @@ The shotshell type is postponed until stage 6.
 - `case.profile`: `[distance from base, diameter]` points from base to mouth. Diameter, not radius. Two points at the same distance make a step (rim, extractor groove).
 - `bullet.nose.shape`: `round` (ellipse), `ogive` (arc tangent to the body), `cone`.
 - `bullet.nose.tipDiameter`: diameter of the blunted tip; 0 means a sharp nose.
+- `bullet.grooves`: optional `{ start, length, depth }` from the base, sawtooth only: deepest at the base end, rising to full diameter toward the nose. Depth is radial. They must fit on the cylindrical part.
 - `approximate`: field paths such as `bullet.length`; the allowed list is in the schema.
 - `name`, `description`: `{ uk, en }`, English is optional.
 - `sources`: at least one; use `note` to say what was taken from the source.
@@ -35,5 +36,5 @@ The shotshell type is postponed until stage 6.
 
 - `9x19-parabellum`: bullet length came from a search result; the SIG page could not be opened.
 - `30-06-springfield`: bullet length is from a hobby project; the nose was calculated for a 7-caliber ogive.
-- `springfield-1861`: the three grooves are not described or drawn yet.
+- `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.
 - `weapons`: some examples have no separate source.

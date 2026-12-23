@@ -87,8 +87,12 @@ export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
       {parts.map((part) => (
         <g key={part.kind} className={`part ${part.material}`}>
           <polygon points={outline(part.points)} />
-          {part.kind === 'case' &&
-            edges(part.points).map(([x, r], i) => <line key={i} x1={x} x2={x} y1={-r} y2={r} />)}
+          {edges(part.points)
+            // На носі кулі злами лише від наближення кривої відрізками.
+            .filter(([x]) => part.kind === 'case' || x <= fullWidthAt)
+            .map(([x, r], i) => (
+              <line key={i} x1={x} x2={x} y1={-r} y2={r} />
+            ))}
         </g>
       ))}
       <line className="axis" x1={-2} x2={length + 2} y1={0} y2={0} />

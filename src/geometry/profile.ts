@@ -64,11 +64,16 @@ export function bulletPoints(bullet: Bullet): Point[] {
         [bullet.boatTail.length, r],
       ]
     : [[0, r]]
+  const grooves = (bullet.grooves ?? []).flatMap((g): Point[] => [
+    [g.start, r],
+    [g.start, r - g.depth],
+    [Math.min(g.start + g.length, noseStart), r],
+  ])
   const nose = steps.map((s): Point => {
     const t = s * bullet.nose.length
     return [noseStart + t, noseRadius(bullet, t)]
   })
-  return [...tail, ...nose]
+  return [...tail, ...grooves, ...nose]
 }
 
 /** Залишає частину контуру правіше від x. */

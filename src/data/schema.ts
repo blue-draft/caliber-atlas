@@ -17,6 +17,7 @@ const approximable = z.enum([
   'bullet.length',
   'bullet.mass',
   'bullet.nose',
+  'bullet.grooves',
 ])
 
 const source = z.strictObject({
@@ -34,6 +35,18 @@ const bulletBase = {
 
 const roundBall = z.strictObject(bulletBase)
 
+/** Пилкоподібна канавка: найглибша з боку дна, до носа плавно виходить на повний діаметр. */
+const groove = z.strictObject({
+  /** Відстань від дна кулі. */
+  start: z.number().nonnegative(),
+  length: mm,
+  /** Глибина по радіусу. */
+  depth: mm,
+})
+
+/** Похибка додавання десяткових дробів, мм. */
+const EPSILON = 1e-6
+
 const elongatedBullet = z
   .strictObject({
     ...bulletBase,
@@ -46,6 +59,23 @@ const elongatedBullet = z
     }),
     /** Звужений хвіст; відсутній у куль із пласким дном. */
     boatTail: z.strictObject({ length: mm, endDiameter: mm }).optional(),
+    /** Канавки від дна до носа. */
+    grooves: z.array(groove).min(1).optional(),
+  })
+  .refine(
+    (b) => {
+      let free = b.boatTail?.length ?? 0
+      for (const g of b.grooves ?? []) {
+        if (g.start < free - EPSILON) return false
+        free = g.start + g.length
+      }
+      return !b.grooves || free <= b.length - b.nose.length + EPSILON
+    },
+    { message: 'Канавки мають іти від дна, не перетинатися й лежати на циліндричній частині', path: ['grooves'] },
+  )
+  .refine((b) => (b.grooves ?? []).every((g) => g.depth < b.diameter / 2), {
+    message: 'Канавка глибша за радіус кулі',
+    path: ['grooves'],
   })
   .refine((b) => b.nose.length + (b.boatTail?.length ?? 0) <= b.length, {
     message: 'Ніс і хвіст довші за всю кулю',

@@ -75,6 +75,15 @@ describe('схема відхиляє', () => {
     expect(issues(c)).toEqual(['case.profile'])
   })
 
+  it('канавки, що перетинаються або заходять на ніс', () => {
+    for (const start of [3, 9]) {
+      const c = get('springfield-1861')
+      if (!('length' in c.bullet)) throw new Error('Очікувалася видовжена куля')
+      c.bullet.grooves![start === 3 ? 1 : 2]!.start = start
+      expect(issues(c)).toEqual(['bullet.grooves'])
+    }
+  })
+
   it('дульнозарядну кулю, більшу за канал ствола', () => {
     const c = get('brown-bess')
     c.bullet.diameter = 19.5

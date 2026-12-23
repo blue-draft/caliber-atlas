@@ -23,7 +23,12 @@
       "shape": "ogive",
       "length": 16.51,
       "tipDiameter": 0
-    }
+    },
+    "grooves": [
+      { "start": 2.286, "length": 1.778, "depth": 0.9 },
+      { "start": 5.334, "length": 1.778, "depth": 0.9 },
+      { "start": 8.382, "length": 1.778, "depth": 0.9 }
+    ]
   },
   "weapons": [
     "Springfield Model 1855",
@@ -33,12 +38,12 @@
     "uk": "Куля Міньє в доопрацюванні Джеймса Бертона з арсеналу Гарперс-Феррі. Порохові гази розширювали порожнисте дно, і куля врізалася в нарізи, хоча вільно заходила в ствол під час заряджання.",
     "en": "James H. Burton's version of the Minié ball from the Harpers Ferry Armory. Powder gases expanded the hollow base into the rifling, although the bullet slid freely down the barrel when loading."
   },
-  "approximate": [],
+  "approximate": ["bullet.grooves"],
   "sources": [
     {
       "title": "New Rifle-Musket Ball, креслення 1855 р. (Harpers Ferry NHP, Cat. No. 13645)",
       "url": "https://commons.wikimedia.org/wiki/File:Minie_ball_design_harpers_ferry_burton.jpg",
-      "note": "Діаметр .5775, довжина 1.05, циліндрична частина .4 дюйма, маса 500 гранів"
+      "note": "Діаметр .5775, довжина 1.05, циліндрична частина .4 дюйма, маса 500 гранів. Канавки по .07, пояски .09 і .05 дюйма; глибину виміряно за масштабом креслення, бо підпис нечіткий."
     },
     {
       "title": "Wikipedia: Springfield Model 1861",

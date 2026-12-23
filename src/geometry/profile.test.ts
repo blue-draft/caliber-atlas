@@ -54,6 +54,11 @@ describe('форми носа', () => {
     expect((b.nose.length ** 2 + drop ** 2) / (2 * drop) / b.diameter).toBeCloseTo(7, 0)
   })
 
+  it('канавка найглибша з боку дна', () => {
+    const points = bulletPoints({ ...bullet, grooves: [{ start: 2, length: 3, depth: 1 }] })
+    expect(points.slice(0, 4)).toEqual([[0, 5], [2, 5], [2, 4], [5, 5]])
+  })
+
   it('хвіст звужується до заданого діаметра', () => {
     const points = bulletPoints({ ...bullet, boatTail: { length: 4, endDiameter: 8 } })
     expect(points.slice(0, 2)).toEqual([[0, 4], [4, 5]])
