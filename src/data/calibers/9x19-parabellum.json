@@ -1,0 +1,72 @@
+{
+  "id": "9x19-parabellum",
+  "type": "cartridge",
+  "name": {
+    "uk": "9×19 мм Parabellum",
+    "en": "9×19mm Parabellum"
+  },
+  "aliases": [
+    "9mm Luger",
+    "9×19mm NATO"
+  ],
+  "epoch": "smokeless",
+  "year": 1901,
+  "country": "DE",
+  "nominalCaliber": "9 mm",
+  "bullet": {
+    "diameter": 9.03,
+    "length": 14.86,
+    "mass": 8.04,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 10,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 9.48],
+      [0.38, 10.01],
+      [1.27, 10.01],
+      [1.27, 8.81],
+      [2.16, 8.81],
+      [2.99, 9.972],
+      [5.08, 9.931],
+      [17.78, 9.68],
+      [19.15, 9.653]
+    ]
+  },
+  "overallLength": 29.69,
+  "weapons": [
+    "Luger P08",
+    "Browning Hi-Power",
+    "Glock 17"
+  ],
+  "description": {
+    "uk": "Пістолетний набій Георга Люгера, створений на основі 7,65×21 мм Parabellum. Став найпоширенішим пістолетним набоєм у світі. Показано сучасну оболонкову кулю масою 124 грани.",
+    "en": "Georg Luger's pistol cartridge, derived from the 7.65×21mm Parabellum. It became the most widespread pistol cartridge in the world. Shown with a modern 124-grain jacketed bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "SIG Sauer: 9mm 124gr Elite Ball FMJ",
+      "url": "https://www.sigsauer.com/9mm-124gr-elite-ball-fmj.html",
+      "note": "Довжина кулі 14.859 мм, маса 124 грани"
+    },
+    {
+      "title": "Wikipedia: 9×19mm Parabellum",
+      "url": "https://en.wikipedia.org/wiki/9×19mm_Parabellum",
+      "note": "Рік та історія"
+    }
+  ]
+}

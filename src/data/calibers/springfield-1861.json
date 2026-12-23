@@ -1,0 +1,49 @@
+{
+  "id": "springfield-1861",
+  "type": "minie",
+  "name": {
+    "uk": "Куля Міньє .58 Springfield",
+    "en": ".58 Springfield Minié ball"
+  },
+  "aliases": [
+    "Burton ball",
+    ".58 Minié"
+  ],
+  "epoch": "percussion",
+  "year": 1855,
+  "country": "US",
+  "nominalCaliber": ".58",
+  "boreDiameter": 14.73,
+  "bullet": {
+    "diameter": 14.67,
+    "length": 26.67,
+    "mass": 32.4,
+    "material": "lead",
+    "nose": {
+      "shape": "ogive",
+      "length": 16.51,
+      "tipDiameter": 0
+    }
+  },
+  "weapons": [
+    "Springfield Model 1855",
+    "Springfield Model 1861"
+  ],
+  "description": {
+    "uk": "Куля Міньє в доопрацюванні Джеймса Бертона з арсеналу Гарперс-Феррі. Порохові гази розширювали порожнисте дно, і куля врізалася в нарізи, хоча вільно заходила в ствол під час заряджання.",
+    "en": "James H. Burton's version of the Minié ball from the Harpers Ferry Armory. Powder gases expanded the hollow base into the rifling, although the bullet slid freely down the barrel when loading."
+  },
+  "approximate": [],
+  "sources": [
+    {
+      "title": "New Rifle-Musket Ball, креслення 1855 р. (Harpers Ferry NHP, Cat. No. 13645)",
+      "url": "https://commons.wikimedia.org/wiki/File:Minie_ball_design_harpers_ferry_burton.jpg",
+      "note": "Діаметр .5775, довжина 1.05, циліндрична частина .4 дюйма, маса 500 гранів"
+    },
+    {
+      "title": "Wikipedia: Springfield Model 1861",
+      "url": "https://en.wikipedia.org/wiki/Springfield_Model_1861",
+      "note": "Канал ствола .58"
+    }
+  ]
+}

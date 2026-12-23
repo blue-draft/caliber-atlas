@@ -1,0 +1,68 @@
+{
+  "id": "45-70-government",
+  "type": "cartridge",
+  "name": {
+    "uk": ".45-70 Government",
+    "en": ".45-70 Government"
+  },
+  "aliases": [
+    "11.6×53mmR",
+    ".45-70 Springfield"
+  ],
+  "epoch": "early-metallic",
+  "year": 1873,
+  "country": "US",
+  "nominalCaliber": ".45",
+  "bullet": {
+    "diameter": 11.63,
+    "length": 26.47,
+    "mass": 26.24,
+    "material": "lead",
+    "nose": {
+      "shape": "round",
+      "length": 11.3,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 14.91],
+      [0.38, 15.44],
+      [1.78, 15.44],
+      [1.78, 12.841],
+      [5.08, 12.799],
+      [50.8, 12.225],
+      [53.47, 12.192]
+    ]
+  },
+  "overallLength": 64.77,
+  "weapons": [
+    "Springfield Model 1873"
+  ],
+  "description": {
+    "uk": "Фланцевий набій армії США для гвинтівки Springfield 1873 року. Назва означає калібр .45 і 70 гранів димного пороху; початкова куля важила 405 гранів.",
+    "en": "Rimmed US Army cartridge for the Springfield Model 1873. The name stands for .45 caliber and 70 grains of black powder; the original bullet weighed 405 grains."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
+      "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Buffalo Arms: Lyman #457124",
+      "url": "https://www.buffaloarms.com/458-385-grn-rn-lyman-1-cav-lym2640124.html",
+      "note": "Довжина кулі 1.042 дюйма: сучасний аналог початкової кулі"
+    },
+    {
+      "title": "Wikipedia: .45-70",
+      "url": "https://en.wikipedia.org/wiki/.45-70",
+      "note": "Рік, маса кулі, історія"
+    }
+  ]
+}

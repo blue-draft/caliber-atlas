@@ -1,0 +1,47 @@
+{
+  "id": "brown-bess",
+  "type": "round-ball",
+  "name": {
+    "uk": "Куля мушкета Brown Bess",
+    "en": "Brown Bess musket ball"
+  },
+  "aliases": [
+    "Land Pattern Musket",
+    ".75 Brown Bess"
+  ],
+  "epoch": "flintlock",
+  "year": 1722,
+  "country": "GB",
+  "nominalCaliber": ".75",
+  "boreDiameter": 19.05,
+  "bullet": {
+    "diameter": 17.53,
+    "mass": 32,
+    "material": "lead"
+  },
+  "weapons": [
+    "Long Land Pattern",
+    "Short Land Pattern",
+    "India Pattern"
+  ],
+  "description": {
+    "uk": "Кругла свинцева куля основного британського гладкоствольного мушкета. Її робили помітно меншою за канал ствола, щоб швидко заряджати навіть забруднену нагаром зброю.",
+    "en": "Round lead ball of the standard British smoothbore musket. It was made noticeably smaller than the bore so that even a fouled barrel could be loaded quickly."
+  },
+  "approximate": [
+    "bullet.diameter",
+    "bullet.mass"
+  ],
+  "sources": [
+    {
+      "title": "American Battlefield Trust: A Glossary of Small Arms Across Three Wars",
+      "url": "https://www.battlefields.org/learn/articles/glossary-small-arms-across-three-wars",
+      "note": "Канал .75, куля .69. Масу обчислено як масу свинцевої кулі цього діаметра."
+    },
+    {
+      "title": "Wikipedia: Brown Bess",
+      "url": "https://en.wikipedia.org/wiki/Brown_Bess",
+      "note": "Рік і варіанти мушкета"
+    }
+  ]
+}

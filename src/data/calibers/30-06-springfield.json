@@ -1,0 +1,74 @@
+{
+  "id": "30-06-springfield",
+  "type": "cartridge",
+  "name": {
+    "uk": ".30-06 Springfield",
+    "en": ".30-06 Springfield"
+  },
+  "aliases": [
+    "7.62×63mm",
+    ".30 M2 Ball"
+  ],
+  "epoch": "smokeless",
+  "year": 1906,
+  "country": "US",
+  "nominalCaliber": ".30",
+  "bullet": {
+    "diameter": 7.85,
+    "length": 27.7,
+    "mass": 9.72,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 19,
+      "tipDiameter": 1
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 11.48],
+      [0.38, 12.01],
+      [1.24, 12.01],
+      [1.24, 10.39],
+      [2.08, 10.39],
+      [3.16, 11.965],
+      [5.08, 11.933],
+      [46.99, 11.242],
+      [49.478, 11.201],
+      [53.558, 8.628],
+      [63.35, 8.628]
+    ]
+  },
+  "overallLength": 84.84,
+  "weapons": [
+    "Springfield M1903",
+    "M1 Garand",
+    "Browning M1919"
+  ],
+  "description": {
+    "uk": "Основний гвинтівковий і кулеметний набій армії США в обох світових війнах; «06» означає 1906 рік. Показано кулю типу M2 Ball масою 150 гранів із пласким дном.",
+    "en": "Main US Army rifle and machine-gun cartridge of both world wars; \"06\" stands for 1906. Shown with the 150-grain flat-base M2 Ball bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
+      "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Ballistic Flight Simulation: параметри .30 M2 Ball",
+      "url": "https://github.com/CJimRuiz/Ballistic-Flight-Simulation",
+      "note": "Довжина кулі 27.7 мм. Довжину носа обчислено для оживала радіусом 7 калібрів, бо вказані там 14 мм цьому радіусу не відповідають."
+    },
+    {
+      "title": "Wikipedia: .30-06 Springfield",
+      "url": "https://en.wikipedia.org/wiki/.30-06_Springfield",
+      "note": "Рік, маса кулі, історія"
+    }
+  ]
+}
