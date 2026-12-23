@@ -19,6 +19,14 @@
     "mass": 32,
     "material": "lead"
   },
+  "service": {
+    "from": 1722,
+    "to": 1836,
+    "where": {
+      "uk": "британська армія",
+      "en": "British Army"
+    }
+  },
   "weapons": [
     "Long Land Pattern",
     "Short Land Pattern",
@@ -41,7 +49,7 @@
     {
       "title": "Wikipedia: Brown Bess",
       "url": "https://en.wikipedia.org/wiki/Brown_Bess",
-      "note": "Рік і варіанти мушкета"
+      "note": "Роки служби й варіанти мушкета"
     }
   ]
 }

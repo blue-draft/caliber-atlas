@@ -116,6 +116,11 @@ export function buildProfile(caliber: Caliber): Profile {
   }
 }
 
+/** Останнє місце, де куля має повний діаметр: далі починається ніс. */
+export function noseStartOf({ bullet }: Caliber, { length }: Profile): number {
+  return 'length' in bullet ? length - bullet.nose.length : length / 2
+}
+
 /** Об'єм тіла обертання, мм³. */
 export function volume(points: Point[]): number {
   return points.slice(1).reduce((sum, [x1, r1], i) => {

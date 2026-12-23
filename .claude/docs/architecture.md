@@ -5,8 +5,13 @@ src/data/calibers/*.json   → records
 src/data/schema.ts         → Zod schema and the Caliber type
 src/data/index.ts          → loading and validation, exports calibers
 src/geometry/profile.ts    → dimensions → profile
-src/components/Drawing.tsx → profile → SVG (Drawing, Ruler, DrawingDefs)
-src/App.tsx                → temporary page until stage 3
+src/search.ts              → search (pure function)
+src/labels.ts              → Ukrainian names of epochs and types
+src/components/Shape.tsx   → profile → SVG outline, shared by the two below
+src/components/Timeline.tsx → year axis with a silhouette and service bar per caliber
+src/components/Drawing.tsx → horizontal drawing with dimensions
+src/components/CaliberDialog.tsx → modal with the drawing, opened by clicking an item
+src/App.tsx                → main screen and its state
 ```
 
 ## Profile
@@ -20,8 +25,16 @@ src/App.tsx                → temporary page until stage 3
 
 ## Drawings
 
-- `viewBox` is in millimetres. The scale is shared as long as every `Drawing` and `Ruler` has the same `span` and on-screen width.
+- `viewBox` is in millimetres. The scale is shared as long as every `Drawing` has the same `span` and on-screen width.
 - `span` is the length of the longest item. `LEFT` and `RIGHT` margins are the same for all.
 - `DrawingDefs` (arrowheads) is rendered once per page.
 - Approximate dimensions get a "≈" based on the `approximate` field.
 - Material colors are CSS classes named after the material in `src/styles.css`, with light and dark themes. A new material needs a class.
+
+## Timeline
+
+- Horizontal axis is years, from the earliest `service.from` rounded down to 50, to the current year. Search does not change the range.
+- One row per caliber, grouped by epoch. The silhouette starts at `service.from`; the bar spans the service period and ends with an arrow when `service.to` is `null`.
+- From the middle of the axis on, the label moves to the left of the silhouette. A silhouette that would cross the right edge is shifted back to fit; the bar stays exact.
+- All silhouettes share `PX_PER_MM`. The bullet type is shown in parentheses after the name; there are no epoch or type filters.
+- Search normalizes spelling (`×`/`x`/Cyrillic `х`, `,`/`.`, `мм`/`mm`); every word of the query must match some field.

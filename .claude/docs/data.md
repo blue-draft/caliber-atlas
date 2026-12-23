@@ -15,6 +15,7 @@ The shotshell type is postponed until stage 6.
 ## Fields that are easy to get wrong
 
 - `year`: when the bullet or cartridge appeared, not the weapon (Springfield 1861 has 1855).
+- `service`: main military service period and `where`; `to: null` means still in use. It cannot start before `year`.
 - `case.profile`: `[distance from base, diameter]` points from base to mouth. Diameter, not radius. Two points at the same distance make a step (rim, extractor groove).
 - `bullet.nose.shape`: `round` (ellipse), `ogive` (arc tangent to the body), `cone`.
 - `bullet.nose.tipDiameter`: diameter of the blunted tip; 0 means a sharp nose.

@@ -84,6 +84,12 @@ describe('схема відхиляє', () => {
     }
   })
 
+  it('службу, що почалася до появи або закінчилася до початку', () => {
+    const c = cartridge()
+    expect(issues({ ...c, service: { ...c.service, from: c.year - 1 } })).toEqual(['service.from'])
+    expect(issues({ ...c, service: { ...c.service, to: c.service.from - 1 } })).toEqual(['service'])
+  })
+
   it('дульнозарядну кулю, більшу за канал ствола', () => {
     const c = get('brown-bess')
     c.bullet.diameter = 19.5

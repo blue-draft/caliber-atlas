@@ -37,6 +37,14 @@
     ]
   },
   "overallLength": 64.77,
+  "service": {
+    "from": 1873,
+    "to": 1897,
+    "where": {
+      "uk": "армія, флот і Національна гвардія США",
+      "en": "US Army, Navy and National Guard"
+    }
+  },
   "weapons": [
     "Springfield Model 1873"
   ],
@@ -62,7 +70,7 @@
     {
       "title": "Wikipedia: .45-70",
       "url": "https://en.wikipedia.org/wiki/.45-70",
-      "note": "Рік, маса кулі, історія"
+      "note": "Рік, маса кулі, історія; в армії до 1892–1893, у флоті й Національній гвардії до 1897"
     }
   ]
 }

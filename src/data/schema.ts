@@ -10,6 +10,7 @@ export const epochs = ['flintlock', 'percussion', 'early-metallic', 'smokeless',
 /** Поля, які можна позначити як приблизні. */
 const approximable = z.enum([
   'year',
+  'service',
   'boreDiameter',
   'overallLength',
   'case.profile',
@@ -116,6 +117,10 @@ const common = {
   country: z.string().regex(/^[A-Z]{2}$/),
   /** Номінальний калібр, як його називають; не дорівнює діаметру кулі. */
   nominalCaliber: z.string().min(1),
+  /** Основний період військового використання; `to: null` означає «дотепер». */
+  service: z
+    .strictObject({ from: z.number().int(), to: z.number().int().nullable(), where: text })
+    .refine((s) => s.to === null || s.to >= s.from, 'Кінець служби раніше за початок'),
   weapons: z.array(z.string().min(1)).min(1),
   description: text,
   approximate: z.array(approximable),
@@ -148,6 +153,8 @@ export const caliberSchema = z
   .discriminatedUnion('type', [roundBallCaliber, minieCaliber, cartridgeCaliber])
   .superRefine((c, ctx) => {
     const fail = (path: string[], message: string) => ctx.addIssue({ code: 'custom', path, message })
+
+    if (c.service.from < c.year) fail(['service', 'from'], 'Служба почалася раніше за появу')
 
     if (c.type !== 'cartridge') {
       if (c.bullet.diameter >= c.boreDiameter)

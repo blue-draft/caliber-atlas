@@ -41,6 +41,14 @@
     ]
   },
   "overallLength": 84.84,
+  "service": {
+    "from": 1906,
+    "to": 1978,
+    "where": {
+      "uk": "армія США",
+      "en": "US Army"
+    }
+  },
   "weapons": [
     "Springfield M1903",
     "M1 Garand",
@@ -51,6 +59,7 @@
     "en": "Main US Army rifle and machine-gun cartridge of both world wars; \"06\" stands for 1906. Shown with the 150-grain flat-base M2 Ball bullet."
   },
   "approximate": [
+    "service",
     "bullet.length",
     "bullet.nose"
   ],
@@ -68,7 +77,7 @@
     {
       "title": "Wikipedia: .30-06 Springfield",
       "url": "https://en.wikipedia.org/wiki/.30-06_Springfield",
-      "note": "Рік, маса кулі, історія"
+      "note": "Рік, маса кулі, історія; кінець служби вказано як «кінець 1970-х»"
     }
   ]
 }

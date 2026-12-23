@@ -39,6 +39,14 @@
     ]
   },
   "overallLength": 29.69,
+  "service": {
+    "from": 1904,
+    "to": null,
+    "where": {
+      "uk": "німецький флот, згодом армії й поліція багатьох країн",
+      "en": "German Navy, later armies and police of many countries"
+    }
+  },
   "weapons": [
     "Luger P08",
     "Browning Hi-Power",
@@ -66,7 +74,7 @@
     {
       "title": "Wikipedia: 9×19mm Parabellum",
       "url": "https://en.wikipedia.org/wiki/9×19mm_Parabellum",
-      "note": "Рік та історія"
+      "note": "Рік, історія, прийняття на озброєння"
     }
   ]
 }

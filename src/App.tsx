@@ -1,25 +1,59 @@
-import { Drawing, DrawingDefs, Ruler } from './components/Drawing'
+import { useState } from 'react'
+import { CaliberDialog } from './components/CaliberDialog'
+import { DrawingDefs } from './components/Drawing'
+import { PX_PER_MM, Timeline } from './components/Timeline'
 import { calibers } from './data'
 import { buildProfile } from './geometry/profile'
+import { searchCalibers } from './search'
 
 const span = Math.max(...calibers.map((c) => buildProfile(c).length))
 
-// Проста сторінка для перевірки креслень; головний екран з'явиться на етапі 3.
+/** Шкала не залежить від пошуку, щоб роки лишалися на місці. */
+const range = {
+  from: Math.floor(Math.min(...calibers.map((c) => c.service.from)) / 50) * 50,
+  to: new Date().getFullYear(),
+}
+
 export function App() {
+  const [query, setQuery] = useState('')
+  const [selectedId, setSelectedId] = useState<string>()
+
+  const visible = searchCalibers(calibers, query)
+  const selected = calibers.find((c) => c.id === selectedId)
+
   return (
     <main>
-      <h1>Caliber Atlas</h1>
-      <p className="note">Усі креслення в одному масштабі, розміри в міліметрах.</p>
       <DrawingDefs />
-      <Ruler span={span} />
-      {calibers.map((c) => (
-        <section key={c.id}>
-          <h2>
-            {c.name.uk} <small>{c.year}</small>
-          </h2>
-          <Drawing caliber={c} span={span} />
-        </section>
-      ))}
+      <h1>Caliber Atlas</h1>
+      <div className="toolbar">
+        <input
+          type="search"
+          aria-label="Пошук"
+          placeholder="Калібр, зброя, армія або рік"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <span role="status">
+          Показано {visible.length} з {calibers.length}
+        </span>
+        <span className="scale-bar">
+          <i style={{ width: 10 * PX_PER_MM }} /> 10 мм, масштаб однаковий
+        </span>
+      </div>
+
+      {visible.length > 0 ? (
+        <Timeline calibers={visible} range={range} onSelect={setSelectedId} />
+      ) : (
+        <div className="empty">
+          <p>Нічого не знайдено.</p>
+          <button type="button" onClick={() => setQuery('')}>
+            Очистити пошук
+          </button>
+        </div>
+      )}
+      {selected && (
+        <CaliberDialog caliber={selected} span={span} onClose={() => setSelectedId(undefined)} />
+      )}
     </main>
   )
 }

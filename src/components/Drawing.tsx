@@ -1,31 +1,14 @@
 import type { Caliber } from '../data/schema'
-import { buildProfile, type Point } from '../geometry/profile'
+import { buildProfile, noseStartOf } from '../geometry/profile'
+import { Shape } from './Shape'
 
-/** Поля навколо виробу для розмірних ліній, мм. Однакові для всіх, щоб збігався масштаб. */
+/** Поля навколо виробу для розмірних ліній, мм. */
 const LEFT = 20
 const RIGHT = 20
 const TOP = 3
 const ROW = 5
 
 const format = (n: number) => n.toLocaleString('uk', { maximumFractionDigits: 2 })
-
-/** Замкнений симетричний контур. */
-const outline = (points: Point[]) =>
-  [...points, ...points.toReversed().map(([x, r]): Point => [x, -r])]
-    .map(([x, y]) => `${x},${y}`)
-    .join(' ')
-
-/** Точки, де контур ламається: на кресленні там видно ребро. */
-function edges(points: Point[]): Point[] {
-  return points.filter((p, i) => {
-    const before = points[i - 1]
-    const after = points[i + 1]
-    if (!before || !after) return false
-    const turn =
-      Math.atan2(after[1] - p[1], after[0] - p[0]) - Math.atan2(p[1] - before[1], p[0] - before[0])
-    return Math.abs(turn) > 0.14
-  })
-}
 
 function LengthDimension(props: { to: number; y: number; from: number; label: string }) {
   const { to, y, from, label } = props
@@ -57,7 +40,8 @@ function DiameterDimension(props: { x: number; from: number; diameter: number; l
 
 /** Креслення в мм. Масштаб однаковий для всіх, доки однакові `span` і ширина на екрані. */
 export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
-  const { length, maxDiameter, parts } = buildProfile(caliber)
+  const profile = buildProfile(caliber)
+  const { length, maxDiameter } = profile
   const { bullet, approximate } = caliber
   const half = maxDiameter / 2
   const approx = (field: Caliber['approximate'][number]) => (approximate.includes(field) ? '≈ ' : '')
@@ -73,8 +57,7 @@ export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
     lengths.push({ to: length, label: approx('bullet.length') + format(length) })
   }
 
-  // Останнє місце, де куля має повний діаметр.
-  const fullWidthAt = 'length' in bullet ? length - bullet.nose.length : length / 2
+  const noseStart = noseStartOf(caliber, profile)
   const height = TOP * 2 + maxDiameter + lengths.length * ROW
 
   return (
@@ -84,17 +67,7 @@ export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
       role="img"
       aria-label={`Креслення: ${caliber.name.uk}`}
     >
-      {parts.map((part) => (
-        <g key={part.kind} className={`part ${part.material}`}>
-          <polygon points={outline(part.points)} />
-          {edges(part.points)
-            // На носі кулі злами лише від наближення кривої відрізками.
-            .filter(([x]) => part.kind === 'case' || x <= fullWidthAt)
-            .map(([x, r], i) => (
-              <line key={i} x1={x} x2={x} y1={-r} y2={r} />
-            ))}
-        </g>
-      ))}
+      <Shape profile={profile} noseStart={noseStart} />
       <line className="axis" x1={-2} x2={length + 2} y1={0} y2={0} />
       {lengths.map((d, i) => (
         <LengthDimension key={d.to} {...d} from={half + 0.8} y={half + (i + 1) * ROW} />
@@ -109,30 +82,10 @@ export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
       )}
       <DiameterDimension
         x={length + 4}
-        from={fullWidthAt}
+        from={noseStart}
         diameter={bullet.diameter}
         label={`${approx('bullet.diameter')}⌀ ${format(bullet.diameter)}`}
       />
-    </svg>
-  )
-}
-
-/** Лінійка в тому самому масштабі, що й креслення. */
-export function Ruler({ span }: { span: number }) {
-  const marks = Array.from({ length: Math.floor(span / 10) + 1 }, (_, i) => i * 10)
-  return (
-    <svg className="drawing" viewBox={`${-LEFT} -5 ${LEFT + span + RIGHT} 6`} aria-hidden="true">
-      <g className="dimension">
-        <path d={`M0 0H${marks.at(-1)}${marks.map((x) => `M${x} 0V-1.5`).join('')}`} />
-        {marks.map((x) => (
-          <text key={x} x={x} y={-2.3} textAnchor="middle">
-            {x}
-          </text>
-        ))}
-        <text x={marks.at(-1)! + 4} y={-2.3}>
-          мм
-        </text>
-      </g>
     </svg>
   )
 }
