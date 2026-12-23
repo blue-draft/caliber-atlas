@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest'
+import { calibers } from '../data'
+import { buildProfile, bulletPoints, volume } from './profile'
+
+const get = (id: string) => calibers.find((c) => c.id === id)!
+const bullet = {
+  diameter: 10,
+  length: 30,
+  mass: 10,
+  material: 'lead' as const,
+  nose: { shape: 'ogive' as const, length: 20, tipDiameter: 2 },
+}
+
+describe.each(calibers.map((c) => [c.id, c] as const))('профіль %s', (_, c) => {
+  const profile = buildProfile(c)
+
+  it('неперервний за довжиною, від дна до вершини', () => {
+    const xs = profile.parts.flatMap((p) => p.points.map((point) => point[0]))
+    expect(xs[0]).toBe(0)
+    expect(xs.at(-1)).toBeCloseTo(profile.length, 6)
+    expect(xs).toEqual([...xs].sort((a, b) => a - b))
+  })
+
+  it('має скінченні невід’ємні радіуси й не ширший за заявлене', () => {
+    for (const [, r] of profile.parts.flatMap((p) => p.points)) {
+      expect(r).toBeGreaterThanOrEqual(0)
+      expect(r).toBeLessThanOrEqual(profile.maxDiameter / 2 + 1e-9)
+    }
+  })
+
+  it('куля зберігає справжній діаметр і узгоджується зі своєю масою', () => {
+    const points = bulletPoints(c.bullet)
+    expect(2 * Math.max(...points.map((p) => p[1]))).toBeCloseTo(c.bullet.diameter, 6)
+    // Густина за зовнішнім об'ємом: свинець 11.34, менше через оболонку, канавки, порожнисте дно.
+    const density = (c.bullet.mass / volume(points)) * 1000
+    expect(density).toBeGreaterThan(9.3)
+    expect(density).toBeLessThan(11.6)
+  })
+})
+
+describe('форми носа', () => {
+  it('закінчуються заданим притупленням', () => {
+    for (const shape of ['ogive', 'round', 'cone'] as const) {
+      const [x, r] = bulletPoints({ ...bullet, nose: { ...bullet.nose, shape } }).at(-1)!
+      expect(x).toBeCloseTo(30)
+      expect(r).toBeCloseTo(1)
+    }
+  })
+
+  it('оживал .30-06 має радіус близько 7 калібрів', () => {
+    const b = get('30-06-springfield').bullet
+    if (!('nose' in b)) throw new Error('Очікувалася видовжена куля')
+    const drop = (b.diameter - b.nose.tipDiameter) / 2
+    expect((b.nose.length ** 2 + drop ** 2) / (2 * drop) / b.diameter).toBeCloseTo(7, 0)
+  })
+
+  it('хвіст звужується до заданого діаметра', () => {
+    const points = bulletPoints({ ...bullet, boatTail: { length: 4, endDiameter: 8 } })
+    expect(points.slice(0, 2)).toEqual([[0, 4], [4, 5]])
+  })
+})
+
+it('об’єм кулі збігається з формулою', () => {
+  const points = bulletPoints(get('brown-bess').bullet)
+  expect(volume(points) / ((Math.PI / 6) * 17.53 ** 3)).toBeCloseTo(1, 2)
+})

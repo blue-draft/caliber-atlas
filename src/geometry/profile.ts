@@ -1,0 +1,120 @@
+import type { Caliber } from '../data/schema'
+
+/** Точка профілю: [відстань уздовж осі, радіус], мм. */
+export type Point = readonly [x: number, r: number]
+
+export interface ProfilePart {
+  kind: 'case' | 'bullet'
+  material: string
+  /** Зовнішній контур від дна до вершини; x не спадає. */
+  points: Point[]
+}
+
+export interface Profile {
+  length: number
+  maxDiameter: number
+  parts: ProfilePart[]
+}
+
+type Bullet = Caliber['bullet']
+type ElongatedBullet = Extract<Bullet, { length: number }>
+
+const CURVE_STEPS = 48
+
+/** Параметр 0..1 з густішими точками біля вершини, де кривина найбільша. */
+const steps = Array.from({ length: CURVE_STEPS + 1 }, (_, i) =>
+  Math.sin((i / CURVE_STEPS) * (Math.PI / 2)),
+)
+
+function ballPoints(diameter: number): Point[] {
+  const r = diameter / 2
+  return Array.from({ length: CURVE_STEPS * 2 + 1 }, (_, i) => {
+    const angle = (i / (CURVE_STEPS * 2)) * Math.PI
+    return [r - r * Math.cos(angle), r * Math.sin(angle)]
+  })
+}
+
+/** Радіус носа на відстані t від його початку. */
+function noseRadius(bullet: ElongatedBullet, t: number): number {
+  const { shape, length, tipDiameter } = bullet.nose
+  const base = bullet.diameter / 2
+  const tip = tipDiameter / 2
+  const drop = base - tip
+  switch (shape) {
+    case 'cone':
+      return base - drop * (t / length)
+    case 'round':
+      return tip + drop * Math.sqrt(Math.max(0, 1 - (t / length) ** 2))
+    case 'ogive': {
+      // Дуга кола, дотична до циліндричної частини, що проходить через вершину.
+      const arc = (length ** 2 + drop ** 2) / (2 * drop)
+      return base - arc + Math.sqrt(Math.max(0, arc ** 2 - t ** 2))
+    }
+  }
+}
+
+export function bulletPoints(bullet: Bullet): Point[] {
+  if (!('length' in bullet)) return ballPoints(bullet.diameter)
+
+  const r = bullet.diameter / 2
+  const noseStart = bullet.length - bullet.nose.length
+  const tail: Point[] = bullet.boatTail
+    ? [
+        [0, bullet.boatTail.endDiameter / 2],
+        [bullet.boatTail.length, r],
+      ]
+    : [[0, r]]
+  const nose = steps.map((s): Point => {
+    const t = s * bullet.nose.length
+    return [noseStart + t, noseRadius(bullet, t)]
+  })
+  return [...tail, ...nose]
+}
+
+/** Залишає частину контуру правіше від x. */
+function clipFrom(points: Point[], x: number): Point[] {
+  const next = points.findIndex((p) => p[0] > x)
+  if (next <= 0) return points
+  const [x0, r0] = points[next - 1]!
+  const [x1, r1] = points[next]!
+  return [[x, r0 + ((r1 - r0) * (x - x0)) / (x1 - x0)], ...points.slice(next)]
+}
+
+/** Зовнішній профіль: спільна основа для 2D-креслення та 3D-моделі. */
+export function buildProfile(caliber: Caliber): Profile {
+  const { bullet } = caliber
+  const whole = bulletPoints(bullet)
+  const bulletLength = whole.at(-1)![0]
+
+  if (caliber.type !== 'cartridge') {
+    return {
+      length: bulletLength,
+      maxDiameter: bullet.diameter,
+      parts: [{ kind: 'bullet', material: bullet.material, points: whole }],
+    }
+  }
+
+  const casePoints = caliber.case.profile.map(([x, d]): Point => [x, d / 2])
+  const mouth = casePoints.at(-1)![0]
+  const offset = caliber.overallLength - bulletLength
+  return {
+    length: caliber.overallLength,
+    maxDiameter: 2 * Math.max(...casePoints.map((p) => p[1])),
+    parts: [
+      { kind: 'case', material: caliber.case.material, points: casePoints },
+      {
+        kind: 'bullet',
+        material: bullet.material,
+        points: clipFrom(whole.map(([x, r]): Point => [x + offset, r]), mouth),
+      },
+    ],
+  }
+}
+
+/** Об'єм тіла обертання, мм³. */
+export function volume(points: Point[]): number {
+  return points.slice(1).reduce((sum, [x1, r1], i) => {
+    const [x0, r0] = points[i]!
+    return sum + (Math.PI / 3) * (x1 - x0) * (r0 ** 2 + r0 * r1 + r1 ** 2)
+  }, 0)
+}

@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f5f0, #17191c);
+  --ink: light-dark(#23262a, #e6e3dc);
+  --muted: light-dark(#666a70, #a0a4aa);
+  --brass: light-dark(#d9b45b, #b8923e);
+  --copper: light-dark(#c98258, #ad6a44);
+  --lead: light-dark(#a3a9b0, #7c838b);
+  --steel: light-dark(#bcc2c8, #929aa2);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  margin: 0;
+}
+
+h2 {
+  margin: 24px 0 4px;
+  font-size: 1.1rem;
+}
+
+small,
+.note {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+}
+
+.part {
+  stroke: var(--ink);
+  stroke-width: 0.2;
+  stroke-linejoin: round;
+}
+
+.part line {
+  stroke-width: 0.12;
+}
+
+.brass { fill: var(--brass); }
+.copper,
+.copper-jacketed { fill: var(--copper); }
+.lead { fill: var(--lead); }
+.steel,
+.steel-jacketed { fill: var(--steel); }
+
+.axis {
+  stroke: var(--ink);
+  stroke-width: 0.1;
+  stroke-dasharray: 3 0.8 0.6 0.8;
+}
+
+.dimension {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.12;
+}
+
+.dimension text {
+  fill: var(--ink);
+  stroke: none;
+  font-size: 2.6px;
+}
+
+.extension {
+  stroke-width: 0.08;
+}
+
+.arrow {
+  fill: var(--muted);
+}
