@@ -1,28 +1,28 @@
 # Caliber Atlas
 
-Інтерактивний атлас куль і набоїв. Набій описано розмірами в JSON, з них код будує один профіль, а з профілю 2D-креслення (SVG) і пізніше 3D. Статичний сайт: Vite, React, TypeScript, Zod, Vitest.
+Interactive atlas of bullets and cartridges. Each caliber is described by dimensions in JSON; the code builds one profile from them, and the profile produces the 2D drawing (SVG) and later the 3D model. Static site: Vite, React, TypeScript, Zod, Vitest.
 
-**Стан:** етапи 1 (дані) і 2 (геометрія, SVG) готові. Далі етап 3: головний екран і 18 калібрів. Після завершення етапу онови цей рядок.
+**Status:** stages 1 (data) and 2 (geometry, SVG) are done. Next is stage 3: main screen and 18 calibers. Update this line when a stage is finished.
 
-## Команди
+## Commands
 
-- `npm run dev`: сайт локально
-- `npm test`: тести
-- `npm run build`: перевірка типів і збірка
+- `npm run dev`: run the site locally
+- `npm test`: run tests
+- `npm run build`: type check and build
 
-## Правила
+## Rules
 
-- Повідомлення комітів пишемо **англійською**. З користувачем спілкуємося українською.
-- Розміри в міліметрах, маса в грамах. Розмірів не вигадуємо: кожен запис має джерело, неточне позначаємо в `approximate`.
-- Номінальний калібр і справжній діаметр кулі це різні поля.
-- Лише історія та зовнішня форма: без розрізів, внутрішньої будови, рецептів спорядження й виготовлення.
-- Перед комітом мають проходити `npm test` і `npm run build`.
+- Write commit messages, this file and `.claude/docs/` in **English**. Talk to the user in Ukrainian.
+- Dimensions are in millimetres, mass in grams. Never invent dimensions: every record has a source, and uncertain values are listed in `approximate`.
+- Nominal caliber and actual bullet diameter are separate fields.
+- History and external shape only: no cutaways, internal structure, loading recipes or manufacturing instructions.
+- `npm test` and `npm run build` must pass before a commit.
 
-## Детальніше (читай лише те, що потрібно для задачі)
+## Details (read only what the task needs)
 
-| Задача | Файл |
+| Task | File |
 |---|---|
-| Додати або виправити калібр, знайти розміри | `.claude/docs/data.md` |
-| Змінити профіль, креслення, структуру коду, 3D | `.claude/docs/architecture.md` |
-| Тести, перевірка в браузері, git | `.claude/docs/workflow.md` |
-| Етапи, список калібрів, межі проєкту | `PLAN.md` |
+| Add or fix a caliber, find dimensions | `.claude/docs/data.md` |
+| Change the profile, drawings, code structure, 3D | `.claude/docs/architecture.md` |
+| Tests, browser check, git | `.claude/docs/workflow.md` |
+| Stages, caliber list, project scope (in Ukrainian) | `PLAN.md` |

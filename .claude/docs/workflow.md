@@ -1,19 +1,19 @@
-# Робочий процес
+# Workflow
 
-## Перевірка
+## Checks
 
-- `npm test` і `npm run build` незалежні, їх можна запускати одночасно.
-- Тести: `src/data/schema.test.ts` (що схема приймає й відхиляє), `src/geometry/profile.test.ts` (профіль кожного запису, маса, форми носа).
-- Зміни в кресленнях перевіряти очима: `npm run build`, `npx vite preview`, знімок екрана. Тести не бачать зламаного вигляду.
+- `npm test` and `npm run build` are independent and can run at the same time.
+- Tests: `src/data/schema.test.ts` (what the schema accepts and rejects), `src/geometry/profile.test.ts` (profile of every record, mass, nose shapes).
+- Check drawing changes visually: `npm run build`, `npx vite preview`, take a screenshot. Tests do not catch a broken look.
 
 ## Git
 
-- Основна гілка `main`, віддалений репозиторій `origin` через SSH.
-- Повідомлення комітів англійською, у наказовому способі: `Add .45 ACP`, `Fix rim profile`.
-- Комітити й надсилати лише на прохання користувача.
-- Пошту автора задано локально для цього репозиторію (прихована адреса GitHub). Не змінювати й не підставляти глобальну.
-- SSH-ключ захищено паролем. Якщо `Permission denied`, користувач має виконати у звичайному терміналі `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`.
+- Main branch is `main`; the remote is `origin` over SSH.
+- Commit messages are in English, imperative mood: `Add .45 ACP`, `Fix rim profile`.
+- Commit and push only when the user asks.
+- The author email is set locally for this repository (GitHub noreply address). Do not change it or use the global one.
+- The SSH key has a passphrase. On `Permission denied`, ask the user to run `ssh-add --apple-use-keychain ~/.ssh/id_ed25519` in a regular terminal.
 
-## Документація
+## Documentation
 
-`CLAUDE.md` тримаємо коротким, подробиці пишемо сюди, у `.claude/docs/`. Коли змінюється поведінка коду, оновлюємо відповідний файл у тому самому коміті.
+Keep `CLAUDE.md` short and put details here, in `.claude/docs/`. When code behavior changes, update the matching file in the same commit.

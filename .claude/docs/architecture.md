@@ -1,27 +1,27 @@
-# Архітектура
+# Architecture
 
 ```
-src/data/calibers/*.json  → записи
-src/data/schema.ts        → схема Zod і тип Caliber
-src/data/index.ts         → завантаження й перевірка, експорт calibers
-src/geometry/profile.ts   → розміри → профіль
-src/components/Drawing.tsx → профіль → SVG (Drawing, Ruler, DrawingDefs)
-src/App.tsx               → тимчасова сторінка до етапу 3
+src/data/calibers/*.json   → records
+src/data/schema.ts         → Zod schema and the Caliber type
+src/data/index.ts          → loading and validation, exports calibers
+src/geometry/profile.ts    → dimensions → profile
+src/components/Drawing.tsx → profile → SVG (Drawing, Ruler, DrawingDefs)
+src/App.tsx                → temporary page until stage 3
 ```
 
-## Профіль
+## Profile
 
-`buildProfile(caliber)` повертає `{ length, maxDiameter, parts }`. Частина (`case` або `bullet`) має матеріал і точки `[x, радіус]` від дна до вершини.
+`buildProfile(caliber)` returns `{ length, maxDiameter, parts }`. Each part (`case` or `bullet`) has a material and `[x, radius]` points from base to tip.
 
-- У JSON діаметри, у профілі радіуси.
-- Для набою куля обрізана по дульцю: сховану в гільзі частину не малюємо.
-- `bulletPoints(bullet)` дає повну кулю, `volume(points)` її об'єм для перевірки маси.
-- Геометрія не залежить від React і SVG. 3D (етап 5) бере ті самі точки для `LatheGeometry`, окремих розмірів для нього не заводимо.
+- JSON holds diameters, the profile holds radii.
+- For a cartridge the bullet is clipped at the case mouth: the part hidden in the case is not drawn.
+- `bulletPoints(bullet)` gives the whole bullet; `volume(points)` gives its volume for the mass check.
+- Geometry does not depend on React or SVG. 3D (stage 5) uses the same points for `LatheGeometry`; do not add separate dimensions for it.
 
-## Креслення
+## Drawings
 
-- `viewBox` у міліметрах. Масштаб спільний, доки в усіх `Drawing` і `Ruler` однакові `span` та ширина на екрані.
-- `span` це довжина найдовшого виробу. Поля `LEFT` і `RIGHT` однакові для всіх.
-- `DrawingDefs` (стрілки) рендериться один раз на сторінку.
-- Приблизні розміри отримують «≈» з поля `approximate`.
-- Кольори матеріалів задано CSS-класами з назвою матеріалу в `src/styles.css`, є світла й темна теми. Новий матеріал потребує класу.
+- `viewBox` is in millimetres. The scale is shared as long as every `Drawing` and `Ruler` has the same `span` and on-screen width.
+- `span` is the length of the longest item. `LEFT` and `RIGHT` margins are the same for all.
+- `DrawingDefs` (arrowheads) is rendered once per page.
+- Approximate dimensions get a "≈" based on the `approximate` field.
+- Material colors are CSS classes named after the material in `src/styles.css`, with light and dark themes. A new material needs a class.

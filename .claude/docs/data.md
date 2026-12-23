@@ -1,39 +1,39 @@
-# Дані калібрів
+# Caliber data
 
-Один калібр = один файл `src/data/calibers/<id>.json`. Файли підхоплюються автоматично (`src/data/index.ts`), порядок за роком. Правила перевіряє `src/data/schema.ts`.
+One caliber = one file, `src/data/calibers/<id>.json`. Files are picked up automatically (`src/data/index.ts`) and sorted by year. `src/data/schema.ts` enforces the rules.
 
-## Типи
+## Types
 
-| `type` | Особливості |
+| `type` | Specifics |
 |---|---|
-| `round-ball` | Є `boreDiameter`; у кулі немає `length` і `nose` |
-| `minie` | Є `boreDiameter`; видовжена куля |
-| `cartridge` | Є `case` і `overallLength` |
+| `round-ball` | Has `boreDiameter`; the bullet has no `length` or `nose` |
+| `minie` | Has `boreDiameter`; elongated bullet |
+| `cartridge` | Has `case` and `overallLength` |
 
-Дробовий тип відкладено до етапу 6.
+The shotshell type is postponed until stage 6.
 
-## Поля, у яких легко помилитися
+## Fields that are easy to get wrong
 
-- `year`: рік появи кулі або набою, не зброї (Springfield 1861 має 1855).
-- `case.profile`: точки `[відстань від дна, діаметр]` від дна до дульця. Діаметр, не радіус. Дві точки з однаковою відстанню дають сходинку (фланець, проточка).
-- `bullet.nose.shape`: `round` (еліпс), `ogive` (дуга, дотична до корпусу), `cone`.
-- `bullet.nose.tipDiameter`: діаметр притуплення, 0 означає гострий ніс.
-- `approximate`: шляхи полів, на кшталт `bullet.length`; дозволений список є у схемі.
-- `name`, `description`: `{ uk, en }`, англійська необов'язкова.
-- `sources`: щонайменше одне; у `note` пишемо, що саме взято з джерела.
+- `year`: when the bullet or cartridge appeared, not the weapon (Springfield 1861 has 1855).
+- `case.profile`: `[distance from base, diameter]` points from base to mouth. Diameter, not radius. Two points at the same distance make a step (rim, extractor groove).
+- `bullet.nose.shape`: `round` (ellipse), `ogive` (arc tangent to the body), `cone`.
+- `bullet.nose.tipDiameter`: diameter of the blunted tip; 0 means a sharp nose.
+- `approximate`: field paths such as `bullet.length`; the allowed list is in the schema.
+- `name`, `description`: `{ uk, en }`, English is optional.
+- `sources`: at least one; use `note` to say what was taken from the source.
 
-## Як додати калібр
+## Adding a caliber
 
-1. Гільза: креслення SAAMI (saami.org, стандарти Z299.x) або C.I.P. (bobp.cip-bobp.org). Текст із PDF плутає розміри, тому сторінку треба відрендерити в картинку й прочитати очима.
-2. Креслення дають максимальні розміри, їх і записуємо. Контур кулі на них умовний, для кулі потрібне окреме джерело.
-3. Фаски й проточку рахуємо з кутів на кресленні.
-4. Історичні кулі: шукати першоджерело (арсенальні креслення, музеї), а не сторінки продавців.
-5. Перевірити масу: тест порівнює її з об'ємом кулі. Якщо не сходиться, найімовірніше хибна довжина.
-6. Оновити очікуваний список id у `src/data/schema.test.ts`.
+1. Case: SAAMI drawings (saami.org, Z299.x standards) or C.I.P. (bobp.cip-bobp.org). Text extracted from the PDFs scrambles dimensions, so render the page to an image and read it visually.
+2. The drawings give maximum dimensions; record those. Their bullet outline is illustrative only, so the bullet needs its own source.
+3. Calculate bevels and the extractor groove slope from the angles on the drawing.
+4. Historical bullets: look for primary sources (arsenal drawings, museums) rather than seller pages.
+5. Check the mass: a test compares it with the bullet volume. If they disagree, the length is the most likely error.
+6. Update the expected id list in `src/data/schema.test.ts`.
 
-## Слабкі місця в наявних даних
+## Weak spots in the current data
 
-- `9x19-parabellum`: довжину кулі взято з пошукової видачі, сторінка SIG не відкрилася.
-- `30-06-springfield`: довжина кулі з аматорського проєкту; ніс обчислено для оживала радіусом 7 калібрів.
-- `springfield-1861`: три канавки ще не описані й не намальовані.
-- `weapons`: приклади зброї частково без окремих джерел.
+- `9x19-parabellum`: bullet length came from a search result; the SIG page could not be opened.
+- `30-06-springfield`: bullet length is from a hobby project; the nose was calculated for a 7-caliber ogive.
+- `springfield-1861`: the three grooves are not described or drawn yet.
+- `weapons`: some examples have no separate source.
