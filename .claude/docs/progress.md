@@ -21,7 +21,7 @@ The phone version of the atlas is done (vertical axis, full-screen dialogs, read
 
 Order from here:
 
-1. Hosting on GitHub Pages, proposed to the user and written down in `PLAN.md` (section «Хостинг»); nothing is coded yet, wait for the go-ahead. Workflow file, Vite `base` for the repository path, local check of the built site; the user pushes and enables Pages (Source: GitHub Actions).
+1. Hosting on GitHub Pages (plan: `PLAN.md`, section «Хостинг»). Ready: `.github/workflows/pages.yml` (tests, build, publish on every push to `main`) and the relative `base` in `vite.config.ts`; the build was checked locally under `/caliber-atlas/`. Left for the user: make the repository public (it answered 404 to an anonymous request on 2026-12-24), set Settings → Pages → Source: GitHub Actions, push. Then check the public site and add its link to `README.md`.
 
 The search toolbar is sticky inside the atlas (done). The user has not yet confirmed a check on a real phone; the open on-screen keyboard is the main thing to look at.
 
