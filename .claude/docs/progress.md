@@ -21,7 +21,7 @@ The phone version of the atlas is done (vertical axis, full-screen dialogs, read
 
 Order from here:
 
-1. Hosting is done: https://vasylenko-dev.github.io/caliber-atlas/ (repository `vasylenko-dev/caliber-atlas`, renamed from `vovchik29-commits`). `.github/workflows/pages.yml` tests, builds and publishes every push to `main`, so a push changes the public site. Checked on 2026-12-24: intro, card, 3D, all 187 photos, both languages. The plan has no required steps left. Optional ideas: a site icon (favicon) and a link preview, outline overlay in the comparison.
+1. Hosting is done: https://blue-draft.github.io/caliber-atlas/ (repository `blue-draft/caliber-atlas`; `blue-draft` is the user's neutral GitHub organization for this and future projects, the personal account is `vasylenko-dev`). `.github/workflows/pages.yml` tests, builds and publishes every push to `main`, so a push changes the public site. Checked on 2026-12-24: intro, card, 3D, all 187 photos, both languages. The plan has no required steps left. The site icon and the link card are done. The user plans separate sites about tactical and army aviation, and possibly unrelated projects. Optional idea: outline overlay in the comparison.
 
 The search toolbar is sticky inside the atlas (done). The user has not yet confirmed a check on a real phone; the open on-screen keyboard is the main thing to look at.
 

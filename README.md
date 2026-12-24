@@ -2,7 +2,7 @@
 
 An interactive atlas of bullets and cartridges, from the round lead balls of flintlock muskets to modern calibers.
 
-**[Open the atlas](https://vasylenko-dev.github.io/caliber-atlas/)**
+**[Open the atlas](https://blue-draft.github.io/caliber-atlas/)**
 
 Each caliber is described by its dimensions in a JSON file. The code turns those dimensions into a profile and draws it as an SVG, with every caliber shown at the same scale. Adding a caliber means adding data, not drawing by hand.
 

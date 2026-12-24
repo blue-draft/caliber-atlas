@@ -52,7 +52,7 @@
 
 ### Хостинг: GitHub Pages (зроблено)
 
-Сайт: https://vasylenko-dev.github.io/caliber-atlas/
+Сайт: https://blue-draft.github.io/caliber-atlas/
 
 Безкоштовно для публічного репозиторію, код уже на GitHub. Після кожного пушу в `main` сайт сам проходить тести, збирається й оновлюється.
 
