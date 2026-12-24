@@ -21,7 +21,7 @@ The phone version of the atlas is done (vertical axis, full-screen dialogs, read
 
 Order from here:
 
-1. Hosting on GitHub Pages (plan: `PLAN.md`, section «Хостинг»). Ready: `.github/workflows/pages.yml` (tests, build, publish on every push to `main`) and the relative `base` in `vite.config.ts`; the build was checked locally under `/caliber-atlas/`. Left for the user: make the repository public (it answered 404 to an anonymous request on 2026-12-24), set Settings → Pages → Source: GitHub Actions, push. Then check the public site and add its link to `README.md`.
+1. Hosting is done: https://vasylenko-dev.github.io/caliber-atlas/ (repository `vasylenko-dev/caliber-atlas`, renamed from `vovchik29-commits`). `.github/workflows/pages.yml` tests, builds and publishes every push to `main`, so a push changes the public site. Checked on 2026-12-24: intro, card, 3D, all 187 photos, both languages. The plan has no required steps left. Optional ideas: a site icon (favicon) and a link preview, outline overlay in the comparison.
 
 The search toolbar is sticky inside the atlas (done). The user has not yet confirmed a check on a real phone; the open on-screen keyboard is the main thing to look at.
 

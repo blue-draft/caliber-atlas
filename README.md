@@ -2,9 +2,11 @@
 
 An interactive atlas of bullets and cartridges, from the round lead balls of flintlock muskets to modern calibers.
 
+**[Open the atlas](https://vasylenko-dev.github.io/caliber-atlas/)**
+
 Each caliber is described by its dimensions in a JSON file. The code turns those dimensions into a profile and draws it as an SVG, with every caliber shown at the same scale. Adding a caliber means adding data, not drawing by hand.
 
-> Work in progress. 51 calibers are available so far: musket balls and Minié bullets, historical and modern rifle and pistol cartridges from .22 Short to 14.5×114mm, and 12 gauge, 20 gauge and .410 shotshells.
+The atlas has 51 calibers: musket balls and Minié bullets, historical and modern rifle and pistol cartridges from .22 Short to 14.5×114mm, and 12 gauge, 20 gauge and .410 shotshells.
 
 ## Tech stack
 
@@ -12,7 +14,7 @@ Each caliber is described by its dimensions in a JSON file. The code turns those
 - **SVG**: dimensioned 2D drawings
 - **Zod**: validation of the caliber data
 - **Vitest**: data and geometry tests
-- **Three.js** via react-three-fiber: planned for 3D models built from the same profiles
+- **Three.js**: 3D models built from the same profiles
 
 ## Getting started
 
@@ -45,6 +47,7 @@ Every record lists its sources, and uncertain dimensions are marked as approxima
 - [x] Ukrainian and English interface
 - [x] Scroll-through intro
 - [x] Mobile version
+- [x] Public site on GitHub Pages, updated on every push to `main`
 
 ## Scope
 
