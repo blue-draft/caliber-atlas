@@ -24,6 +24,7 @@ Interactive atlas of bullets and cartridges. Each caliber is described by dimens
 
 | Task | File |
 |---|---|
+| Continue the work: where we stopped, next steps, open questions | `.claude/docs/progress.md` |
 | Add or fix a caliber, find dimensions | `.claude/docs/data.md` |
 | Change the profile, drawings, code structure, 3D | `.claude/docs/architecture.md` |
 | Tests, browser check, git | `.claude/docs/workflow.md` |
