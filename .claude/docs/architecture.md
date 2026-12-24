@@ -85,3 +85,7 @@ src/App.tsx                → main screen and its state
 - From the middle of the axis on, the label moves to the left of the silhouette. A silhouette that would cross the right edge is shifted back to fit; the bar stays exact.
 - All silhouettes share `PX_PER_MM`. The bullet type is shown in parentheses after the name; there are no epoch or type filters.
 - Search normalizes spelling (`×`/`x`/Cyrillic `х`, `,`/`.`, `мм`/`mm`); every word of the query must match some field.
+
+## Link card and icon
+
+`public/card.png` (1200×630, made from the atlas silhouettes) and the `og:` tags in `index.html` give messengers a preview; `public/favicon.svg` is the tab icon. The tags need the full site address: `pages.yml` passes it as `VITE_SITE_URL` from the Pages settings, so a renamed account or a new domain needs only a new publish run. The address is also written in `README.md`, `PLAN.md`, `CLAUDE.md` and `progress.md`.
