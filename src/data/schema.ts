@@ -32,7 +32,8 @@ const source = z.strictObject({
 const bulletBase = {
   diameter: mm,
   mass: z.number().positive(),
-  material: z.enum(['lead', 'brass', 'copper-jacketed', 'cupronickel-jacketed', 'steel-jacketed']),
+  /** `bimetal-jacketed`: сталева оболонка, вкрита томпаком. */
+  material: z.enum(['lead', 'brass', 'copper-jacketed', 'cupronickel-jacketed', 'bimetal-jacketed']),
 }
 
 const roundBall = z.strictObject(bulletBase)

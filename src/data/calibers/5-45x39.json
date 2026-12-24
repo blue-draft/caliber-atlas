@@ -1,0 +1,79 @@
+{
+  "id": "5-45x39",
+  "type": "cartridge",
+  "name": {
+    "uk": "5,45×39 мм",
+    "en": "5.45×39mm"
+  },
+  "aliases": [
+    "5.45 Soviet",
+    "7Н6"
+  ],
+  "epoch": "modern",
+  "year": 1974,
+  "country": "SU",
+  "nominalCaliber": "5.45 mm",
+  "bullet": {
+    "diameter": 5.6,
+    "length": 25.55,
+    "mass": 3.43,
+    "material": "bimetal-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 16,
+      "tipDiameter": 0.8
+    }
+  },
+  "case": {
+    "material": "steel",
+    "profile": [
+      [0, 9],
+      [0.5, 10],
+      [1.5, 10],
+      [1.5, 8.6],
+      [2.5, 8.6],
+      [3.2, 10],
+      [30, 9.25],
+      [34, 6.29],
+      [39.82, 6.29]
+    ]
+  },
+  "overallLength": 57,
+  "service": {
+    "from": 1974,
+    "to": null,
+    "where": {
+      "uk": "радянська армія, згодом армії пострадянських країн",
+      "en": "Soviet Army, later armies of post-Soviet countries"
+    }
+  },
+  "weapons": [
+    "АК-74",
+    "АКС-74У",
+    "РПК-74"
+  ],
+  "description": {
+    "uk": "Малокаліберний проміжний набій, який замінив 7,62×39 мм у радянській армії разом з АК-74. Менша віддача робить стрільбу чергами точнішою. Показано кулю 7Н6 зі сталевим осердям.",
+    "en": "Small-caliber intermediate cartridge that replaced the 7.62×39mm in the Soviet Army along with the AK-74. Lower recoil makes automatic fire more accurate. Shown with the steel-core 7N6 bullet."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 5,45 x 39",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/5-45-x-39-en.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "The Firearm Blog: 5.45x39, A History of Development",
+      "url": "https://www.thefirearmblog.com/blog/2016/01/10/5-45x39-small-but-perfect-a-history-of-development/",
+      "note": "Довжина кулі 25.55 мм. Розмірів звуженого хвоста не вказано, його не описано."
+    },
+    {
+      "title": "Wikipedia: 5.45×39mm",
+      "url": "https://en.wikipedia.org/wiki/5.45×39mm",
+      "note": "Маса кулі 3.43 г, лакована сталева гільза, роки, історія"
+    }
+  ]
+}

@@ -301,11 +301,11 @@ body:has(dialog[open]) {
 
 .brass { fill: var(--brass); }
 .copper,
-.copper-jacketed { fill: var(--copper); }
+.copper-jacketed,
+.bimetal-jacketed { fill: var(--copper); }
 .lead { fill: var(--lead); }
 .cupronickel-jacketed,
-.steel,
-.steel-jacketed { fill: var(--steel); }
+.steel { fill: var(--steel); }
 
 .axis {
   stroke: var(--ink);

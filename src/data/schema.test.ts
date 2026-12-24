@@ -30,6 +30,10 @@ describe('записи', () => {
       '45-acp',
       '30-06-springfield',
       '50-bmg',
+      '7-62x39',
+      '5-45x39',
+      '5-56x45-nato',
+      '338-lapua-magnum',
     ])
   })
 

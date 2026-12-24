@@ -42,6 +42,8 @@ The shotshell type is postponed until stage 6.
 - `44-henry`: dimensions come from two measured specimens, not a standard.
 - `45-acp`: bullet length was calculated from the mass.
 - `50-bmg`: bullet length comes from a news article; the boat tail (hidden in the case) was estimated from the mass.
+- `7-62x39`, `5-45x39`, `5-56x45-nato`: these bullets have a boat tail (hidden in the case), but no source gives its size, so it is not modelled.
+- `338-lapua-magnum`: bullet dimensions are an owner's measurements quoted in a search result.
 - `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.
 - `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.
 - `weapons`: some examples have no separate source.

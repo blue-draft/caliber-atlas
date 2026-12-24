@@ -1,0 +1,76 @@
+{
+  "id": "7-62x39",
+  "type": "cartridge",
+  "name": {
+    "uk": "7,62×39 мм",
+    "en": "7.62×39mm"
+  },
+  "aliases": [
+    "7.62 Soviet",
+    "M43",
+    "57-Н-231"
+  ],
+  "epoch": "modern",
+  "year": 1943,
+  "country": "SU",
+  "nominalCaliber": "7.62 mm",
+  "bullet": {
+    "diameter": 7.92,
+    "length": 26.8,
+    "mass": 7.9,
+    "material": "bimetal-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 15.95,
+      "tipDiameter": 1.5
+    }
+  },
+  "case": {
+    "material": "steel",
+    "profile": [
+      [0, 10.85],
+      [0.25, 11.35],
+      [1.5, 11.35],
+      [1.5, 9.56],
+      [2.5, 9.56],
+      [3.2, 11.35],
+      [30.5, 10.07],
+      [33, 8.6],
+      [38.7, 8.6]
+    ]
+  },
+  "overallLength": 56,
+  "service": {
+    "from": 1945,
+    "to": null,
+    "where": {
+      "uk": "радянська армія, згодом армії десятків країн",
+      "en": "Soviet Army, later armies of dozens of countries"
+    }
+  },
+  "weapons": [
+    "СКС",
+    "АК-47",
+    "АКМ",
+    "РПК"
+  ],
+  "description": {
+    "uk": "Проміжний набій: слабший за гвинтівковий, але сильніший за пістолетний. Поширився світом разом з автоматом Калашникова. Показано кулю ПС зі сталевим осердям.",
+    "en": "Intermediate cartridge, weaker than a rifle round but stronger than a pistol one. It spread around the world with the Kalashnikov rifle. Shown with the steel-core PS bullet."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 7,62 x 39",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/7-62-x-39-en.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Wikipedia: 7.62×39mm",
+      "url": "https://en.wikipedia.org/wiki/7.62×39mm",
+      "note": "Куля ПС: довжина 26.8 мм, найбільший радіус за 15.95 мм від вершини, 7.9 г; роки, історія. Розмірів звуженого хвоста не вказано, його не описано."
+    }
+  ]
+}

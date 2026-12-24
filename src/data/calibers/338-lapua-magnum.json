@@ -1,0 +1,83 @@
+{
+  "id": "338-lapua-magnum",
+  "type": "cartridge",
+  "name": {
+    "uk": ".338 Lapua Magnum",
+    "en": ".338 Lapua Magnum"
+  },
+  "aliases": [
+    "8.6×70mm"
+  ],
+  "epoch": "modern",
+  "year": 1989,
+  "country": "FI",
+  "nominalCaliber": ".338",
+  "bullet": {
+    "diameter": 8.61,
+    "length": 39.5,
+    "mass": 16.2,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 19.25,
+      "tipDiameter": 1.5
+    },
+    "boatTail": {
+      "length": 6.25,
+      "endDiameter": 6.9
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 13.93],
+      [0.5, 14.93],
+      [1.52, 14.93],
+      [1.52, 13.24],
+      [2.42, 13.24],
+      [3.12, 14.91],
+      [54.9, 13.82],
+      [60.89, 9.46],
+      [69.2, 9.41]
+    ]
+  },
+  "overallLength": 93.5,
+  "service": {
+    "from": 1989,
+    "to": null,
+    "where": {
+      "uk": "снайпери багатьох армій",
+      "en": "military snipers of many countries"
+    }
+  },
+  "weapons": [
+    "Accuracy International AWM",
+    "Sako TRG-42"
+  ],
+  "description": {
+    "uk": "Набій, створений у 1980-х для військових снайперів, щоб заповнити проміжок між звичайними гвинтівковими набоями та .50 BMG. Показано кулю Lapua Scenar масою 250 гранів.",
+    "en": "Cartridge developed in the 1980s for military snipers to fill the gap between standard rifle rounds and the .50 BMG. Shown with the 250-grain Lapua Scenar bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 338 Lapua Mag.",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/338-lapua-mag-en.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Long Range Hunting: 250 grain Lapua Scenar dimensions",
+      "url": "https://www.longrangehunting.com/threads/338-250-grain-lapua-scenar-dimensions.16834/",
+      "note": "Обміри власника: довжина 39.5, хвіст 6.25, циліндрична частина близько 14 мм"
+    },
+    {
+      "title": "Wikipedia: .338 Lapua Magnum",
+      "url": "https://en.wikipedia.org/wiki/.338_Lapua_Magnum",
+      "note": "Маса кулі 16.2 г, рік, історія"
+    }
+  ]
+}
