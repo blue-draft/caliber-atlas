@@ -1,0 +1,90 @@
+{
+  "id": "10mm-auto",
+  "type": "cartridge",
+  "name": {
+    "uk": "10 мм Auto",
+    "en": "10mm Auto"
+  },
+  "aliases": [
+    "10×25mm",
+    "Bren Ten"
+  ],
+  "epoch": "modern",
+  "year": 1983,
+  "country": "SE",
+  "nominalCaliber": "10 mm",
+  "bullet": {
+    "diameter": 10.17,
+    "length": 14.35,
+    "mass": 11.66,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 6.5,
+      "tipDiameter": 7
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 10.09],
+      [0.51, 10.8],
+      [1.4, 10.8],
+      [1.4, 8.81],
+      [2.54, 8.81],
+      [3.53, 10.795],
+      [5.08, 10.795],
+      [23.88, 10.747],
+      [25.2, 10.743]
+    ]
+  },
+  "overallLength": 32,
+  "service": {
+    "from": 1983,
+    "to": null,
+    "where": {
+      "uk": "мисливці, спортсмени й цивільна зброя, недовго ФБР",
+      "en": "hunters, sport shooters and civilian arms, briefly the FBI"
+    }
+  },
+  "weapons": [
+    "Bren Ten",
+    "Colt Delta Elite",
+    "Glock 20"
+  ],
+  "description": {
+    "uk": "Потужний пістолетний набій, створений для Bren Ten. ФБР обрало його 1989 року, але послабило заряд, і з цієї версії виріс коротший .40 S&W. Показано оболонкову кулю масою 180 гранів, таку саму, як у .40 S&W.",
+    "en": "A powerful pistol cartridge created for the Bren Ten. The FBI chose it in 1989 but in a milder load, which led to the shorter .40 S&W. Shown with the 180-grain full metal jacket bullet, the same as in the .40 S&W."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "SIG Sauer: 40S&W 180gr Elite Ball FMJ",
+      "url": "https://www.sigsauer.com/40s-w-180gr-elite-ball-fmj.html",
+      "note": {
+        "uk": "Довжина кулі 14.351 мм; це куля .40 S&W того самого діаметра й маси",
+        "en": "Bullet length 14.351 mm; this is a .40 S&W bullet of the same diameter and weight"
+      }
+    },
+    {
+      "title": "Wikipedia: 10mm Auto",
+      "url": "https://en.wikipedia.org/wiki/10mm_Auto",
+      "note": {
+        "uk": "Рік, маса кулі 180 гранів, історія",
+        "en": "Year, bullet weight 180 grains, history"
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "9x39",
+  "type": "cartridge",
+  "name": {
+    "uk": "9×39 мм",
+    "en": "9×39mm"
+  },
+  "aliases": [
+    "СП-5",
+    "СП-6",
+    "7Н9"
+  ],
+  "epoch": "modern",
+  "year": 1987,
+  "country": "SU",
+  "nominalCaliber": "9 mm",
+  "bullet": {
+    "diameter": 9.27,
+    "length": 40.9,
+    "mass": 16.2,
+    "material": "bimetal-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 17,
+      "tipDiameter": 2
+    },
+    "boatTail": {
+      "length": 8,
+      "endDiameter": 6.8
+    }
+  },
+  "case": {
+    "material": "steel",
+    "primer": "berdan-5.5",
+    "profile": [
+      [0, 10.83],
+      [0.25, 11.33],
+      [1.5, 11.33],
+      [1.5, 9.56],
+      [2.5, 9.56],
+      [3.2, 11.35],
+      [31.4, 10.7],
+      [33, 9.72],
+      [38.7, 9.72]
+    ]
+  },
+  "overallLength": 56,
+  "service": {
+    "from": 1987,
+    "to": null,
+    "where": {
+      "uk": "радянські, згодом російські спецпідрозділи",
+      "en": "Soviet, later Russian special units"
+    }
+  },
+  "weapons": [
+    "ВСС «Гвинторіз»",
+    "АС «Вал»",
+    "9А-91"
+  ],
+  "description": {
+    "uk": "Дозвуковий набій для безшумної зброї: гільза 7,62×39 мм, розширена під важку дев’ятиміліметрову кулю. В Україні трапляється як трофейний. Показано бронебійну кулю СП-6 масою 16,2 г.",
+    "en": "A subsonic cartridge for silenced weapons: a 7.62×39mm case widened for a heavy 9 mm bullet. In Ukraine it is found as captured equipment. Shown with the 16.2 g armor-piercing SP-6 bullet."
+  },
+  "approximate": [
+    "year",
+    "service",
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 9 x 39",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/9-x-39-180314-en1.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Firearms News: Soviet Subsonic Cartridges & 9x39mm",
+      "url": "https://www.firearmsnews.com/editorial/soviet-subsonic-cartridges-9x39mm/461042",
+      "note": {
+        "uk": "Довжина кулі СП-6 1.61 дюйма. Довжини СП-5 там 0.98 дюйма, замало для її маси, тому показано СП-6. Форму носа й хвоста підібрано приблизно.",
+        "en": "SP-6 bullet length 1.61 in. The 0.98 in given there for the SP-5 is too short for its weight, so the SP-6 is shown. The nose and boat tail are estimates."
+      }
+    },
+    {
+      "title": "Wikipedia: 9×39mm",
+      "url": "https://en.wikipedia.org/wiki/9×39mm",
+      "note": {
+        "uk": "Маса кулі СП-6 16.2 г, історія",
+        "en": "SP-6 bullet weight 16.2 g, history"
+      }
+    },
+    {
+      "title": "Wikipedia: AS Val and VSS Vintorez",
+      "url": "https://en.wikipedia.org/wiki/AS_Val_and_VSS_Vintorez",
+      "note": {
+        "uk": "Рік 1987 (початок служби зброї), трофеї в Україні",
+        "en": "Year 1987 (when the weapons entered service), captured examples in Ukraine"
+      }
+    }
+  ]
+}

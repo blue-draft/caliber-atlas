@@ -31,7 +31,7 @@ Shotshells have the type `shotshell`: `shot` (pellet diameter, total mass) inste
 1. Case: SAAMI drawings (saami.org, Z299.x standards) or C.I.P. (bobp.cip-bobp.org). C.I.P. sheet URLs look like `/uploads/tdcc/tab-i/<name>-en.pdf` (rimless) and `tab-ii` (rimmed), `tab-iv` (pistol, some as `tabivcal-en-page<N>.pdf`; the Wikipedia article usually links the sheet); withdrawn ones may be on web.archive.org. Text extracted from the PDFs scrambles dimensions, so render the page to an image and read it visually.
 2. The drawings give maximum dimensions; record those. Their bullet outline is illustrative only, so the bullet needs its own source.
 3. Calculate bevels and the extractor groove slope from the angles on the drawing.
-4. Historical bullets: look for primary sources (arsenal drawings, museums) rather than seller pages.
+4. Modern bullet lengths: the JBM bullet length list (link in `300-winchester-magnum.json`, only on web.archive.org). Numbered C.I.P. files can hold another cartridge: read the title on the sheet. Historical bullets: look for primary sources (arsenal drawings, museums) rather than seller pages.
 5. Check the mass: a test compares it with the bullet volume. If they disagree, the length is the most likely error.
 6. Update the expected id list in `src/data/schema.test.ts`.
 
@@ -51,13 +51,18 @@ Photos are optional: a weapon without one is plain text. Only free licenses from
 - Every text has `uk` and `en`, including source notes. A Cyrillic weapon name or alias also needs a line in `names-en.json`.
 - `ukraine.json`: mark a weapon only with a source; without one leave it out. Public, general facts only: no quantities, units or locations. Police-only use is not marked.
 - `12-7x108`, `14-5x114`: no C.I.P. sheet found; the case comes from drawings in Wikipedia without a cited standard. Bullet lengths are approximate, the primer size `bmg` is assumed.
-- No free photo: Snipex M100, Fort-230.
+- No free photo: Snipex M100, Fort-230, Fort-28, AAC Honey Badger, Glock 20.
 - `12-gauge`, `410-bore`: SAAMI leaves the cap height optional; ours come from a hull listing and from the SAAMI picture.
 - `22-long-rifle`, `380-acp`, `9x18-makarov`, `50-ae`: bullet length was calculated from the mass.
 - `7-62x51-nato`, `40-sw`: bullet length came from a search result; the shop pages could not be opened. The M80 boat tail is not modelled.
 - `44-magnum`: the nose is shortened to fit the maximum cartridge length.
 - `50-bmg`: bullet length comes from a news article; the boat tail (hidden in the case) was estimated from the mass.
 - `7-62x39`, `5-45x39`, `5-56x45-nato`: these bullets have a boat tail (hidden in the case), but no source gives its size, so it is not modelled.
+- `300-winchester-magnum`, `6-5-creedmoor`, `300-aac-blackout`: bullet length from the JBM list; nose and boat tail were chosen to match the mass.
+- `4-6x30`, `38-special`, `7-62x25-tokarev`: bullet length was calculated from the mass.
+- `5-7x28`: bullet length is from the Wikipedia article on the Five-seven pistol (the hollow-point SS192 has the same figure); the steel and aluminium core makes it light, so the density test has its own range.
+- `9x39`: shows the SP-6, because the only length found for the SP-5 contradicts its mass; nose and boat tail are estimates.
+- `10mm-auto`: uses the bullet of `40-sw`.
 - `338-lapua-magnum`: bullet dimensions are an owner's measurements quoted in a search result.
 - `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.
 - `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.

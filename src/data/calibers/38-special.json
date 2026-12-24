@@ -1,0 +1,79 @@
+{
+  "id": "38-special",
+  "type": "cartridge",
+  "name": {
+    "uk": ".38 Special",
+    "en": ".38 Special"
+  },
+  "aliases": [
+    ".38 S&W Special",
+    "9×29mmR"
+  ],
+  "epoch": "smokeless",
+  "year": 1898,
+  "country": "US",
+  "nominalCaliber": ".38",
+  "bullet": {
+    "diameter": 9.12,
+    "length": 17.0,
+    "mass": 10.24,
+    "material": "lead",
+    "nose": {
+      "shape": "round",
+      "length": 9.5,
+      "tipDiameter": 2
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 10.65],
+      [0.38, 11.18],
+      [1.5, 11.18],
+      [1.5, 9.63],
+      [29.34, 9.63]
+    ]
+  },
+  "overallLength": 39.37,
+  "service": {
+    "from": 1898,
+    "to": null,
+    "where": {
+      "uk": "поліція США у 1920–1990-х, цивільні револьвери",
+      "en": "US police in the 1920s–1990s, civilian revolvers"
+    }
+  },
+  "weapons": [
+    "Smith & Wesson Model 10",
+    "Colt Detective Special",
+    "Smith & Wesson Model 36",
+    "Ruger LCR"
+  ],
+  "description": {
+    "uk": "Класичний набій американських поліцейських револьверів ХХ століття. З нього подовженням гільзи зробили .357 Magnum, тож .38 Special підходить і до револьверів .357. Попри назву, діаметр кулі .357 дюйма. Показано свинцеву круглоносу кулю масою 158 гранів.",
+    "en": "The classic cartridge of 20th-century American police revolvers. The .357 Magnum is a lengthened version, so .38 Special also fits .357 revolvers. Despite the name, the bullet is .357 inch in diameter. Shown with the 158-grain round-nosed lead bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Wikipedia: .38 Special",
+      "url": "https://en.wikipedia.org/wiki/.38_Special",
+      "note": {
+        "uk": "Рік, маса кулі 10.24 г, історія. Довжину кулі обчислено з маси.",
+        "en": "Year, bullet weight 10.24 g, history. The bullet length was calculated from the weight."
+      }
+    }
+  ]
+}

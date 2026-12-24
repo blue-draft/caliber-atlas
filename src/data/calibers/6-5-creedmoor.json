@@ -1,0 +1,96 @@
+{
+  "id": "6-5-creedmoor",
+  "type": "cartridge",
+  "name": {
+    "uk": "6,5 Creedmoor",
+    "en": "6.5 Creedmoor"
+  },
+  "aliases": [
+    "6.5 CM",
+    "6.5×49mm"
+  ],
+  "epoch": "modern",
+  "year": 2007,
+  "country": "US",
+  "nominalCaliber": "6.5 mm",
+  "bullet": {
+    "diameter": 6.72,
+    "length": 34.9,
+    "mass": 9.07,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 19,
+      "tipDiameter": 0.8
+    },
+    "boatTail": {
+      "length": 5,
+      "endDiameter": 5.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 11.46],
+      [0.38, 11.99],
+      [1.37, 11.99],
+      [1.37, 10.39],
+      [2.77, 10.39],
+      [3.84, 11.95],
+      [37.84, 11.74],
+      [41.52, 7.49],
+      [48.77, 7.49]
+    ]
+  },
+  "overallLength": 71.76,
+  "service": {
+    "from": 2007,
+    "to": null,
+    "where": {
+      "uk": "спортсмени, мисливці й сили спеціальних операцій США",
+      "en": "sport shooters, hunters and US special operations forces"
+    }
+  },
+  "weapons": [
+    "Remington Model 700",
+    "Tikka T3",
+    "Barrett MRAD",
+    "Ruger American Rifle",
+    "Ruger Precision Rifle"
+  ],
+  "description": {
+    "uk": "Набій Hornady для точної стрільби на великі відстані. Довга обтічна куля втрачає швидкість повільніше, ніж у .308 Winchester, а віддача менша. Показано кулю ELD Match масою 140 гранів із полімерним кінчиком.",
+    "en": "A Hornady cartridge for long-range target shooting. Its long, sleek bullet keeps its speed better than the .308 Winchester, with less recoil. Shown with the 140-grain ELD Match bullet with a polymer tip."
+  },
+  "approximate": [
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 6,5 Creedmoor",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/6-5-creedmoor-200418-en.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі Hornady ELD Match 140 gr: 1.374 дюйма, тобто 34.9 мм. Форму носа й хвоста підібрано, щоб об’єм відповідав масі.",
+        "en": "Hornady ELD Match 140 gr bullet length: 1.374 in, which is 34.9 mm. The nose and boat tail were chosen so that the volume matches the weight."
+      }
+    },
+    {
+      "title": "Wikipedia: 6.5mm Creedmoor",
+      "url": "https://en.wikipedia.org/wiki/6.5mm_Creedmoor",
+      "note": {
+        "uk": "Рік, історія",
+        "en": "Year, history"
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "7-62x25-tokarev",
+  "type": "cartridge",
+  "name": {
+    "uk": "7,62×25 мм ТТ",
+    "en": "7.62×25mm Tokarev"
+  },
+  "aliases": [
+    "7.62 Tokarev"
+  ],
+  "epoch": "smokeless",
+  "year": 1930,
+  "country": "SU",
+  "nominalCaliber": "7.62 mm",
+  "bullet": {
+    "diameter": 7.9,
+    "length": 13.2,
+    "mass": 5.5,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 7.5,
+      "tipDiameter": 1
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 8.75],
+      [0.6, 9.95],
+      [1.32, 9.95],
+      [1.32, 8.65],
+      [2.32, 8.65],
+      [3.34, 9.83],
+      [19.6, 9.48],
+      [21.04, 8.49],
+      [25, 8.49]
+    ]
+  },
+  "overallLength": 35.2,
+  "service": {
+    "from": 1930,
+    "to": null,
+    "where": {
+      "uk": "Радянська армія, згодом десятки країн, обмежено й Україна",
+      "en": "Soviet Army, later dozens of countries, in limited use in Ukraine"
+    }
+  },
+  "weapons": [
+    "ТТ",
+    "ППШ-41",
+    "ППС-43",
+    "CZ 52"
+  ],
+  "description": {
+    "uk": "Радянський пістолетний набій на основі німецького 7,63×25 мм Mauser. Швидка мала куля, головний набій радянських пістолетів-кулеметів Другої світової. Показано оболонкову кулю масою 5,5 г.",
+    "en": "A Soviet pistol cartridge based on the German 7.63×25mm Mauser. Small and fast, it was the main round of Soviet submachine guns in the Second World War. Shown with the 5.5 g full metal jacket bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. IV: 7,62 x 25 Tokarev",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-iv/tabivcal-en-page9.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Wikipedia: 7.62×25mm Tokarev",
+      "url": "https://en.wikipedia.org/wiki/7.62×25mm_Tokarev",
+      "note": {
+        "uk": "Рік, маса кулі 5.5 г, історія. Довжину кулі обчислено з маси.",
+        "en": "Year, bullet weight 5.5 g, history. The bullet length was calculated from the weight."
+      }
+    }
+  ]
+}

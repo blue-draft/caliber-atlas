@@ -1,0 +1,94 @@
+{
+  "id": "300-aac-blackout",
+  "type": "cartridge",
+  "name": {
+    "uk": ".300 AAC Blackout",
+    "en": ".300 AAC Blackout"
+  },
+  "aliases": [
+    "300 BLK",
+    "7.62×35mm"
+  ],
+  "epoch": "modern",
+  "year": 2010,
+  "country": "US",
+  "nominalCaliber": ".30",
+  "bullet": {
+    "diameter": 7.85,
+    "length": 37.82,
+    "mass": 14.26,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 18.8,
+      "tipDiameter": 1.6
+    },
+    "boatTail": {
+      "length": 4.5,
+      "endDiameter": 6.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 8.97],
+      [0.45, 9.6],
+      [1.14, 9.6],
+      [1.14, 8.43],
+      [1.9, 8.43],
+      [3.15, 9.6],
+      [27.2, 9.16],
+      [28, 8.48],
+      [34.75, 8.48]
+    ]
+  },
+  "overallLength": 57.4,
+  "service": {
+    "from": 2010,
+    "to": null,
+    "where": {
+      "uk": "сили спеціальних операцій, поліція й цивільна зброя",
+      "en": "special operations forces, police and civilian firearms"
+    }
+  },
+  "weapons": [
+    "AR-15",
+    "AAC Honey Badger",
+    "SIG MCX"
+  ],
+  "description": {
+    "uk": "Набій для коротких гвинтівок типу AR-15, часто з глушником. Підходить до магазинів 5,56 мм, достатньо замінити ствол. Показано важку дозвукову кулю Sierra MatchKing масою 220 гранів; є й легкі надзвукові.",
+    "en": "A cartridge for short AR-15 type rifles, often with a suppressor. It uses 5.56 mm magazines, so only the barrel changes. Shown with the heavy subsonic 220-grain Sierra MatchKing bullet; light supersonic loads exist too."
+  },
+  "approximate": [
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 300 AAC Blackout",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/300-aac-blackout-180801-en.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі Sierra MatchKing 220 gr: 1.489 дюйма, тобто 37.82 мм. Форму носа й хвоста підібрано, щоб об’єм відповідав масі.",
+        "en": "Sierra MatchKing 220 gr bullet length: 1.489 in, which is 37.82 mm. The nose and boat tail were chosen so that the volume matches the weight."
+      }
+    },
+    {
+      "title": "Wikipedia: .300 AAC Blackout",
+      "url": "https://en.wikipedia.org/wiki/.300_AAC_Blackout",
+      "note": {
+        "uk": "Рік початку виробництва 2010, маса кулі 220 гранів, історія",
+        "en": "Production start 2010, bullet weight 220 grains, history"
+      }
+    }
+  ]
+}

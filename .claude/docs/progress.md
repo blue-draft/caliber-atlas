@@ -4,7 +4,7 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 ## Done
 
-- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 31 calibers.
+- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 41 calibers.
 - The "Дюйми ↔ мм" button opens a table of inch calibers and their metric counterparts.
 - Clicking a caliber opens a full card: drawing, service years, description, mass, materials, weapons, approximate values and sources.
 - Stage 4: a card has an "add to comparison" button; 2–4 picked calibers open in a dialog with drawings at one scale and a table.
@@ -21,7 +21,7 @@ The phone version of the atlas is done (vertical axis, full-screen dialogs, read
 
 Order from here:
 
-1. More calibers (goal 50+).
+1. More calibers (goal 50+). Second batch agreed with the user: 7.92×57 Mauser, .303 British, 7.92×33 Kurz, .30 Carbine, 6.5×55 Swedish, .30-30 Winchester, .32 ACP, .25 ACP, 20 gauge, .408 CheyTac.
 2. Hosting, last (user's decision; GitHub Pages was suggested).
 
 Overlaying outlines in the comparison was offered as an optional extra.

@@ -39,7 +39,7 @@ Every record lists its sources, and uncertain dimensions are marked as approxima
 - [x] Data schema and the first calibers
 - [x] Profile geometry and 2D drawings
 - [x] Main screen with a year timeline and search
-- [x] First 31 calibers, including shotshells
+- [x] First 41 calibers, including shotshells
 - [x] Caliber cards and side-by-side comparison
 - [x] 3D models
 - [x] Ukrainian and English interface

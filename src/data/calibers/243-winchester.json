@@ -1,0 +1,93 @@
+{
+  "id": "243-winchester",
+  "type": "cartridge",
+  "name": {
+    "uk": ".243 Winchester",
+    "en": ".243 Winchester"
+  },
+  "aliases": [
+    ".243 Win",
+    "6×52mm"
+  ],
+  "epoch": "modern",
+  "year": 1955,
+  "country": "US",
+  "nominalCaliber": ".243",
+  "bullet": {
+    "diameter": 6.17,
+    "length": 26.44,
+    "mass": 6.48,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 14.5,
+      "tipDiameter": 1.3
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 11.47],
+      [0.38, 12.01],
+      [1.37, 12.01],
+      [1.37, 10.39],
+      [2.77, 10.39],
+      [3.84, 11.95],
+      [5.08, 11.946],
+      [39.62, 11.531],
+      [45.83, 7.01],
+      [51.94, 7.01]
+    ]
+  },
+  "overallLength": 68.83,
+  "service": {
+    "from": 1955,
+    "to": null,
+    "where": {
+      "uk": "мисливці",
+      "en": "hunters"
+    }
+  },
+  "weapons": [
+    "Savage 99",
+    "Winchester Model 70",
+    "Remington Model 700",
+    "Browning BLR",
+    "Tikka T3",
+    "Ruger American Rifle"
+  ],
+  "description": {
+    "uk": "Один із найпопулярніших мисливських набоїв на оленя. Це гільза .308 Winchester, звужена під меншу й легшу кулю; віддача помірна. Показано кулю Sierra Pro-Hunter масою 100 гранів.",
+    "en": "One of the most popular deer cartridges. It is a .308 Winchester case necked down for a smaller, lighter bullet, with mild recoil. Shown with the 100-grain Sierra Pro-Hunter bullet."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
+      "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі Sierra Pro-Hunter 100 gr: 1.041 дюйма, тобто 26.44 мм. Довжину носа обрано приблизно.",
+        "en": "Sierra Pro-Hunter 100 gr bullet length: 1.041 in, which is 26.44 mm. The nose length is an estimate."
+      }
+    },
+    {
+      "title": "Wikipedia: .243 Winchester",
+      "url": "https://en.wikipedia.org/wiki/.243_Winchester",
+      "note": {
+        "uk": "Рік, історія",
+        "en": "Year, history"
+      }
+    }
+  ]
+}

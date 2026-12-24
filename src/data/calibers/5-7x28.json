@@ -1,0 +1,92 @@
+{
+  "id": "5-7x28",
+  "type": "cartridge",
+  "name": {
+    "uk": "5,7×28 мм",
+    "en": "5.7×28mm"
+  },
+  "aliases": [
+    "FN 5.7",
+    "SS190"
+  ],
+  "epoch": "modern",
+  "year": 1990,
+  "country": "BE",
+  "nominalCaliber": "5.7 mm",
+  "bullet": {
+    "diameter": 5.7,
+    "length": 21.6,
+    "mass": 2.01,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 11.5,
+      "tipDiameter": 0.8
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 7.24],
+      [0.28, 7.8],
+      [1.14, 7.8],
+      [1.14, 6.6],
+      [1.93, 6.6],
+      [3.38, 7.95],
+      [23.15, 7.95],
+      [24.27, 6.38],
+      [28.9, 6.38]
+    ]
+  },
+  "overallLength": 40.5,
+  "service": {
+    "from": 1990,
+    "to": null,
+    "where": {
+      "uk": "спецпідрозділи й поліція десятків країн",
+      "en": "special units and police of dozens of countries"
+    }
+  },
+  "weapons": [
+    "FN P90",
+    "FN Five-seveN",
+    "Ruger-57",
+    "KelTec P50",
+    "Форт-28"
+  ],
+  "description": {
+    "uk": "Малий швидкісний набій FN для зброї самозахисту: створений на заміну 9×19 мм, щоб пробивати бронежилети. З 2021 року стандарт НАТО. В Україні під нього розробили пістолет «Форт-28». Показано кулю SS190 зі сталевим і алюмінієвим осердям, тому вона дуже легка.",
+    "en": "A small, fast FN cartridge for personal defense weapons, designed to replace 9×19mm and pierce body armor. A NATO standard since 2021. The Ukrainian Fort-28 pistol was developed for it. Shown with the SS190 bullet, very light because its core is steel and aluminium."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 5,7 x 28",
+      "url": "https://web.archive.org/web/2020/https://www.cip-bobp.org/homologation/uploads/tdcc/tab-i/tabical-en-page7.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Wikipedia: FN Five-seven",
+      "url": "https://en.wikipedia.org/wiki/FN_Five-seven",
+      "note": {
+        "uk": "Довжина кулі SS190 21.6 мм",
+        "en": "SS190 bullet length 21.6 mm"
+      }
+    },
+    {
+      "title": "Wikipedia: FN 5.7×28mm",
+      "url": "https://en.wikipedia.org/wiki/FN_5.7×28mm",
+      "note": {
+        "uk": "Рік, маса кулі 31 гран, осердя, історія",
+        "en": "Year, bullet weight 31 grains, core, history"
+      }
+    }
+  ]
+}

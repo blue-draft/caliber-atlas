@@ -11,7 +11,8 @@
     "50-bmg",
     "12-gauge",
     "12-7x108",
-    "14-5x114"
+    "14-5x114",
+    "7-62x25-tokarev"
   ],
   "weapons": {
     "«Малюк»": {
@@ -189,6 +190,14 @@
     "КПВ": {
       "status": "used",
       "source": "https://en.wikipedia.org/wiki/KPV_heavy_machine_gun"
+    },
+    "ТТ": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Armed_Forces_of_Ukraine"
+    },
+    "SIG MCX": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/SIG_MCX"
     }
   }
 }

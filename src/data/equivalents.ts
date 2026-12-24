@@ -17,15 +17,18 @@ const BORE = {
 }
 
 export const equivalents: Equivalent[] = [
-  { inch: '.22', metric: '5,56 мм; 5,45 мм', nominals: ['.22', '5.56 mm', '5.45 mm'] },
+  { inch: '.22', metric: '5,56 мм; 5,45 мм', nominals: ['.22', '5.56 mm', '5.45 mm', '5.7 mm'] },
+  { inch: '.18', metric: '4,6 мм', nominals: ['4.6 mm'], note: { uk: 'у дюймах так не називають', en: 'not used as an inch name' } },
+  { inch: '.243', metric: '6 мм', nominals: ['.243'] },
+  { inch: '.264', metric: '6,5 мм', nominals: ['6.5 mm'] },
   { inch: '.25', metric: '6,35 мм', nominals: [] },
   { inch: '.30', metric: '7,62 мм', nominals: ['.30', '7.62 mm'] },
   { inch: '.32', metric: '7,65 мм', nominals: [] },
   { inch: '.315', metric: '8 мм', nominals: ['8 mm'] },
   { inch: '.338', metric: '8,6 мм', nominals: ['.338'] },
   { inch: '.357', metric: '9 мм', nominals: ['.357', '9 mm'] },
-  { inch: '.38', metric: '9 мм', nominals: ['.380'], note: { uk: 'у .38 Special куля насправді .357', en: 'the .38 Special bullet is really .357' } },
-  { inch: '.40', metric: '10 мм', nominals: ['.40'] },
+  { inch: '.38', metric: '9 мм', nominals: ['.38', '.380'], note: { uk: 'у .38 Special куля насправді .357', en: 'the .38 Special bullet is really .357' } },
+  { inch: '.40', metric: '10 мм', nominals: ['.40', '10 mm'] },
   { inch: '.410', metric: '10,4 мм', nominals: ['.410'], note: { uk: 'дробовий, калібр ствола', en: 'shotshell, bore diameter' } },
   { inch: '.44', metric: '11 мм', nominals: ['.44'] },
   { inch: '.45', metric: '11,43 мм', nominals: ['.45'] },

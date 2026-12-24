@@ -1,0 +1,79 @@
+{
+  "id": "4-6x30",
+  "type": "cartridge",
+  "name": {
+    "uk": "4,6×30 мм",
+    "en": "4.6×30mm"
+  },
+  "aliases": [
+    "HK 4.6"
+  ],
+  "epoch": "modern",
+  "year": 1999,
+  "country": "DE",
+  "nominalCaliber": "4.6 mm",
+  "bullet": {
+    "diameter": 4.65,
+    "length": 18.6,
+    "mass": 2.7,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 7.8,
+      "tipDiameter": 0.8
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 7.5],
+      [0.25, 8],
+      [1.1, 8],
+      [1.1, 6.8],
+      [1.85, 6.8],
+      [2.91, 8.02],
+      [23.02, 7.75],
+      [26.03, 5.31],
+      [30.5, 5.31]
+    ]
+  },
+  "overallLength": 38.5,
+  "service": {
+    "from": 2001,
+    "to": null,
+    "where": {
+      "uk": "армії та поліція Німеччини й інших країн, лише зброя HK MP7",
+      "en": "armies and police of Germany and other countries, only in the HK MP7"
+    }
+  },
+  "weapons": [
+    "HK MP7"
+  ],
+  "description": {
+    "uk": "Відповідь Heckler & Koch на 5,7×28 мм: найменша куля в атласі, для компактного MP7. Показано оболонкову кулю масою 2,7 г; бронебійні кулі цього калібру суцільносталеві й легші.",
+    "en": "The Heckler & Koch answer to the 5.7×28mm: the smallest bullet in the atlas, for the compact MP7. Shown with the 2.7 g full metal jacket bullet; armor-piercing bullets in this caliber are solid steel and lighter."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 4,6 x 30",
+      "url": "https://web.archive.org/web/2020/https://www.cip-bobp.org/homologation/uploads/tdcc/tab-i/4-6-x-30-en.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Wikipedia: HK 4.6×30mm",
+      "url": "https://en.wikipedia.org/wiki/HK_4.6×30mm",
+      "note": {
+        "uk": "Роки, маса кулі 2.7 г, історія. Довжину кулі обчислено з маси.",
+        "en": "Years, bullet weight 2.7 g, history. The bullet length was calculated from the weight."
+      }
+    }
+  ]
+}

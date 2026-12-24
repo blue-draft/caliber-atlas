@@ -1,0 +1,100 @@
+{
+  "id": "300-winchester-magnum",
+  "type": "cartridge",
+  "name": {
+    "uk": ".300 Winchester Magnum",
+    "en": ".300 Winchester Magnum"
+  },
+  "aliases": [
+    ".300 Win Mag",
+    "7.62×67mmB"
+  ],
+  "epoch": "modern",
+  "year": 1963,
+  "country": "US",
+  "nominalCaliber": ".30",
+  "bullet": {
+    "diameter": 7.85,
+    "length": 34.37,
+    "mass": 12.31,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 18.2,
+      "tipDiameter": 1.6
+    },
+    "boatTail": {
+      "length": 4.5,
+      "endDiameter": 6.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 12.94],
+      [0.41, 13.51],
+      [1.27, 13.51],
+      [1.27, 12.07],
+      [2.21, 12.07],
+      [3.24, 13.51],
+      [5.59, 13.51],
+      [5.59, 13.03],
+      [55.78, 12.42],
+      [59.85, 8.63],
+      [66.55, 8.63]
+    ]
+  },
+  "overallLength": 84.84,
+  "service": {
+    "from": 1963,
+    "to": null,
+    "where": {
+      "uk": "мисливці та військові снайпери США",
+      "en": "hunters and US military snipers"
+    }
+  },
+  "weapons": [
+    "Winchester Model 70",
+    "Remington Model 700",
+    "Browning BLR",
+    "Sako TRG-42",
+    "Mk 13 Mod 5",
+    "M2010 ESR",
+    "Barrett MRAD"
+  ],
+  "description": {
+    "uk": "Магнум Winchester для полювання на велику дичину. Потовщений поясок біля дна гільзи впирається в патронник. Згодом став далекобійним набоєм американських снайперів. Показано кулю Sierra MatchKing масою 190 гранів.",
+    "en": "A Winchester magnum for big game. The raised belt near the case base stops the cartridge in the chamber. It later became a long-range round for US snipers. Shown with the 190-grain Sierra MatchKing bullet."
+  },
+  "approximate": [
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. III: 300 Win. Mag.",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-iii/tabiiical-en-page20.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі Sierra MatchKing 190 gr: 1.353 дюйма, тобто 34.37 мм. Форму носа й хвоста підібрано, щоб об’єм відповідав масі.",
+        "en": "Sierra MatchKing 190 gr bullet length: 1.353 in, which is 34.37 mm. The nose and boat tail were chosen so that the volume matches the weight."
+      }
+    },
+    {
+      "title": "Wikipedia: .300 Winchester Magnum",
+      "url": "https://en.wikipedia.org/wiki/.300_Winchester_Magnum",
+      "note": {
+        "uk": "Рік, історія",
+        "en": "Year, history"
+      }
+    }
+  ]
+}

@@ -35,7 +35,9 @@ describe.each(calibers.map((c) => [c.id, c] as const))('профіль %s', (_, 
     expect(2 * Math.max(...points.map((p) => p[1]))).toBeCloseTo(c.bullet.diameter, 6)
     // Густина за зовнішнім об'ємом: свинець 11.34, менше через канавки й порожнисте дно;
     // оболонкові кулі легші, особливо зі сталевим осердям; латунь близько 8.7.
-    const [min, max] = { lead: [9.3, 11.6], brass: [8.2, 9.1], 'bimetal-jacketed': [7.2, 9.5] }[
+    // Осердя SS190 зі сталі й алюмінію.
+    const byId: Record<string, number[]> = { '5-7x28': [4.3, 5.2] }
+    const [min, max] = byId[c.id] ?? { lead: [9.3, 11.6], brass: [8.2, 9.1], 'bimetal-jacketed': [7.2, 9.5] }[
       c.bullet.material as string
     ] ?? [7.8, 11.3]
     const density = (c.bullet.mass / volume(points)) * 1000
