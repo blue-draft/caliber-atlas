@@ -143,6 +143,18 @@
     "license": "CC BY 2.5",
     "page": "https://commons.wikimedia.org/wiki/File:FN_MINIMI_Standard_Right.jpg"
   },
+  "FN SCAR-H": {
+    "file": "fn-scar-h.png",
+    "author": "US Special Operations Command",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:FN_SCAR-L_and_SCAR-H.png"
+  },
+  "FN SCAR-L": {
+    "file": "fn-scar-l.png",
+    "author": "US Special Operations Command",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:FN_SCAR-L_and_SCAR-H.png"
+  },
   "Glock 17": {
     "file": "glock-17.jpg",
     "author": "Askild Antonsen",
