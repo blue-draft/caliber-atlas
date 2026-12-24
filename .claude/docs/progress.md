@@ -7,12 +7,11 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 - Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 20 calibers.
 - The "Дюйми ↔ мм" button opens a table of inch calibers and their metric counterparts.
 - Clicking a caliber opens a full card: drawing, service years, description, mass, materials, weapons, approximate values and sources.
+- Stage 4: a card has an "add to comparison" button; 2–4 picked calibers open in a dialog with drawings at one scale and a table.
 
-## Next: rest of stage 4
+## Next: stage 5, 3D
 
-Compare 2–4 calibers side by side or overlaid, at the same scale. The full caliber card is done.
-
-The user has not yet approved a design for the comparison. Show the result in the browser before proposing a commit.
+Three.js model from the same profile (`LatheGeometry`), materials, rotation. Agree with the user where it appears before building. Overlaying outlines in the comparison was offered as an optional extra.
 
 ## Decisions made by the user
 

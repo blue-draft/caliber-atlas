@@ -233,6 +233,62 @@ input {
   cursor: pointer;
 }
 
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button.primary {
+  border-color: var(--brass);
+}
+
+.compare-toggle {
+  margin-top: 20px;
+}
+
+.compare-bar {
+  position: sticky;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.compare-bar ul {
+  display: flex;
+  flex: 1 1 280px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  list-style: none;
+}
+
+.compare-bar li button {
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+figure {
+  margin: 0 0 12px;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 body:has(dialog[open]) {
   overflow: hidden;
 }

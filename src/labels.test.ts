@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { calibers } from './data'
-import { caliberFacts } from './labels'
+import { caliberFacts, compareRows } from './labels'
 
 const facts = (id: string) =>
   Object.fromEntries(caliberFacts(calibers.find((c) => c.id === id)!).map((f) => [f.label, f.value]))
@@ -24,5 +24,20 @@ describe('картка калібру', () => {
     expect(f['Маса кулі']).toMatch(/^≈ 32 г/)
     expect(f).not.toHaveProperty('Довжина кулі')
     expect(f).not.toHaveProperty('Матеріал гільзи')
+  })
+})
+
+describe('таблиця порівняння', () => {
+  const pick = (...ids: string[]) => ids.map((id) => calibers.find((c) => c.id === id)!)
+  const row = (ids: string[], label: string) =>
+    compareRows(pick(...ids)).find((r) => r.label === label)?.values
+
+  it('зберігає порядок калібрів і ставить «–», де даних не буває', () => {
+    expect(row(['357-magnum', 'brown-bess'], 'Довжина гільзи')).toEqual(['32,77 мм', '–'])
+    expect(row(['brown-bess', '357-magnum'], 'Діаметр кулі')).toEqual(['≈ 17,53 мм', '9,12 мм'])
+  })
+
+  it('не показує рядків, порожніх для всіх', () => {
+    expect(row(['357-magnum', '9x19-parabellum'], 'Калібр ствола')).toBeUndefined()
   })
 })

@@ -94,3 +94,47 @@ export function caliberFacts(c: Caliber): Fact[] {
   if (c.aliases.length > 0) facts.push({ label: 'Інші назви', value: c.aliases.join(', ') })
   return facts
 }
+
+/** Рядки таблиці порівняння: значення в порядку калібрів, «–» там, де даних не буває. */
+export function compareRows(calibers: Caliber[]): { label: string; values: string[] }[] {
+  const columns = calibers.map((c) => {
+    const approx = (field: Caliber['approximate'][number]) =>
+      c.approximate.includes(field) ? '≈ ' : ''
+    const facts: Fact[] = [
+      { label: 'Тип', value: typeLabels[c.type] },
+      { label: 'Використання', value: `${serviceYears(c)}, ${c.service.where.uk}` },
+      {
+        label: 'Діаметр кулі',
+        value: `${approx('bullet.diameter')}${formatNumber(c.bullet.diameter)} мм`,
+      },
+    ]
+    if (c.type === 'cartridge') {
+      const caseLength = c.case.profile.at(-1)![0]
+      facts.push(
+        { label: 'Довжина гільзи', value: `${approx('case.profile')}${formatNumber(caseLength)} мм` },
+        {
+          label: 'Довжина набою',
+          value: `${approx('overallLength')}${formatNumber(c.overallLength)} мм`,
+        },
+      )
+    }
+    return new Map([...facts, ...caliberFacts(c)].map((f) => [f.label, f.value]))
+  })
+  const order = [
+    'Тип',
+    'Рік появи',
+    'Використання',
+    'Калібр ствола',
+    'Діаметр кулі',
+    'Довжина кулі',
+    'Маса кулі',
+    'Довжина гільзи',
+    'Довжина набою',
+    'Матеріал кулі',
+    'Матеріал гільзи',
+    'Зброя',
+  ]
+  return order
+    .filter((label) => columns.some((column) => column.has(label)))
+    .map((label) => ({ label, values: columns.map((column) => column.get(label) ?? '–') }))
+}

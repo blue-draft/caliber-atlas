@@ -1,11 +1,20 @@
 import type { Caliber } from '../data/schema'
 import { approximateLabels, caliberFacts, serviceYears, typeLabels } from '../labels'
+import { MAX_COMPARED } from './CompareBar'
 import { Drawing } from './Drawing'
 import { Modal } from './Modal'
 
 /** Картка калібру: креслення, історія, дані та джерела. */
-export function CaliberDialog(props: { caliber: Caliber; span: number; onClose: () => void }) {
-  const { caliber, span, onClose } = props
+export function CaliberDialog(props: {
+  caliber: Caliber
+  span: number
+  compared: boolean
+  /** Уже обрано найбільшу кількість калібрів. */
+  compareFull: boolean
+  onToggleCompare: () => void
+  onClose: () => void
+}) {
+  const { caliber, span, compared, compareFull, onToggleCompare, onClose } = props
   return (
     <Modal
       title={
@@ -41,6 +50,18 @@ export function CaliberDialog(props: { caliber: Caliber; span: number; onClose: 
           ≈ Приблизні дані: {caliber.approximate.map((field) => approximateLabels[field]).join(', ')}.
         </p>
       )}
+      <button
+        type="button"
+        className="button compare-toggle"
+        disabled={compareFull && !compared}
+        onClick={onToggleCompare}
+      >
+        {compared
+          ? 'Прибрати з порівняння'
+          : compareFull
+            ? `Уже обрано ${MAX_COMPARED} калібри`
+            : 'Додати до порівняння'}
+      </button>
       <h3>Джерела</h3>
       <ul className="sources">
         {caliber.sources.map((source) => (

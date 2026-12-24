@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { CaliberDialog } from './components/CaliberDialog'
+import { CompareBar, MAX_COMPARED } from './components/CompareBar'
+import { CompareDialog } from './components/CompareDialog'
 import { DrawingDefs } from './components/Drawing'
 import { EquivalentsDialog } from './components/EquivalentsDialog'
 import { PX_PER_MM, Timeline } from './components/Timeline'
@@ -18,10 +20,19 @@ const range = {
 export function App() {
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string>()
+  const [comparedIds, setComparedIds] = useState<string[]>([])
+  const [showCompare, setShowCompare] = useState(false)
   const [showEquivalents, setShowEquivalents] = useState(false)
 
   const visible = searchCalibers(calibers, query)
   const selected = calibers.find((c) => c.id === selectedId)
+  const compared = comparedIds.map((id) => calibers.find((c) => c.id === id)!)
+
+  const toggleCompared = (id: string) =>
+    setComparedIds((ids) => {
+      if (ids.includes(id)) return ids.filter((other) => other !== id)
+      return ids.length < MAX_COMPARED ? [...ids, id] : ids
+    })
 
   return (
     <main>
@@ -56,9 +67,28 @@ export function App() {
           </button>
         </div>
       )}
+      {compared.length > 0 && (
+        <CompareBar
+          calibers={compared}
+          onRemove={toggleCompared}
+          onClear={() => setComparedIds([])}
+          onCompare={() => setShowCompare(true)}
+        />
+      )}
+      {showCompare && <CompareDialog calibers={compared} onClose={() => setShowCompare(false)} />}
       {showEquivalents && <EquivalentsDialog onClose={() => setShowEquivalents(false)} />}
       {selected && (
-        <CaliberDialog caliber={selected} span={span} onClose={() => setSelectedId(undefined)} />
+        <CaliberDialog
+          caliber={selected}
+          span={span}
+          compared={comparedIds.includes(selected.id)}
+          compareFull={comparedIds.length >= MAX_COMPARED}
+          onToggleCompare={() => {
+            toggleCompared(selected.id)
+            setSelectedId(undefined)
+          }}
+          onClose={() => setSelectedId(undefined)}
+        />
       )}
     </main>
   )

@@ -40,7 +40,7 @@ Every record lists its sources, and uncertain dimensions are marked as approxima
 - [x] Profile geometry and 2D drawings
 - [x] Main screen with a year timeline and search
 - [x] First 20 calibers
-- [ ] Caliber pages and side-by-side comparison
+- [x] Caliber cards and side-by-side comparison
 - [ ] 3D models
 - [ ] 50+ calibers, mobile version, Ukrainian and English interface
 

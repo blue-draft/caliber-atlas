@@ -79,7 +79,8 @@ function Hidden({ caliber, top }: { caliber: Extract<Caliber, { type: 'cartridge
 }
 
 /** Креслення в мм. Масштаб однаковий для всіх, доки однакові `span` і ширина на екрані. */
-export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
+export function Drawing(props: { caliber: Caliber; span: number; showHidden?: boolean }) {
+  const { caliber, span, showHidden = true } = props
   const profile = buildProfile(caliber)
   const { length, maxDiameter } = profile
   const { bullet, approximate } = caliber
@@ -98,7 +99,7 @@ export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
   }
 
   const noseStart = noseStartOf(caliber, profile)
-  const top = TOP + (caliber.type === 'cartridge' ? CALLOUTS : 0)
+  const top = TOP + (showHidden && caliber.type === 'cartridge' ? CALLOUTS : 0)
   const height = top + TOP + maxDiameter + lengths.length * ROW
 
   return (
@@ -109,7 +110,7 @@ export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
       aria-label={`Креслення: ${caliber.name.uk}`}
     >
       <Shape profile={profile} noseStart={noseStart} />
-      {caliber.type === 'cartridge' && <Hidden caliber={caliber} top={-half} />}
+      {showHidden && caliber.type === 'cartridge' && <Hidden caliber={caliber} top={-half} />}
       <line className="axis" x1={-2} x2={length + 2} y1={0} y2={0} />
       {lengths.map((d, i) => (
         <LengthDimension key={d.to} {...d} from={half + 0.8} y={half + (i + 1) * ROW} />
