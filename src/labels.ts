@@ -4,7 +4,7 @@ export const epochLabels: Record<Caliber['epoch'], { name: string; years: string
   flintlock: { name: 'Кремнієва зброя', years: 'XVII – поч. XIX ст.' },
   percussion: { name: 'Капсульна зброя', years: '1840–1860-ті' },
   'early-metallic': { name: 'Перші гільзи', years: '1850–1880-ті' },
-  smokeless: { name: 'Бездимний порох', years: '1886–1918' },
+  smokeless: { name: 'Бездимний порох', years: '1886–1930-ті' },
   modern: { name: 'Сучасні', years: 'від 1940-х' },
 }
 

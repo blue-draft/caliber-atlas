@@ -4,7 +4,7 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 ## Done
 
-- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 19 calibers.
+- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 20 calibers.
 - Clicking a caliber opens a dialog with the drawing, service years and description.
 
 ## Next: stage 4
@@ -18,7 +18,7 @@ The user has not yet approved a design for the comparison. Show the result in th
 
 - The main screen is a real year axis, not rows of buttons. No epoch or type filters; the type is shown in parentheses.
 - The drawing opens in a modal dialog.
-- 5.45×39mm was added to the original list of 18.
+- 5.45×39mm and .357 Magnum were added to the original list of 18.
 
 ## Open questions
 

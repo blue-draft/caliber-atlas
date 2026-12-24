@@ -41,6 +41,7 @@ The shotshell type is postponed until stage 6.
 - `22-short`, `44-henry`: bullet length was calculated from the mass; the narrower heel inside the case is not modelled.
 - `44-henry`: dimensions come from two measured specimens, not a standard.
 - `45-acp`: bullet length was calculated from the mass.
+- `357-magnum`: the bullet is a modern 158-grain semi-wadcutter quoted on a forum, not the 1935 original; the shoulder in front of the nose is not modelled.
 - `50-bmg`: bullet length comes from a news article; the boat tail (hidden in the case) was estimated from the mass.
 - `7-62x39`, `5-45x39`, `5-56x45-nato`: these bullets have a boat tail (hidden in the case), but no source gives its size, so it is not modelled.
 - `338-lapua-magnum`: bullet dimensions are an owner's measurements quoted in a search result.
