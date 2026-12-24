@@ -1,5 +1,6 @@
 import type { BulletCaliber, Caliber } from './data/schema'
 import type { UkraineStatus } from './data/ukraine'
+import type { StopId } from './intro'
 
 export const langs = ['uk', 'en'] as const
 export type Lang = (typeof langs)[number]
@@ -26,6 +27,15 @@ type CaseMaterial = Extract<Caliber, { type: 'cartridge' | 'shotshell' }>['case'
 
 /** Усі тексти інтерфейсу однією мовою; тип не дає забути переклад. */
 export interface Messages {
+  intro: {
+    label: string
+    lead: string
+    hint: string
+    skip: string
+    /** Що змінилося на кожній зупинці. */
+    stops: Record<StopId, string>
+    final: (total: number) => string
+  }
   search: string
   searchPlaceholder: string
   shown: (n: number, total: number) => string
@@ -36,6 +46,7 @@ export interface Messages {
   nothingFound: string
   showAll: string
   close: string
+  language: string
   view: string
   drawing: string
   model: string
@@ -86,6 +97,24 @@ export interface Messages {
 const ukPlural = new Intl.PluralRules('uk')
 
 const uk: Messages = {
+  intro: {
+    label: 'Вступ',
+    lead: 'Від мушкетної кулі до сучасного набою',
+    hint: 'Гортайте вниз',
+    skip: 'До атласу',
+    stops: {
+      'brown-bess':
+        'Кругла свинцева куля для гладкого ствола. Вона менша за канал: заряджати швидко, а влучати важко.',
+      'springfield-1861':
+        'Куля стала видовженою. Її порожнисте дно розширюється й входить у нарізи, тож вона летить далі й точніше.',
+      '45-colt': 'Капсуль, порох і куля тепер разом, в одній металевій гільзі.',
+      '30-06-springfield':
+        'Бездимний порох: куля стала тоншою, гострою і в мідній оболонці, а гільза довшою.',
+      '5-56x45-nato':
+        'Менший і легший набій, спільний для армій НАТО. Тризуб показує, що ним користується й українська армія.',
+    },
+    final: (total) => `Це лише п'ять зупинок. В атласі ${total} калібр${ukPlural.select(total) === 'one' ? '' : ukPlural.select(total) === 'few' ? 'и' : 'ів'}.`,
+  },
   search: 'Пошук',
   searchPlaceholder: 'Калібр, зброя, армія або рік',
   shown: (n, total) => `Показано ${n} з ${total}`,
@@ -96,6 +125,7 @@ const uk: Messages = {
   nothingFound: 'Нічого не знайдено.',
   showAll: 'Показати всі',
   close: 'Закрити',
+  language: 'Мова',
   view: 'Вигляд',
   drawing: 'Креслення',
   model: '3D',
@@ -198,6 +228,24 @@ const uk: Messages = {
 }
 
 const en: Messages = {
+  intro: {
+    label: 'Introduction',
+    lead: 'From the musket ball to the modern cartridge',
+    hint: 'Scroll down',
+    skip: 'To the atlas',
+    stops: {
+      'brown-bess':
+        'A round lead ball for a smooth barrel. It is smaller than the bore: quick to load, hard to aim.',
+      'springfield-1861':
+        'The bullet became elongated. Its hollow base expands into the rifling, so it flies farther and straighter.',
+      '45-colt': 'Primer, powder and bullet are now together in one metal case.',
+      '30-06-springfield':
+        'Smokeless powder: the bullet became thinner, pointed and copper-jacketed, and the case longer.',
+      '5-56x45-nato':
+        'A smaller, lighter cartridge shared by NATO armies. The trident shows that the Ukrainian army uses it too.',
+    },
+    final: (total) => `These are only five stops. The atlas has ${total} calibers.`,
+  },
   search: 'Search',
   searchPlaceholder: 'Caliber, weapon, army or year',
   shown: (n, total) => `Showing ${n} of ${total}`,
@@ -208,6 +256,7 @@ const en: Messages = {
   nothingFound: 'Nothing found.',
   showAll: 'Show all',
   close: 'Close',
+  language: 'Language',
   view: 'View',
   drawing: 'Drawing',
   model: '3D',

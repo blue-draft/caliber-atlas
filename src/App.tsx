@@ -4,13 +4,15 @@ import { CompareBar, MAX_COMPARED } from './components/CompareBar'
 import { CompareDialog } from './components/CompareDialog'
 import { DrawingDefs } from './components/Drawing'
 import { EquivalentsDialog } from './components/EquivalentsDialog'
+import { Intro } from './components/Intro'
+import { LangMenu } from './components/LangMenu'
 import { PX_PER_MM, Timeline } from './components/Timeline'
 import { Tryzub } from './components/Tryzub'
 import { calibers } from './data'
 import { usedByUkraine } from './data/ukraine'
 import { buildProfile } from './geometry/profile'
 import { initialLang, LangContext, saveLang } from './i18n'
-import { messages } from './messages'
+import { messages, type Lang } from './messages'
 import { searchCalibers } from './search'
 
 const span = Math.max(...calibers.map((c) => buildProfile(c).length))
@@ -35,8 +37,7 @@ export function App() {
     document.documentElement.lang = lang
   }, [lang])
 
-  const switchLang = () => {
-    const next = lang === 'uk' ? 'en' : 'uk'
+  const changeLang = (next: Lang) => {
     saveLang(next)
     setLang(next)
   }
@@ -55,14 +56,19 @@ export function App() {
 
   return (
     <LangContext value={lang}>
-      <main>
+      <nav className="top-bar">
+        <a className="button" href="#atlas">
+          {t.intro.skip} ↓
+        </a>
+        <button type="button" className="button" onClick={() => setShowEquivalents(true)}>
+          {t.inchToMm}
+        </button>
+        <LangMenu onChange={changeLang} />
+      </nav>
+      <Intro now={range.to} total={calibers.length} />
+      <main id="atlas">
         <DrawingDefs />
-        <header className="page-header">
-          <h1>Caliber Atlas</h1>
-          <button type="button" className="button" lang={lang === 'uk' ? 'en' : 'uk'} onClick={switchLang}>
-            {lang === 'uk' ? 'English' : 'Українська'}
-          </button>
-        </header>
+        <strong className="site-name">Caliber Atlas</strong>
         <div className="toolbar">
           <input
             type="search"
@@ -86,9 +92,6 @@ export function App() {
           <span className="scale-bar">
             <i style={{ width: 10 * PX_PER_MM }} /> {t.scale}
           </span>
-          <button type="button" className="button" onClick={() => setShowEquivalents(true)}>
-            {t.inchToMm}
-          </button>
         </div>
 
         {visible.length > 0 ? (

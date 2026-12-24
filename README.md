@@ -43,6 +43,7 @@ Every record lists its sources, and uncertain dimensions are marked as approxima
 - [x] Caliber cards and side-by-side comparison
 - [x] 3D models
 - [x] Ukrainian and English interface
+- [x] Scroll-through intro
 - [ ] 50+ calibers, mobile version
 
 ## Scope

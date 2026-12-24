@@ -13,14 +13,13 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 ## Next: stage 6
 
-Shotshells (12 gauge, .410) are done. Ukraine marks are done (trident on the case and on Ukrainian weapons, blue-yellow strip for foreign ones in service). English interface is done (switch in the header).
+Shotshells (12 gauge, .410) are done. Ukraine marks are done (trident on the case and on Ukrainian weapons, blue-yellow strip for foreign ones in service). English interface is done (flag dropdown in the fixed top bar). The intro "Three centuries in one scroll" is done; at the user's request its year axis is vertical, each item falls into the outline of the next version, and there are five stops before the atlas. It was checked only in an emulated phone, not on a real one.
 
 Order from here:
 
-1. **Intro (landing) above the timeline**, "Three centuries in one scroll". The full description is in `PLAN.md`. The user asked to write it down; coding has not started. Reuse `buildProfile`, `Shape` and the lazy `Model.tsx` (its `buildModel` is not exported yet); keep Three.js out of the main bundle.
-2. Mobile version: timeline, card, weapon photos on touch, 3D. Never checked on a phone.
-3. More calibers (goal 50+).
-4. Hosting, last (user's decision; GitHub Pages was suggested).
+1. Mobile version: timeline, card, weapon photos on touch, 3D. Never checked on a phone (the intro only in emulation).
+2. More calibers (goal 50+).
+3. Hosting, last (user's decision; GitHub Pages was suggested).
 
 Overlaying outlines in the comparison was offered as an optional extra.
 

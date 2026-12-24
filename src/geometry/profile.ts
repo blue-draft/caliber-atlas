@@ -161,3 +161,10 @@ export function volume(points: Point[]): number {
     return sum + (Math.PI / 3) * (x1 - x0) * (r0 ** 2 + r0 * r1 + r1 ** 2)
   }, 0)
 }
+
+/** Місце для знака на гільзі: найдовший рівний відрізок найдовшої її частини. */
+export function caseMark({ parts }: Profile): { x: number; diameter: number } {
+  const span = ({ points }: ProfilePart) => points.at(-1)![0] - points[0]![0]
+  const longest = parts.filter((p) => p.kind === 'case').toSorted((a, b) => span(b) - span(a))[0]!
+  return widestSpan(longest.points)
+}

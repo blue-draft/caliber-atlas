@@ -1,6 +1,6 @@
 import { epochs, type Caliber } from '../data/schema'
 import { usedByUkraine } from '../data/ukraine'
-import { buildProfile, noseStartOf, widestSpan, type Profile } from '../geometry/profile'
+import { buildProfile, caseMark, noseStartOf, type Profile } from '../geometry/profile'
 import { useLang } from '../i18n'
 import { serviceYears } from '../labels'
 import { Shape } from './Shape'
@@ -21,10 +21,8 @@ export interface YearRange {
 }
 
 /** Тризуб на гільзі: набій зараз використовує українська армія. */
-function CaseTryzub({ profile }: { profile: Profile }) {
-  const { x, diameter } = widestSpan(
-    profile.parts.filter((p) => p.kind === 'case').toSorted((a, b) => span(b) - span(a))[0]!.points,
-  )
+export function CaseTryzub({ profile }: { profile: Profile }) {
+  const { x, diameter } = caseMark(profile)
   const height = diameter * 0.66
   const width = height / TRYZUB_RATIO
   return (
@@ -38,8 +36,6 @@ function CaseTryzub({ profile }: { profile: Profile }) {
     />
   )
 }
-
-const span = ({ points }: Profile['parts'][number]) => points.at(-1)![0] - points[0]![0]
 
 function Row(props: { caliber: Caliber; range: YearRange; onSelect: () => void }) {
   const { caliber, range, onSelect } = props

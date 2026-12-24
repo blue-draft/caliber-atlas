@@ -1,0 +1,42 @@
+import { expect, test } from 'vitest'
+import { captionOpacity, introCalibers, outlineOpacity, stageAt, STEPS, stopYears, yearAt } from './intro'
+
+const steps = Array.from({ length: 501 }, (_, i) => (i / 500) * STEPS)
+
+test('усі вироби вступу є в атласі, роки йдуть за зростанням', () => {
+  expect(introCalibers.every(Boolean)).toBe(true)
+  expect(stopYears).toEqual([1722, 1855, 1873, 1906, 1980])
+})
+
+test('на зупинці виріб стоїть на своєму рядку посередині екрана', () => {
+  for (let i = 0; i < STEPS; i++)
+    expect(stageAt(i)).toEqual({ from: i, mix: 0, item: i, tape: i, align: 0 })
+  expect(stageAt(STEPS)).toMatchObject({ mix: 1, item: STEPS, tape: STEPS, align: 1 })
+})
+
+test('виріб помітно падає й не вертається вгору по шкалі', () => {
+  const stages = steps.map(stageAt)
+  stages.slice(1).forEach((s, i) => expect(s.item).toBeGreaterThanOrEqual(stages[i]!.item))
+  const drop = Math.max(...stages.map((s) => s.item - s.tape))
+  expect(drop).toBeGreaterThan(0.2)
+  expect(drop).toBeLessThan(0.45)
+})
+
+test('у мить влучання виріб лежить рівно, як контур', () => {
+  expect(stageAt(1.62)).toMatchObject({ item: 2, align: 1 })
+  expect(outlineOpacity(2, 1.62)).toBe(1)
+  expect(outlineOpacity(2, 2)).toBe(0)
+})
+
+test('підпис видно на зупинці й не видно під час падіння', () => {
+  expect(captionOpacity(1, 1)).toBe(1)
+  expect(captionOpacity(1, 1.3)).toBe(0)
+  expect(captionOpacity(2, 1.5)).toBe(0)
+})
+
+test('рік відповідає зупинці й не йде назад', () => {
+  stopYears.forEach((year, i) => expect(yearAt(i, 2026)).toBe(year))
+  expect(yearAt(STEPS, 2026)).toBe(2026)
+  const years = steps.map((p) => yearAt(p, 2026))
+  expect(years).toEqual(years.toSorted((a, b) => a - b))
+})

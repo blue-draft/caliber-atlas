@@ -17,13 +17,18 @@ src/components/Timeline.tsx → year axis with a silhouette and service bar per 
 src/components/Drawing.tsx → horizontal drawing with dimensions
 src/data/equivalents.ts    → inch ↔ metric caliber table; a new nominalCaliber must be added to a row (tested)
 src/components/Modal.tsx   → shared modal window
-src/components/EquivalentsDialog.tsx → inch ↔ metric table, opened by a toolbar button
+src/components/EquivalentsDialog.tsx → inch ↔ metric table, opened from the top bar
 src/components/CaliberDialog.tsx → full card (drawing, history, facts, sources), opened by clicking an item
 src/data/weapons.json      → weapon photo credits, keyed by the exact name in `weapons`; files in src/assets/weapons
 src/components/WeaponList.tsx → weapon names in the card, photo on hover, focus or tap
 src/data/ukraine.json      → calibers the Ukrainian army uses now, and weapon marks (`made` / `used`), each with a source
 src/components/Tryzub.tsx  → trident symbol, weapon marks and their legend
 src/components/Model.tsx   → rotatable 3D model, loaded lazily when the user picks 3D
+src/three/model.ts         → caliber → Three.js group, shared by the card and the intro
+src/three/introScene.ts    → intro 3D scene: morph between items, trident decal
+src/intro.ts               → intro stops; scroll position → fall, morph, opacities and year (pure functions)
+src/components/Intro.tsx   → intro above the atlas: scroll loop, captions, vertical year axis
+src/geometry/envelope.ts   → outline in a fixed number of points, so one item can morph into another
 src/components/CompareBar.tsx → sticky panel with the calibers picked for comparison (up to 4)
 src/components/CompareDialog.tsx → drawings at one scale (`span` = longest picked) and a data table
 src/App.tsx                → main screen and its state
@@ -49,10 +54,22 @@ src/App.tsx                → main screen and its state
 
 ## 3D
 
-- `Model.tsx` is the only file that imports Three.js; keep it behind `lazy()` so the main bundle stays small.
+- Only `Model.tsx` and `src/three/` import Three.js; load them with `lazy()` or `import()` so the main bundle stays small.
 - One lathe surface per smooth run. The primer is a disc on the case base; the hollow base of Minié bullets is not modelled.
 - It renders on change, not every frame, and must dispose geometry, materials and the renderer on unmount.
 - Headless Chrome needs `--enable-unsafe-swiftshader` for WebGL.
+
+## Intro
+
+- The section is 5 screens high with a sticky stage; scrolling is native. Scroll position maps to 0…5: five stops (the first shares the title screen), then the present day.
+- The year axis is vertical. Rows are evenly spaced, `ROW` (80%) of the stage apart, in `Intro.tsx` and in `.intro-tape`; ticks between them are 10 years.
+- `stageAt` moves the item along the axis faster than the axis itself, so on screen it falls into the dashed outline of the next version. At the hit it must be side-on (`align` = 1) to match the outline.
+- One animation loop in `Intro.tsx` drives the year, the axis and the scene, only while the intro is visible. The 3D chunk loads then too.
+- SVG silhouettes show until 3D is ready or when WebGL is missing. `--mm` in CSS sets the scale for both.
+- At rest the real model is shown; between stops a single surface interpolates the two envelopes, with per-vertex color, roughness and metalness.
+- With reduced motion it is one static screen without 3D.
+- The top bar (link to the atlas, inch ↔ mm table, `LangMenu` with a flag per language) is in `App.tsx`: fixed, always dark, 56px high; `scroll-padding-top` and the observer margin in `Intro.tsx` depend on that height.
+- `#atlas` skips the intro. The stage is always dark (`color-scheme: dark`).
 
 ## Timeline
 

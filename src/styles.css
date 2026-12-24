@@ -600,9 +600,333 @@ thead th {
   background: linear-gradient(#0057b8 50%, #ffd700 50%);
 }
 
-.page-header {
+/* Панель завжди вгорі, тож перехід до атласу й фокус лишають під неї місце. */
+html {
+  scroll-padding-top: 56px;
+}
+
+.top-bar {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 56px;
+  padding: 0 16px;
+  background: rgb(16 18 21 / 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.top-bar .button {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .top-bar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .top-bar .button {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+}
+
+.site-name {
+  display: block;
+  font-size: 2rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Вступ завжди темний. Тема системи діє лише на атлас. */
+.intro {
+  --mm: calc(min(68vw, 860px) / 84.84);
+  --gap: max(56px, var(--mm) * 14);
+  height: 500vh;
+  height: 500svh;
+  background: #101215;
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.intro.still {
+  height: auto;
+}
+
+.intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 340px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 55% at 50% 45%, #2a2e34, transparent);
+}
+
+/* Сцена бере звідси свій масштаб: ширина найдовшого набою. */
+.intro-ruler {
+  position: absolute;
+  width: calc(var(--mm) * 84.84);
+}
+
+/* Виріб падає поверх шкали й підписів. */
+.intro-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-scene canvas {
+  display: block;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.5s;
+}
+
+.intro-scene canvas:active {
+  cursor: grabbing;
+}
+
+.intro.ready canvas {
+  opacity: 1;
+}
+
+/* Шкала їде вгору; рядки стоять через 80% екрана, як ROW в Intro.tsx. */
+.intro-tape {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--tape, 0) * -80%));
+}
+
+.intro-row {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 0;
+  text-align: center;
+}
+
+.intro-silhouette {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s;
+}
+
+/* 3D готове: на шкалі лишається порожній контур, у який падає виріб. */
+.intro.ready .intro-silhouette {
+  opacity: calc(var(--outline, 0) * 0.75);
+  transition: none;
+}
+
+.intro.ready .intro-silhouette .part {
+  fill: none;
+  stroke: var(--brass);
+  stroke-dasharray: 6 5;
+}
+
+.intro.ready .intro-silhouette :is(.part line, .case-tryzub) {
+  display: none;
+}
+
+.intro-silhouette .part > * {
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.intro-above,
+.intro-below {
+  position: absolute;
+  right: 40px;
+  left: 40px;
+  opacity: var(--caption, 1);
+}
+
+.intro-above {
+  bottom: var(--gap);
+}
+
+.intro-below {
+  top: var(--gap);
+}
+
+.intro h1 {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.intro h2 {
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+}
+
+.intro p {
+  max-width: 46ch;
+  margin: 8px auto 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.intro .intro-lead {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+}
+
+.intro .intro-hint {
+  margin-top: 20px;
+}
+
+.intro-first {
+  color: var(--brass);
+}
+
+.intro-year {
+  position: absolute;
+  right: 0;
+  bottom: calc(55% + var(--gap));
+  left: 0;
+  color: var(--brass);
+  font-size: clamp(2.6rem, 9vw, 5.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  opacity: var(--year, 0);
+}
+
+.intro-axis {
+  position: absolute;
+  top: 45%;
+  left: max(20px, 50% - 540px);
+  width: 2px;
+  height: 400%;
+  background: #3b4046;
+}
+
+.intro-passed {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--tape, 0) * 20%);
+  background: var(--brass);
+}
+
+.intro-tick {
+  position: absolute;
+  left: 0;
+  width: 10px;
+  height: 1px;
+  background: #5a6068;
+}
+
+.intro-dot {
+  position: absolute;
+  left: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+
+.intro-dot::before {
+  position: absolute;
+  top: 50%;
+  left: -26px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  background: #101215;
+  content: '';
+  transform: translateY(-50%);
+}
+
+/* На вузькому екрані набій займає місце підписів шкали; рік і так стоїть над ним. */
+@media (max-width: 800px) {
+  .intro-dot {
+    width: 0;
+    height: 0;
+    font-size: 0;
+  }
+}
+
+/* Низький екран (телефон боком): усе ближче до набою. */
+@media (max-height: 520px) {
+  .intro {
+    --mm: calc(min(48vw, 380px) / 84.84);
+    --gap: 52px;
+  }
+
+  .intro h1,
+  .intro-year {
+    font-size: 2rem;
+  }
+
+  .intro-above .intro-lead,
+  .intro .intro-hint {
+    display: none;
+  }
+}
+
+.lang-flag {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+}
+
+.top-bar .lang-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-menu {
+  position: fixed;
+  inset: 52px 16px auto auto;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.4);
+}
+
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lang-menu button:hover {
+  background: var(--line);
+}
+
+.lang-menu button[aria-current='true'] {
+  color: var(--brass);
+  font-weight: 600;
 }
