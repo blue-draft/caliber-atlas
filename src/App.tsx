@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { CaliberDialog } from './components/CaliberDialog'
 import { CompareBar, MAX_COMPARED } from './components/CompareBar'
 import { CompareDialog } from './components/CompareDialog'
@@ -37,6 +37,15 @@ export function App() {
     document.documentElement.lang = lang
   }, [lang])
 
+  // Фільтр змінили посеред списку: показуємо результати від початку, панель лишається на місці.
+  const results = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const list = results.current!
+    const bar = list.previousElementSibling!
+    const hidden = bar.getBoundingClientRect().bottom - list.getBoundingClientRect().top
+    if (hidden > 1) window.scrollBy({ top: -hidden, behavior: 'instant' })
+  }, [query, onlyUkraine])
+
   const changeLang = (next: Lang) => {
     saveLang(next)
     setLang(next)
@@ -68,7 +77,12 @@ export function App() {
       <Intro now={range.to} total={calibers.length} />
       <main id="atlas" style={{ '--longest': span + 1 } as CSSProperties}>
         <DrawingDefs />
-        <strong className="site-name">Caliber Atlas</strong>
+        <div className="atlas-head">
+          <strong className="site-name">Caliber Atlas</strong>
+          <span className="scale-bar">
+            <i /> {t.scale}
+          </span>
+        </div>
         <div className="toolbar">
           <input
             type="search"
@@ -89,28 +103,27 @@ export function App() {
           <span role="status">
             {t.shown(visible.length, calibers.length)}
           </span>
-          <span className="scale-bar">
-            <i /> {t.scale}
-          </span>
         </div>
 
-        {visible.length > 0 ? (
-          <Timeline calibers={visible} range={range} onSelect={setSelectedId} />
-        ) : (
-          <div className="empty">
-            <p>{t.nothingFound}</p>
-            <button
-              type="button"
-              className="button"
-              onClick={() => {
-                setQuery('')
-                setOnlyUkraine(false)
-              }}
-            >
-              {t.showAll}
-            </button>
-          </div>
-        )}
+        <div className="results" ref={results}>
+          {visible.length > 0 ? (
+            <Timeline calibers={visible} range={range} onSelect={setSelectedId} />
+          ) : (
+            <div className="empty">
+              <p>{t.nothingFound}</p>
+              <button
+                type="button"
+                className="button"
+                onClick={() => {
+                  setQuery('')
+                  setOnlyUkraine(false)
+                }}
+              >
+                {t.showAll}
+              </button>
+            </div>
+          )}
+        </div>
         {compared.length > 0 && (
           <CompareBar
             calibers={compared}

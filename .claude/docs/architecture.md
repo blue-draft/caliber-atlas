@@ -78,6 +78,7 @@ src/App.tsx                → main screen and its state
 
 ## Timeline
 
+- The toolbar (search, Ukraine filter, counter) is sticky under the top bar inside `main`, height `--toolbar`. `.results` is never shorter than the screen, so a short list cannot shift the page; changing a filter while scrolled down jumps to the start of the results (`App.tsx`).
 - Up to 700px wide (`NARROW` in `src/media.ts`, the same limit in `styles.css`) the axis is vertical: year on the left, items one under another, epoch headings stick under the top bar. Same markup, only CSS; rows pass `--start`, `--end`, `--w`, `--h`, and `--mm` is the shared scale, reduced so that the longest item fits.
 - Horizontal axis is years, from the earliest `service.from` rounded down to 50, to the current year. Search does not change the range.
 - One row per caliber, grouped by epoch and ordered by `service.from`. The silhouette starts at `service.from`; the bar spans the service period and ends with an arrow when `service.to` is `null`.

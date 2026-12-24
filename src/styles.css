@@ -23,6 +23,7 @@ body {
 main {
   /* Масштаб силуетів на шкалі; те саме число в PX_PER_MM. */
   --mm: 3px;
+  --toolbar: 60px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px 16px 48px;
@@ -54,18 +55,50 @@ input {
   outline-offset: 2px;
 }
 
-.toolbar {
+.atlas-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
-  margin: 16px 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 8px;
   color: var(--muted);
   font-size: 0.9rem;
 }
 
+/* Тримається під верхнім меню, доки на екрані атлас; до вступу не заходить. */
+.toolbar {
+  position: sticky;
+  z-index: 2;
+  top: 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--toolbar);
+  margin: 0 -16px;
+  padding: 0 16px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.toolbar .button {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Не нижчі за екран: інакше короткий список зрушив би сторінку, а з нею й панель. */
+.results {
+  display: flow-root;
+  min-height: calc(100vh - 56px - var(--toolbar));
+  overflow-anchor: none;
+}
+
 .toolbar input {
-  flex: 1 1 280px;
+  text-overflow: ellipsis;
+  flex: 1 1 0;
+  min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -158,6 +191,7 @@ input {
 
 .item {
   position: relative;
+  scroll-margin-top: calc(var(--toolbar) + 40px);
   margin-left: min(var(--start) * 100%, 100% - var(--w) * var(--mm));
   display: flex;
   align-items: center;
@@ -656,7 +690,7 @@ html {
 }
 
 .site-name {
-  display: block;
+  color: var(--ink);
   font-size: 2rem;
 }
 
@@ -1098,6 +1132,21 @@ html {
   main {
     /* Найдовший набій атласу вміщується праворуч від років. */
     --mm: min(3px, (100vw - 96px) / var(--longest));
+    --toolbar: 84px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 4px 8px;
+  }
+
+  .toolbar .button {
+    padding-inline: 10px;
+  }
+
+  .toolbar [role='status'] {
+    flex-basis: 100%;
   }
 
   .timeline-scroll {
@@ -1118,7 +1167,7 @@ html {
   .epoch h2 {
     position: sticky;
     z-index: 1;
-    top: 56px;
+    top: calc(56px + var(--toolbar));
     display: block;
     margin: 12px 0 0;
     padding: 8px 0;
