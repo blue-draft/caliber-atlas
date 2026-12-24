@@ -1,10 +1,12 @@
-import { lazy, Suspense, useState } from 'react'
+import { Fragment, lazy, Suspense, useState } from 'react'
 import type { Caliber } from '../data/schema'
+import { splitWeapons, ukraine, usedByUkraine } from '../data/ukraine'
 import { weaponPhoto } from '../data/weapons'
 import { approximateLabels, caliberFacts, serviceYears, typeLabels } from '../labels'
 import { MAX_COMPARED } from './CompareBar'
 import { Drawing } from './Drawing'
 import { Modal } from './Modal'
+import { UkraineLegend } from './Tryzub'
 import { WeaponList } from './WeaponList'
 
 /** Three.js великий, тому завантажується лише після вибору 3D. */
@@ -22,6 +24,9 @@ export function CaliberDialog(props: {
 }) {
   const { caliber, span, compared, compareFull, onToggleCompare, onClose } = props
   const [in3d, setIn3d] = useState(false)
+  const { marked, rest } = usedByUkraine(caliber.id)
+    ? splitWeapons(caliber.weapons)
+    : { marked: [], rest: caliber.weapons }
   const photos = caliber.weapons.flatMap((name) => {
     const photo = weaponPhoto(name, caliber.id)
     return photo ? [{ name, ...photo }] : []
@@ -76,12 +81,34 @@ export function CaliberDialog(props: {
       </p>
       <p>{caliber.description.uk}</p>
       <dl className="facts">
-        {caliberFacts(caliber).map(({ label, value }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{label === 'Зброя' ? <WeaponList names={caliber.weapons} caliberId={caliber.id} /> : value}</dd>
-          </div>
-        ))}
+        {caliberFacts(caliber).map(({ label, value }) =>
+          label === 'Зброя' ? (
+            <Fragment key={label}>
+              {marked.length > 0 && (
+                <div>
+                  <dt>В Україні</dt>
+                  <dd>
+                    <WeaponList names={marked} caliberId={caliber.id} marked />
+                    <UkraineLegend />
+                  </dd>
+                </div>
+              )}
+              {rest.length > 0 && (
+                <div>
+                  <dt>{marked.length > 0 ? 'Інша зброя' : label}</dt>
+                  <dd>
+                    <WeaponList names={rest} caliberId={caliber.id} />
+                  </dd>
+                </div>
+              )}
+            </Fragment>
+          ) : (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ),
+        )}
       </dl>
       {caliber.approximate.length > 0 && (
         <p className="service">
@@ -111,6 +138,20 @@ export function CaliberDialog(props: {
           </li>
         ))}
       </ul>
+      {marked.length > 0 && (
+        <p className="legend">
+          Зброя в Україні, Wikipedia:{' '}
+          {marked.map((name, i) => (
+            <span key={name}>
+              {i > 0 && ', '}
+              <a href={ukraine.weapons[name]!.source} target="_blank" rel="noreferrer">
+                {name}
+              </a>
+            </span>
+          ))}
+          .
+        </p>
+      )}
       {photos.length > 0 && (
         <p className="legend">
           Фото зброї, Wikimedia Commons:{' '}

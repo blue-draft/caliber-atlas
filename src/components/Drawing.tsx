@@ -3,6 +3,7 @@ import { buildProfile, noseStartOf } from '../geometry/profile'
 import { hiddenParts, shotshellParts, shotshellPrimer } from '../geometry/hidden'
 import { formatNumber as format } from '../labels'
 import { Shape } from './Shape'
+import { TryzubSymbol } from './Tryzub'
 
 /** Поля навколо виробу для розмірних ліній, мм. */
 const LEFT = 20
@@ -164,10 +165,11 @@ export function Drawing(props: { caliber: Caliber; span: number; showHidden?: bo
   )
 }
 
-/** Спільна стрілка для розмірних ліній; рендериться один раз на сторінку. */
+/** Спільні стрілка для розмірних ліній і тризуб; рендериться один раз на сторінку. */
 export function DrawingDefs() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <TryzubSymbol />
       <marker
         id="arrow"
         viewBox="0 0 6 4"

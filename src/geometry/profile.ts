@@ -143,6 +143,17 @@ export function noseStartOf(caliber: Caliber, { length }: Profile): number {
   return 'length' in bullet ? length - bullet.nose.length : length / 2
 }
 
+/** Найдовша рівна ділянка гільзи: її середина й найменший діаметр. */
+export function widestSpan(points: Point[]): { x: number; diameter: number } {
+  let best = { length: 0, x: 0, diameter: 0 }
+  points.slice(1).forEach(([x1, r1], i) => {
+    const [x0, r0] = points[i]!
+    if (x1 - x0 > best.length)
+      best = { length: x1 - x0, x: (x0 + x1) / 2, diameter: 2 * Math.min(r0, r1) }
+  })
+  return { x: best.x, diameter: best.diameter }
+}
+
 /** Об'єм тіла обертання, мм³. */
 export function volume(points: Point[]): number {
   return points.slice(1).reduce((sum, [x1, r1], i) => {

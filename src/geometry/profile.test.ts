@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { calibers } from '../data'
-import { buildProfile, bulletPoints, volume } from './profile'
+import { buildProfile, bulletPoints, volume, widestSpan } from './profile'
 
 const withBullet = calibers.filter((c) => c.type !== 'shotshell')
 const get = (id: string) => withBullet.find((c) => c.id === id)!
@@ -81,4 +81,12 @@ it('дробовий набій ділиться на металеве дно й
   expect([cap!.material, tube!.material]).toEqual(['brass', 'plastic'])
   expect(cap!.points.at(-1)).toEqual(tube!.points[0])
   expect(tube!.points[0]![0]).toBe(12)
+})
+
+it('найдовша ділянка гільзи лежить між проточкою та схилом', () => {
+  const [shell] = buildProfile(get('5-56x45-nato')).parts
+  const { x, diameter } = widestSpan(shell!.points)
+  expect(x).toBeGreaterThan(10)
+  expect(x).toBeLessThan(30)
+  expect(diameter).toBeGreaterThan(8)
 })

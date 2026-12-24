@@ -5,7 +5,9 @@ import { CompareDialog } from './components/CompareDialog'
 import { DrawingDefs } from './components/Drawing'
 import { EquivalentsDialog } from './components/EquivalentsDialog'
 import { PX_PER_MM, Timeline } from './components/Timeline'
+import { Tryzub } from './components/Tryzub'
 import { calibers } from './data'
+import { usedByUkraine } from './data/ukraine'
 import { buildProfile } from './geometry/profile'
 import { searchCalibers } from './search'
 
@@ -19,12 +21,15 @@ const range = {
 
 export function App() {
   const [query, setQuery] = useState('')
+  const [onlyUkraine, setOnlyUkraine] = useState(false)
   const [selectedId, setSelectedId] = useState<string>()
   const [comparedIds, setComparedIds] = useState<string[]>([])
   const [showCompare, setShowCompare] = useState(false)
   const [showEquivalents, setShowEquivalents] = useState(false)
 
-  const visible = searchCalibers(calibers, query)
+  const visible = searchCalibers(calibers, query).filter(
+    (c) => !onlyUkraine || usedByUkraine(c.id),
+  )
   const selected = calibers.find((c) => c.id === selectedId)
   const compared = comparedIds.map((id) => calibers.find((c) => c.id === id)!)
 
@@ -46,6 +51,15 @@ export function App() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <button
+          type="button"
+          className="button"
+          aria-pressed={onlyUkraine}
+          title="Тризуб на гільзі: набій зараз використовує українська армія"
+          onClick={() => setOnlyUkraine(!onlyUkraine)}
+        >
+          <Tryzub /> Зараз в Україні
+        </button>
         <span role="status">
           Показано {visible.length} з {calibers.length}
         </span>
@@ -62,8 +76,15 @@ export function App() {
       ) : (
         <div className="empty">
           <p>Нічого не знайдено.</p>
-          <button type="button" className="button" onClick={() => setQuery('')}>
-            Очистити пошук
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              setQuery('')
+              setOnlyUkraine(false)
+            }}
+          >
+            Показати всі
           </button>
         </div>
       )}

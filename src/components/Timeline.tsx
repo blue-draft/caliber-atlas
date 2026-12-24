@@ -1,7 +1,9 @@
 import { epochs, type Caliber } from '../data/schema'
-import { buildProfile, noseStartOf } from '../geometry/profile'
+import { usedByUkraine } from '../data/ukraine'
+import { buildProfile, noseStartOf, widestSpan, type Profile } from '../geometry/profile'
 import { epochLabels, serviceYears, typeLabels } from '../labels'
 import { Shape } from './Shape'
+import { TRYZUB_RATIO } from './Tryzub'
 
 /** Єдиний масштаб усіх набоїв на шкалі. */
 export const PX_PER_MM = 3
@@ -16,6 +18,27 @@ export interface YearRange {
   from: number
   to: number
 }
+
+/** Тризуб на гільзі: набій зараз використовує українська армія. */
+function CaseTryzub({ profile }: { profile: Profile }) {
+  const { x, diameter } = widestSpan(
+    profile.parts.filter((p) => p.kind === 'case').toSorted((a, b) => span(b) - span(a))[0]!.points,
+  )
+  const height = diameter * 0.66
+  const width = height / TRYZUB_RATIO
+  return (
+    <use
+      href="#tryzub"
+      className="case-tryzub"
+      x={x - width / 2}
+      y={-height / 2}
+      width={width}
+      height={height}
+    />
+  )
+}
+
+const span = ({ points }: Profile['parts'][number]) => points.at(-1)![0] - points[0]![0]
 
 function Row(props: { caliber: Caliber; range: YearRange; onSelect: () => void }) {
   const { caliber, range, onSelect } = props
@@ -46,6 +69,7 @@ function Row(props: { caliber: Caliber; range: YearRange; onSelect: () => void }
           aria-hidden="true"
         >
           <Shape profile={profile} noseStart={noseStartOf(caliber, profile)} />
+          {usedByUkraine(caliber.id) && <CaseTryzub profile={profile} />}
         </svg>
         <span className="item-text">
           <b>{caliber.name.uk}</b> <span>({typeLabels[caliber.type]})</span>

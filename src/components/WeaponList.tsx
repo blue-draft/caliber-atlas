@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { ukraine } from '../data/ukraine'
 import { weaponPhoto } from '../data/weapons'
+import { UkraineMark } from './Tryzub'
 
 const WIDTH = 300
 const GAP = 8
@@ -11,7 +13,8 @@ interface Preview {
 }
 
 /** Назви зброї; фото з'являється після наведення, фокуса або дотику. */
-export function WeaponList({ names, caliberId }: { names: string[]; caliberId: string }) {
+export function WeaponList(props: { names: string[]; caliberId: string; marked?: boolean }) {
+  const { names, caliberId, marked = false } = props
   const [preview, setPreview] = useState<Preview>()
   const photo = preview && weaponPhoto(preview.name, caliberId)
 
@@ -26,6 +29,7 @@ export function WeaponList({ names, caliberId }: { names: string[]; caliberId: s
     <ul className="weapons">
       {names.map((name) => (
         <li key={name}>
+          {marked && <UkraineMark status={ukraine.weapons[name]!.status} />}
           {weaponPhoto(name, caliberId) ? (
             <button
               type="button"

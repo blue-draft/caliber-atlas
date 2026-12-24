@@ -1,0 +1,148 @@
+{
+  "calibers": [
+    "5-45x39",
+    "5-56x45-nato",
+    "7-62x39",
+    "7-62x51-nato",
+    "7-62x54r",
+    "9x18-makarov",
+    "9x19-parabellum",
+    "338-lapua-magnum",
+    "50-bmg",
+    "12-gauge"
+  ],
+  "weapons": {
+    "«Малюк»": {
+      "status": "made",
+      "source": "https://en.wikipedia.org/wiki/IPI_Vulcan_Malyuk"
+    },
+    "UAR-10": {
+      "status": "made",
+      "source": "https://en.wikipedia.org/wiki/Zbroyar_Z-10"
+    },
+    "Форт-12": {
+      "status": "made",
+      "source": "https://en.wikipedia.org/wiki/Fort-12"
+    },
+    "Форт-17": {
+      "status": "made",
+      "source": "https://en.wikipedia.org/wiki/Fort-17"
+    },
+    "Кулемет Максима": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/PM_M1910"
+    },
+    "СВД": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/SVD_(rifle)"
+    },
+    "ПКМ": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/PK_machine_gun"
+    },
+    "Glock 17": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Glock"
+    },
+    "CZ Scorpion Evo 3": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/CZ_Scorpion_Evo_3"
+    },
+    "Browning M2": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/M2_Browning"
+    },
+    "Barrett M82": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Barrett_M82"
+    },
+    "McMillan TAC-50": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/McMillan_TAC-50"
+    },
+    "Barrett MRAD": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Barrett_MRAD"
+    },
+    "АКМ": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/AKM"
+    },
+    "РПК": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/RPK"
+    },
+    "РПК-74": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/RPK"
+    },
+    "Zastava M70": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Zastava_M70_(assault_rifle)"
+    },
+    "CZ Bren 2": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/CZ_805_BREN"
+    },
+    "Пістолет Макарова": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Makarov_pistol"
+    },
+    "АПС": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Stechkin_automatic_pistol"
+    },
+    "FN FAL": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/FN_FAL"
+    },
+    "HK G3": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Heckler_&_Koch_G3"
+    },
+    "HK417": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Heckler_&_Koch_HK417"
+    },
+    "M110": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/M110_Semi-Automatic_Sniper_System"
+    },
+    "АК-74": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/AK-74"
+    },
+    "АКС-74У": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/AKS-74U"
+    },
+    "M16A2": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/M16_rifle"
+    },
+    "M4": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/M4_carbine"
+    },
+    "FN Minimi": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/FN_Minimi"
+    },
+    "HK G36": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Heckler_&_Koch_G36"
+    },
+    "HK416": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Heckler_&_Koch_HK416"
+    },
+    "FB MSBS Grot": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/FB_MSBS_Grot"
+    },
+    "Mossberg 500": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/Mossberg_500"
+    }
+  }
+}

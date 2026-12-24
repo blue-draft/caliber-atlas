@@ -48,6 +48,7 @@ Photos are optional: a weapon without one is plain text. Only free licenses from
 - `44-henry`: dimensions come from two measured specimens, not a standard.
 - `45-acp`: bullet length was calculated from the mass.
 - `357-magnum`: the bullet is a modern 158-grain semi-wadcutter quoted on a forum, not the 1935 original; the shoulder in front of the nose is not modelled.
+- `ukraine.json`: mark a weapon only with a source; without one leave it out. Public, general facts only: no quantities, units or locations. Police-only use is not marked.
 - `12-gauge`, `410-bore`: SAAMI leaves the cap height optional; ours come from a hull listing and from the SAAMI picture.
 - `22-long-rifle`, `380-acp`, `9x18-makarov`, `50-ae`: bullet length was calculated from the mass.
 - `7-62x51-nato`, `40-sw`: bullet length came from a search result; the shop pages could not be opened. The M80 boat tail is not modelled.

@@ -570,3 +570,32 @@ thead th {
 .arrow {
   fill: var(--muted);
 }
+
+.tryzub {
+  width: 0.6em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.12em;
+}
+
+.case-tryzub {
+  fill: #241a08;
+  opacity: 0.8;
+}
+
+.ukraine-mark {
+  margin-right: 5px;
+  color: light-dark(#0057b8, #ffd700);
+}
+
+.legend .tryzub {
+  color: light-dark(#0057b8, #ffd700);
+}
+
+.flag {
+  display: inline-block;
+  width: 14px;
+  height: 9px;
+  border-radius: 1px;
+  background: linear-gradient(#0057b8 50%, #ffd700 50%);
+}

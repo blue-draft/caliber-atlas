@@ -18,6 +18,8 @@ src/components/EquivalentsDialog.tsx → inch ↔ metric table, opened by a tool
 src/components/CaliberDialog.tsx → full card (drawing, history, facts, sources), opened by clicking an item
 src/data/weapons.json      → weapon photo credits, keyed by the exact name in `weapons`; files in src/assets/weapons
 src/components/WeaponList.tsx → weapon names in the card, photo on hover, focus or tap
+src/data/ukraine.json      → calibers the Ukrainian army uses now, and weapon marks (`made` / `used`), each with a source
+src/components/Tryzub.tsx  → trident symbol, weapon marks and their legend
 src/components/Model.tsx   → rotatable 3D model, loaded lazily when the user picks 3D
 src/components/CompareBar.tsx → sticky panel with the calibers picked for comparison (up to 4)
 src/components/CompareDialog.tsx → drawings at one scale (`span` = longest picked) and a data table
