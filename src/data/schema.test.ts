@@ -13,9 +13,12 @@ const issues = (value: unknown) =>
   caliberSchema.safeParse(value).error?.issues.map((i) => i.path.join('.')) ?? []
 
 describe('записи', () => {
-  it('усі 5 записів етапу 1 проходять валідацію', () => {
+  it('усі записи проходять валідацію', () => {
     expect(calibers.map((c) => c.id)).toEqual([
+      'long-rifle',
+      'charleville',
       'brown-bess',
+      'enfield-1853',
       'springfield-1861',
       '45-70-government',
       '9x19-parabellum',

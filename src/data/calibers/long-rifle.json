@@ -1,0 +1,56 @@
+{
+  "id": "long-rifle",
+  "type": "round-ball",
+  "name": {
+    "uk": "Куля довгої рушниці .45",
+    "en": ".45 long rifle ball"
+  },
+  "aliases": [
+    "Kentucky rifle",
+    "Pennsylvania rifle"
+  ],
+  "epoch": "flintlock",
+  "year": 1700,
+  "country": "US",
+  "nominalCaliber": ".45",
+  "boreDiameter": 11.43,
+  "bullet": {
+    "diameter": 11.18,
+    "mass": 8.3,
+    "material": "lead"
+  },
+  "service": {
+    "from": 1700,
+    "to": 1900,
+    "where": {
+      "uk": "мисливці, поселенці й ополчення Північної Америки",
+      "en": "hunters, settlers and militia in North America"
+    }
+  },
+  "weapons": [
+    "Довга рушниця (Kentucky / Pennsylvania rifle)"
+  ],
+  "description": {
+    "uk": "Куля американської нарізної рушниці, яку робили окремі майстри, тож єдиного калібру не було: найчастіше траплялися .40–.48. Кулю загортали в промащений клаптик тканини, який щільно входив у нарізи.",
+    "en": "Ball of the American rifled long gun. Individual gunsmiths made them, so there was no single caliber; .40 to .48 was most common. The ball was wrapped in a greased cloth patch that gripped the rifling."
+  },
+  "approximate": [
+    "year",
+    "service",
+    "boreDiameter",
+    "bullet.diameter",
+    "bullet.mass"
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Long rifle",
+      "url": "https://en.wikipedia.org/wiki/Long_rifle",
+      "note": "Найпоширеніші калібри .40–.48, приблизні роки використання"
+    },
+    {
+      "title": "Speer: Lead Round Ball .440",
+      "url": "https://www.speer.com/bullets/lead-round-balls/19-5129.html",
+      "note": "Діаметр .440 для ствола .45 і маса 127 гранів: сучасна куля, а не історичний зразок"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ An interactive atlas of bullets and cartridges, from the round lead balls of fli
 
 Each caliber is described by its dimensions in a JSON file. The code turns those dimensions into a profile and draws it as an SVG, with every caliber shown at the same scale. Adding a caliber means adding data, not drawing by hand.
 
-> Work in progress. Five calibers are available so far: Brown Bess, .58 Springfield Minié, .45-70 Government, 9×19mm Parabellum and .30-06 Springfield.
+> Work in progress. Eight calibers are available so far: .45 long rifle, Charleville, Brown Bess, .577 Enfield, .58 Springfield Minié, .45-70 Government, 9×19mm Parabellum and .30-06 Springfield.
 
 ## Tech stack
 
@@ -36,9 +36,10 @@ Every record lists its sources, and uncertain dimensions are marked as approxima
 
 ## Roadmap
 
-- [x] Data schema and the first five calibers
+- [x] Data schema and the first calibers
 - [x] Profile geometry and 2D drawings
-- [ ] Main screen with a timeline, filters and search; 18 calibers
+- [x] Main screen with a year timeline and search
+- [ ] 18 calibers
 - [ ] Caliber pages and side-by-side comparison
 - [ ] 3D models
 - [ ] 50+ calibers, mobile version, Ukrainian and English interface

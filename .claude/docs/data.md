@@ -37,5 +37,7 @@ The shotshell type is postponed until stage 6.
 
 - `9x19-parabellum`: bullet length came from a search result; the SIG page could not be opened.
 - `30-06-springfield`: bullet length is from a hobby project; the nose was calculated for a 7-caliber ogive.
+- `enfield-1853`: no source gives the bullet length; it and the nose were chosen to match the 530-grain mass.
+- `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.
 - `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.
 - `weapons`: some examples have no separate source.

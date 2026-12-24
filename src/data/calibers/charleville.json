@@ -1,0 +1,55 @@
+{
+  "id": "charleville",
+  "type": "round-ball",
+  "name": {
+    "uk": "Куля мушкета Charleville",
+    "en": "Charleville musket ball"
+  },
+  "aliases": [
+    "Fusil modèle 1717",
+    "Fusil modèle 1777",
+    ".69 Charleville"
+  ],
+  "epoch": "flintlock",
+  "year": 1717,
+  "country": "FR",
+  "nominalCaliber": ".69",
+  "boreDiameter": 17.53,
+  "bullet": {
+    "diameter": 16.33,
+    "mass": 25.9,
+    "material": "lead"
+  },
+  "service": {
+    "from": 1717,
+    "to": 1840,
+    "where": {
+      "uk": "французька армія, Континентальна армія США",
+      "en": "French Army, US Continental Army"
+    }
+  },
+  "weapons": [
+    "Charleville Model 1717",
+    "Charleville Model 1777"
+  ],
+  "description": {
+    "uk": "Куля основного французького гладкоствольного мушкета. Розмір задавали кількістю куль з одного лівра свинцю: 18–20 штук. Багато таких мушкетів Франція передала американцям під час Війни за незалежність.",
+    "en": "Ball of the standard French smoothbore musket. Its size was set by the number of balls cast from one livre of lead: 18 to 20. France supplied many of these muskets to the Americans during the War of Independence."
+  },
+  "approximate": [
+    "bullet.diameter",
+    "bullet.mass"
+  ],
+  "sources": [
+    {
+      "title": "Veteran Arms: Caliber Related Questions About 18th Century Muskets",
+      "url": "https://veteranarms.com/blog/71-aren-t-charleville-muskets-supposed-to-be-69-caliber-are-brown-bess-muskets-75-caliber-and-other-caliber-related-questions-about-18th-century-muskets",
+      "note": "Кулі .629–.652, більшість збережених близько .643. Масу обчислено для свинцю, вона відповідає 18–20 кулям з лівра."
+    },
+    {
+      "title": "Wikipedia: Charleville musket",
+      "url": "https://en.wikipedia.org/wiki/Charleville_musket",
+      "note": "Канал ствола .69, роки служби, користувачі"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export const epochLabels: Record<Caliber['epoch'], { name: string; years: string
 
 export const typeLabels: Record<Caliber['type'], string> = {
   'round-ball': 'кругла куля',
-  minie: 'куля Міньє',
+  minie: 'куля типу Міньє',
   cartridge: 'унітарний набій',
 }
 

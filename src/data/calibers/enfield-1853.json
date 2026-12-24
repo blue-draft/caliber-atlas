@@ -1,0 +1,59 @@
+{
+  "id": "enfield-1853",
+  "type": "minie",
+  "name": {
+    "uk": "Куля Притчетта .577 Enfield",
+    "en": ".577 Enfield Pritchett bullet"
+  },
+  "aliases": [
+    "Pattern 1853 Enfield",
+    "P53 Enfield"
+  ],
+  "epoch": "percussion",
+  "year": 1853,
+  "country": "GB",
+  "nominalCaliber": ".577",
+  "boreDiameter": 14.66,
+  "bullet": {
+    "diameter": 14.43,
+    "length": 26.5,
+    "mass": 34.3,
+    "material": "lead",
+    "nose": {
+      "shape": "ogive",
+      "length": 15,
+      "tipDiameter": 4
+    }
+  },
+  "service": {
+    "from": 1853,
+    "to": 1867,
+    "where": {
+      "uk": "британська армія, обидві сторони Громадянської війни в США",
+      "en": "British Army, both sides of the American Civil War"
+    }
+  },
+  "weapons": [
+    "Pattern 1853 Enfield"
+  ],
+  "description": {
+    "uk": "Гладка куля без канавок із порожнистим дном: її заряджали разом із промащеним папером патрона. Після скарг на туге заряджання в Індії діаметр зменшили з .568 до .55 дюйма. Показано початковий варіант.",
+    "en": "Smooth-sided hollow-base bullet without grooves, loaded together with the greased paper of its cartridge. After complaints about hard loading in India the diameter was reduced from .568 to .55 inch. The original version is shown."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Pattern 1853 Enfield",
+      "url": "https://en.wikipedia.org/wiki/Pattern_1853_Enfield",
+      "note": "Канал ствола .577, маса 530 гранів, діаметр .568 і пізніше .55, роки служби"
+    },
+    {
+      "title": "College Hill Arsenal: Pritchett Marked P-1853 Enfield Mold",
+      "url": "https://collegehillarsenal.com/pritchett-marked-p-1853-enfield-mold",
+      "note": "Оригінальна форма для лиття: діаметр близько .570, блок завдовжки 1 1/8 дюйма. Довжину кулі не вказано, її обчислено з маси."
+    }
+  ]
+}
