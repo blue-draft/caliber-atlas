@@ -26,6 +26,8 @@ src/components/Tryzub.tsx  → trident symbol, weapon marks and their legend
 src/components/Model.tsx   → rotatable 3D model, loaded lazily when the user picks 3D
 src/three/model.ts         → caliber → Three.js group, shared by the card and the intro
 src/three/introScene.ts    → intro 3D scene: morph between items, trident decal
+src/three/weapons.ts       → simplified weapon models for the intro: outlines traced from the photo in `weapons.json`, in photo pixels
+src/three/weaponModel.ts   → those outlines → Three.js group (lofts, bevelled plates, tubes)
 src/intro.ts               → intro stops; scroll position → fall, morph, opacities and year (pure functions)
 src/components/Intro.tsx   → intro above the atlas: scroll loop, captions, vertical year axis
 src/geometry/envelope.ts   → outline in a fixed number of points, so one item can morph into another
@@ -61,12 +63,13 @@ src/App.tsx                → main screen and its state
 
 ## Intro
 
-- The section is 5 screens high with a sticky stage; scrolling is native. Scroll position maps to 0…5: five stops (the first shares the title screen), then the present day.
-- The year axis is vertical. Rows are evenly spaced, `ROW` (80%) of the stage apart, in `Intro.tsx` and in `.intro-tape`; ticks between them are 10 years.
+- The section is 4 screens high with a sticky stage; scrolling is native. Scroll position maps to 0…5: five stops (the first shares the title screen), then the present day.
+- The year axis is vertical. Rows are evenly spaced, `ROW` (60%) of the stage apart, in `Intro.tsx` and in `.intro-tape`; ticks between them are 10 years.
 - `stageAt` moves the item along the axis faster than the axis itself, so on screen it falls into the dashed outline of the next version. At the hit it must be side-on (`align` = 1) to match the outline.
 - One animation loop in `Intro.tsx` drives the year, the axis and the scene, only while the intro is visible. The 3D chunk loads then too.
 - SVG silhouettes show until 3D is ready or when WebGL is missing. `--mm` in CSS sets the scale for both.
 - At rest the real model is shown; between stops a single surface interpolates the two envelopes, with per-vertex color, roughness and metalness.
+- Weapons under the caption are drawn by code, external shape only, no internal parts. Thicknesses are approximate; the overall length has a source and a test. They are fitted to the screen, not to the common scale, sway instead of spinning, and are hidden on screens lower than 520px. `weaponAt` keeps a weapon until the middle of the fall; the last one stays. The label credits the traced photo (some are CC BY-SA).
 - With reduced motion it is one static screen without 3D.
 - The top bar (link to the atlas, inch ↔ mm table, `LangMenu` with a flag per language) is in `App.tsx`: fixed, always dark, 56px high; `scroll-padding-top` and the observer margin in `Intro.tsx` depend on that height.
 - `#atlas` skips the intro. The stage is always dark (`color-scheme: dark`).

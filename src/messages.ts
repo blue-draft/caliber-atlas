@@ -35,6 +35,8 @@ export interface Messages {
     /** Що змінилося на кожній зупинці. */
     stops: Record<StopId, string>
     final: (total: number) => string
+    centimetres: (n: number) => string
+    traced: string
   }
   search: string
   searchPlaceholder: string
@@ -113,6 +115,8 @@ const uk: Messages = {
       '5-56x45-nato':
         'Менший і легший набій, спільний для армій НАТО. Тризуб показує, що ним користується й українська армія.',
     },
+    centimetres: (n) => `${n} см`,
+    traced: 'Макет за фото',
     final: (total) => `Це лише п'ять зупинок. В атласі ${total} калібр${ukPlural.select(total) === 'one' ? '' : ukPlural.select(total) === 'few' ? 'и' : 'ів'}.`,
   },
   search: 'Пошук',
@@ -244,6 +248,8 @@ const en: Messages = {
       '5-56x45-nato':
         'A smaller, lighter cartridge shared by NATO armies. The trident shows that the Ukrainian army uses it too.',
     },
+    centimetres: (n) => `${n} cm`,
+    traced: 'Model based on a photo',
     final: (total) => `These are only five stops. The atlas has ${total} calibers.`,
   },
   search: 'Search',

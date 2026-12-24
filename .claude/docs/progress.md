@@ -15,6 +15,8 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 Shotshells (12 gauge, .410) are done. Ukraine marks are done (trident on the case and on Ukrainian weapons, blue-yellow strip for foreign ones in service). English interface is done (flag dropdown in the fixed top bar). The intro "Three centuries in one scroll" is done; at the user's request its year axis is vertical, each item falls into the outline of the next version, and there are five stops before the atlas. It was checked only in an emulated phone, not on a real one.
 
+Code-drawn 3D weapons are in the intro for all five stops (the user liked the style). "Малюк" is drawn without the suppressor, sight and device seen in its photo; its 712 mm length comes from Wikipedia only. Also proposed for the intro, not decided: three changing numbers (diameter, mass, length) and a drafting grid in the background.
+
 Order from here:
 
 1. Mobile version: timeline, card, weapon photos on touch, 3D. Never checked on a phone (the intro only in emulation).

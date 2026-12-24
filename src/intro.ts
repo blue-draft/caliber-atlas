@@ -57,10 +57,20 @@ export function captionOpacity(row: number, p: number): number {
   return p >= row ? 1 - smooth((p - row - 0.04) / 0.16) : smooth((p - row + 0.32) / 0.22)
 }
 
+/**
+ * Зброя на екрані: чия вона і де, від 1 (ще праворуч за краєм) через 0 (на місці) до -1.
+ * Лишається до середини падіння, а остання вже не від'їжджає.
+ */
+export function weaponAt(p: number): { row: number; shift: number } {
+  const row = Math.min(STEPS - 1, Math.floor(p + 0.4))
+  if (row === STEPS - 1 && p >= row) return { row, shift: 0 }
+  return { row, shift: p >= row ? 0 - smooth((p - row - 0.35) / 0.25) : 1 - smooth((p - row + 0.4) / 0.3) }
+}
+
 /** Видимість контуру: коротко на покинутому місці й довше там, куди виріб падає. */
 export function outlineOpacity(row: number, p: number): number {
   if (p >= row) return Math.min(smooth((p - row - DROP) / 0.12), 1 - smooth((p - row - 0.26) / 0.12))
-  return 1 - smooth((p - row + 0.3) / 0.15)
+  return Math.min(smooth((p - row + 0.68) / 0.18), 1 - smooth((p - row + 0.3) / 0.15))
 }
 
 /** Рік навпроти середини екрана; останній рядок – `now`. */

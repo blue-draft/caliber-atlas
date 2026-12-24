@@ -657,8 +657,8 @@ html {
 .intro {
   --mm: calc(min(68vw, 860px) / 84.84);
   --gap: max(56px, var(--mm) * 14);
-  height: 500vh;
-  height: 500svh;
+  height: 400vh;
+  height: 400svh;
   background: #101215;
   color: var(--ink);
   color-scheme: dark;
@@ -706,11 +706,11 @@ html {
   opacity: 1;
 }
 
-/* Шкала їде вгору; рядки стоять через 80% екрана, як ROW в Intro.tsx. */
+/* Шкала їде вгору; рядки стоять через 60% екрана, як ROW в Intro.tsx. */
 .intro-tape {
   position: absolute;
   inset: 0;
-  transform: translateY(calc(var(--tape, 0) * -80%));
+  transform: translateY(calc(var(--tape, 0) * -60%));
 }
 
 .intro-row {
@@ -789,7 +789,7 @@ html {
 }
 
 .intro .intro-hint {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .intro-first {
@@ -815,7 +815,7 @@ html {
   top: 45%;
   left: max(20px, 50% - 540px);
   width: 2px;
-  height: 400%;
+  height: 300%;
   background: #3b4046;
 }
 
@@ -929,4 +929,39 @@ html {
 .lang-menu button[aria-current='true'] {
   color: var(--brass);
   font-weight: 600;
+}
+
+/* Підпис під зброєю, біля низу екрана; з'являється разом із 3D. */
+.intro .intro-weapon {
+  position: absolute;
+  right: 40px;
+  bottom: 8px;
+  left: 40px;
+  max-width: none;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-align: center;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-weapon a {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  color: inherit;
+  font-size: 0.7rem;
+  opacity: 0.75;
+  pointer-events: auto;
+}
+
+.intro:not(.ready) .intro-weapon {
+  display: none;
+}
+
+@media (max-height: 520px) {
+  .intro .intro-weapon {
+    display: none;
+  }
 }

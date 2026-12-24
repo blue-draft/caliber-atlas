@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { usedByUkraine } from '../data/ukraine'
+import { weaponPhoto } from '../data/weapons'
 import { buildProfile, noseStartOf } from '../geometry/profile'
 import { useLang } from '../i18n'
 import {
@@ -10,9 +11,12 @@ import {
   STEPS,
   stopIds,
   stopYears,
+  weaponAt,
   yearAt,
 } from '../intro'
+import { localName } from '../labels'
 import type { IntroScene } from '../three/introScene'
+import { weaponModels } from '../three/weapons'
 import { Shape } from './Shape'
 import { CaseTryzub, PX_PER_MM } from './Timeline'
 
@@ -22,7 +26,12 @@ const last = STEPS - 1
 
 /** Висота виробу на екрані й відстань між рядками шкали, частки екрана; див. `.intro` у стилях. */
 const MIDDLE = 0.45
-const ROW = 0.8
+const ROW = 0.6
+/** Центр зброї під підписом і місце для неї, частки екрана. */
+const WEAPON = 0.85
+const WEAPON_HEIGHT = 0.17
+
+const weapons = stopIds.map((id) => weaponModels[id])
 
 const motionQuery = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 const watchMotion = (notify: () => void) => {
@@ -80,6 +89,7 @@ export function Intro({ now, total }: { now: number; total: number }) {
     const section = sectionRef.current!
     const stage = stageRef.current!
     const rows = [...stage.querySelectorAll<HTMLElement>('.intro-row')]
+    const labels = [...stage.querySelectorAll<HTMLElement>('.intro-weapon')]
     let scene: IntroScene | undefined
     let loading = false
     let stopped = false
@@ -122,7 +132,25 @@ export function Intro({ now, total }: { now: number; total: number }) {
       })
       // Останнє падіння веде до атласу: набій зменшується до його масштабу.
       const small = Math.min(1, PX_PER_MM / pxPerMm)
+      // Зброя в'їжджає праворуч і від'їжджає ліворуч уже під час падіння.
+      const weapon = weaponAt(p)
+      const weaponWidth = Math.min(width * 0.8, 680)
+      labels.forEach((label, i) => {
+        const opacity = i === weapon.row ? 1 - Math.min(1, Math.abs(weapon.shift) * 2) : 0
+        label.style.opacity = String(opacity)
+        label.style.visibility = opacity > 0 ? 'visible' : 'hidden'
+      })
       scene?.draw({
+        weapon:
+          height > 520
+            ? {
+                index: weapon.row,
+                x: width / 2 + weapon.shift * (width + weaponWidth) * 0.55,
+                y: height * WEAPON,
+                width: weaponWidth,
+                height: height * WEAPON_HEIGHT,
+              }
+            : undefined,
         from,
         to: Math.min(from + 1, last),
         mix,
@@ -140,7 +168,7 @@ export function Intro({ now, total }: { now: number; total: number }) {
       try {
         const { createIntroScene } = await import('../three/introScene')
         if (stopped) return
-        scene = createIntroScene(sceneRef.current!, introCalibers)
+        scene = createIntroScene(sceneRef.current!, introCalibers, weapons)
         measure()
         setReady(true)
       } catch {
@@ -232,6 +260,18 @@ export function Intro({ now, total }: { now: number; total: number }) {
           <>
             <div ref={yearRef} className="intro-year" aria-hidden="true" />
             <div ref={sceneRef} className="intro-scene" />
+            {stopIds.map((id, i) => {
+              const { name, length } = weapons[i]!
+              const photo = weaponPhoto(name, id)!
+              return (
+                <p key={id} className="intro-weapon">
+                  {localName(name, lang)}, {t.intro.centimetres(Math.round(length / 10))}
+                  <a href={photo.page} target="_blank" rel="noreferrer">
+                    {t.intro.traced}: {photo.author}, {photo.license}
+                  </a>
+                </p>
+              )
+            })}
           </>
         )}
       </div>

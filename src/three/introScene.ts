@@ -20,6 +20,8 @@ import { usedByUkraine } from '../data/ukraine'
 import { envelope, radiusAt } from '../geometry/envelope'
 import { buildProfile, caseMark } from '../geometry/profile'
 import { buildModel, disposeObject, surfaces } from './model'
+import { buildWeapon } from './weaponModel'
+import type { WeaponModel } from './weapons'
 
 /** Вузьке поле: близький кінець набою не роздувається й не закриває підпис. */
 const FIELD_OF_VIEW = 10
@@ -31,7 +33,20 @@ const START_TURN = -0.5
 /** Швидкість обертання, рад/с. */
 const SPIN = 0.35
 
+/** Скільки зброя стоїть за набоєм, мм: він пролітає перед нею. */
+const BEHIND = 60
+
+export interface WeaponFrame {
+  index: number
+  /** Центр у пікселях і найбільший розмір на екрані. */
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
 export interface Frame {
+  weapon?: WeaponFrame
   /** Індекси виробів і перетворення між ними. */
   from: number
   to: number
@@ -186,7 +201,11 @@ function tryzubDecals(caliber: Caliber): Group {
 }
 
 /** Сцена вступу. Кидає помилку, якщо WebGL недоступний. */
-export function createIntroScene(host: HTMLElement, calibers: Caliber[]): IntroScene {
+export function createIntroScene(
+  host: HTMLElement,
+  calibers: Caliber[],
+  weapons: WeaponModel[],
+): IntroScene {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   host.append(renderer.domElement)
@@ -212,6 +231,11 @@ export function createIntroScene(host: HTMLElement, calibers: Caliber[]): IntroS
     holder.add(model)
     return model
   })
+  const weaponGroups = weapons.map((weapon) => {
+    const group = buildWeapon(weapon)
+    scene.add(group)
+    return group
+  })
   const morph = createMorph()
   holder.add(morph.mesh)
 
@@ -224,6 +248,11 @@ export function createIntroScene(host: HTMLElement, calibers: Caliber[]): IntroS
   let turn = START_TURN
   let tilt = TILT
   let dragging: number | undefined
+  /** Тягнуть зброю, а не набій. */
+  let onWeapon = false
+  let weaponTurn = 0
+  let weaponTop = Infinity
+  let clock = 0
   let lastX = 0
   let lastY = 0
 
@@ -231,15 +260,17 @@ export function createIntroScene(host: HTMLElement, calibers: Caliber[]): IntroS
   const down = (e: PointerEvent) => {
     if (e.button !== 0) return
     dragging = e.pointerId
+    onWeapon = e.offsetY > weaponTop
     lastX = e.clientX
     lastY = e.clientY
     canvas.setPointerCapture(e.pointerId)
   }
   const move = (e: PointerEvent) => {
     if (e.pointerId !== dragging) return
-    turn += (e.clientX - lastX) * 0.008
+    if (onWeapon) weaponTurn += (e.clientX - lastX) * 0.008
+    else turn += (e.clientX - lastX) * 0.008
     // Палець угору або вниз прокручує сторінку, тож нахил лише для мишки.
-    if (e.pointerType === 'mouse')
+    if (e.pointerType === 'mouse' && !onWeapon)
       tilt = Math.min(1.2, Math.max(-1.2, tilt + (e.clientY - lastY) * 0.008))
     lastX = e.clientX
     lastY = e.clientY
@@ -253,8 +284,8 @@ export function createIntroScene(host: HTMLElement, calibers: Caliber[]): IntroS
   canvas.addEventListener('pointercancel', up)
 
   return {
-    draw({ from, to, mix, align, x, y, pxPerMm, scale, dt }) {
-      if (dragging === undefined) {
+    draw({ from, to, mix, align, x, y, pxPerMm, scale, dt, weapon }) {
+      if (dragging === undefined || onWeapon) {
         if (align === 0) turn += SPIN * dt
         tilt += (TILT - tilt) * Math.min(1, dt * 1.5)
       }
@@ -274,6 +305,21 @@ export function createIntroScene(host: HTMLElement, calibers: Caliber[]): IntroS
       camera.position.set(0, 0, distance)
       holder.scale.setScalar(scale)
       holder.position.set((x - width / 2) / pxPerMm, (height / 2 - y) / pxPerMm, 0)
+
+      clock += dt
+      if (dragging === undefined || !onWeapon) weaponTurn *= Math.exp(-dt * 1.2)
+      weaponTop = weapon ? weapon.y - weapon.height / 2 : Infinity
+      weaponGroups.forEach((group, i) => {
+        group.visible = i === weapon?.index
+        if (!group.visible) return
+        // Далі від камери все меншає, тож розмір і зсув збільшено на стільки ж.
+        const far = (distance + BEHIND) / distance / pxPerMm
+        const { size } = group.userData
+        group.scale.setScalar(Math.min(weapon!.width / size.x, weapon!.height / size.y) * far)
+        group.position.set((weapon!.x - width / 2) * far, (height / 2 - weapon!.y) * far, -BEHIND)
+        // Похитується, а не крутиться: з торця зброю не впізнати.
+        group.rotation.set(0.12, Math.sin(clock * 0.45) * 0.5 + weaponTurn, 0)
+      })
       renderer.render(scene, camera)
     },
     resize(w, h) {

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { captionOpacity, introCalibers, outlineOpacity, stageAt, STEPS, stopYears, yearAt } from './intro'
+import { captionOpacity, introCalibers, outlineOpacity, stageAt, STEPS, stopYears, weaponAt, yearAt } from './intro'
 
 const steps = Array.from({ length: 501 }, (_, i) => (i / 500) * STEPS)
 
@@ -39,4 +39,13 @@ test('рік відповідає зупинці й не йде назад', () 
   expect(yearAt(STEPS, 2026)).toBe(2026)
   const years = steps.map((p) => yearAt(p, 2026))
   expect(years).toEqual(years.toSorted((a, b) => a - b))
+})
+
+test('зброя не зникає від невеликої прокрутки, а остання лишається до атласу', () => {
+  expect(weaponAt(1)).toEqual({ row: 1, shift: 0 })
+  expect(weaponAt(1.35).shift).toBeCloseTo(0)
+  expect(weaponAt(1.59).shift).toBeLessThan(-0.99)
+  expect(weaponAt(1.61)).toMatchObject({ row: 2 })
+  expect(weaponAt(1.61).shift).toBeGreaterThan(0.99)
+  expect(weaponAt(STEPS)).toEqual({ row: STEPS - 1, shift: 0 })
 })
