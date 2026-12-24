@@ -9,10 +9,11 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 - Clicking a caliber opens a full card: drawing, service years, description, mass, materials, weapons, approximate values and sources.
 - Stage 4: a card has an "add to comparison" button; 2–4 picked calibers open in a dialog with drawings at one scale and a table.
 - Hovering a weapon name in the card shows its photo.
+- Stage 5: the card switches between the drawing and a rotatable 3D model.
 
-## Next: stage 5, 3D
+## Next: stage 6
 
-Three.js model from the same profile (`LatheGeometry`), materials, rotation. Agree with the user where it appears before building. Overlaying outlines in the comparison was offered as an optional extra.
+More calibers (goal 50+), shotshells (12 gauge), mobile version, English interface, hosting. The user wants hosting done last; agree on the order of the rest. Overlaying outlines in the comparison was offered as an optional extra.
 
 ## Decisions made by the user
 

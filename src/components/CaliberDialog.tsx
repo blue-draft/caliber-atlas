@@ -1,3 +1,4 @@
+import { lazy, Suspense, useState } from 'react'
 import type { Caliber } from '../data/schema'
 import { weaponPhoto } from '../data/weapons'
 import { approximateLabels, caliberFacts, serviceYears, typeLabels } from '../labels'
@@ -5,6 +6,9 @@ import { MAX_COMPARED } from './CompareBar'
 import { Drawing } from './Drawing'
 import { Modal } from './Modal'
 import { WeaponList } from './WeaponList'
+
+/** Three.js великий, тому завантажується лише після вибору 3D. */
+const Model = lazy(() => import('./Model'))
 
 /** Картка калібру: креслення, історія, дані та джерела. */
 export function CaliberDialog(props: {
@@ -17,6 +21,7 @@ export function CaliberDialog(props: {
   onClose: () => void
 }) {
   const { caliber, span, compared, compareFull, onToggleCompare, onClose } = props
+  const [in3d, setIn3d] = useState(false)
   const photos = caliber.weapons.flatMap((name) => {
     const photo = weaponPhoto(name)
     return photo ? [{ name, ...photo }] : []
@@ -31,14 +36,34 @@ export function CaliberDialog(props: {
       }
       onClose={onClose}
     >
-      <Drawing caliber={caliber} span={span} />
-      {caliber.type === 'cartridge' && (
-        <p className="legend">
-          {caliber.case.primer !== 'rimfire' && '1 – капсуль, '}2 – порох, 3 – куля в гільзі.{' '}
-          {caliber.case.primer === 'rimfire' &&
-            'Окремого капсуля немає: запальна суміш у фланці гільзи. '}
-          Штрихова лінія показує сховане в гільзі, схематично.
-        </p>
+      <div className="view-toggle" role="group" aria-label="Вигляд">
+        <button type="button" className="button" aria-pressed={!in3d} onClick={() => setIn3d(false)}>
+          Креслення
+        </button>
+        <button type="button" className="button" aria-pressed={in3d} onClick={() => setIn3d(true)}>
+          3D
+        </button>
+      </div>
+      {in3d ? (
+        <Suspense fallback={<div className="model">Завантаження…</div>}>
+          <Model caliber={caliber} />
+          <p className="legend">
+            Обертайте мишкою або пальцем, коліщатко змінює відстань. Розмір підігнано під вікно, це
+            не спільний масштаб.
+          </p>
+        </Suspense>
+      ) : (
+        <>
+          <Drawing caliber={caliber} span={span} />
+          {caliber.type === 'cartridge' && (
+            <p className="legend">
+              {caliber.case.primer !== 'rimfire' && '1 – капсуль, '}2 – порох, 3 – куля в гільзі.{' '}
+              {caliber.case.primer === 'rimfire' &&
+                'Окремого капсуля немає: запальна суміш у фланці гільзи. '}
+              Штрихова лінія показує сховане в гільзі, схематично.
+            </p>
+          )}
+        </>
       )}
       <p className="service">
         {serviceYears(caliber)}, {caliber.service.where.uk}

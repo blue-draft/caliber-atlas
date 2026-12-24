@@ -6,6 +6,7 @@ src/data/schema.ts         → Zod schema and the Caliber type
 src/data/index.ts          → loading and validation, exports calibers
 src/geometry/profile.ts    → dimensions → profile
 src/geometry/hidden.ts     → parts hidden in the case (seated bullet, primer), dashed in Drawing
+src/geometry/runs.ts       → splits a profile at creases so 3D edges stay sharp
 src/search.ts              → search (pure function)
 src/labels.ts              → Ukrainian labels, number format, rows of the caliber card
 src/components/Shape.tsx   → profile → SVG outline, shared by the two below
@@ -17,6 +18,7 @@ src/components/EquivalentsDialog.tsx → inch ↔ metric table, opened by a tool
 src/components/CaliberDialog.tsx → full card (drawing, history, facts, sources), opened by clicking an item
 src/data/weapons.json      → weapon photo credits, keyed by the exact name in `weapons`; files in src/assets/weapons
 src/components/WeaponList.tsx → weapon names in the card, photo on hover, focus or tap
+src/components/Model.tsx   → rotatable 3D model, loaded lazily when the user picks 3D
 src/components/CompareBar.tsx → sticky panel with the calibers picked for comparison (up to 4)
 src/components/CompareDialog.tsx → drawings at one scale (`span` = longest picked) and a data table
 src/App.tsx                → main screen and its state
@@ -29,7 +31,7 @@ src/App.tsx                → main screen and its state
 - JSON holds diameters, the profile holds radii.
 - For a cartridge the bullet is clipped at the case mouth: the part hidden in the case is not drawn.
 - `bulletPoints(bullet)` gives the whole bullet; `volume(points)` gives its volume for the mass check.
-- Geometry does not depend on React or SVG. 3D (stage 5) uses the same points for `LatheGeometry`; do not add separate dimensions for it.
+- Geometry does not depend on React or SVG. 3D uses the same points for `LatheGeometry`; do not add separate dimensions for it.
 
 ## Drawings
 
@@ -38,6 +40,13 @@ src/App.tsx                → main screen and its state
 - `DrawingDefs` (arrowheads) is rendered once per page.
 - Approximate dimensions get a "≈" based on the `approximate` field.
 - Material colors are CSS classes named after the material in `src/styles.css`, with light and dark themes. A new material needs a class.
+
+## 3D
+
+- `Model.tsx` is the only file that imports Three.js; keep it behind `lazy()` so the main bundle stays small.
+- One lathe surface per smooth run. The primer is a disc on the case base; the hollow base of Minié bullets is not modelled.
+- It renders on change, not every frame, and must dispose geometry, materials and the renderer on unmount.
+- Headless Chrome needs `--enable-unsafe-swiftshader` for WebGL.
 
 ## Timeline
 

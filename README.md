@@ -41,7 +41,7 @@ Every record lists its sources, and uncertain dimensions are marked as approxima
 - [x] Main screen with a year timeline and search
 - [x] First 20 calibers
 - [x] Caliber cards and side-by-side comparison
-- [ ] 3D models
+- [x] 3D models
 - [ ] 50+ calibers, mobile version, Ukrainian and English interface
 
 ## Scope

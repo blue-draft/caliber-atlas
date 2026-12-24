@@ -464,6 +464,32 @@ thead th {
   font-weight: 400;
 }
 
+.view-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--brass);
+}
+
+.model {
+  height: min(360px, 50dvh);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.model:active {
+  cursor: grabbing;
+}
+
+.model canvas {
+  display: block;
+}
+
 .drawing {
   display: block;
   width: 100%;
