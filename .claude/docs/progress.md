@@ -8,6 +8,7 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 - The "Дюйми ↔ мм" button opens a table of inch calibers and their metric counterparts.
 - Clicking a caliber opens a full card: drawing, service years, description, mass, materials, weapons, approximate values and sources.
 - Stage 4: a card has an "add to comparison" button; 2–4 picked calibers open in a dialog with drawings at one scale and a table.
+- Hovering a weapon name in the card shows its photo.
 
 ## Next: stage 5, 3D
 

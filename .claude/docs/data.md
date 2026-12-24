@@ -21,6 +21,7 @@ The shotshell type is postponed until stage 6.
 - `bullet.nose.shape`: `round` (ellipse), `ogive` (arc tangent to the body), `cone`.
 - `bullet.nose.tipDiameter`: diameter of the blunted tip; 0 means a sharp nose.
 - `bullet.grooves`: optional `{ start, length, depth }` from the base, sawtooth only: deepest at the base end, rising to full diameter toward the nose. Depth is radial. They must fit on the cylindrical part.
+- `weapons`: oldest first. Calibers still in use also need modern examples of different kinds (pistol, revolver, rifle); check the chambering in the weapon's Wikipedia article.
 - `approximate`: field paths such as `bullet.length`; the allowed list is in the schema.
 - `name`, `description`: `{ uk, en }`, English is optional.
 - `sources`: at least one; use `note` to say what was taken from the source.
@@ -33,6 +34,10 @@ The shotshell type is postponed until stage 6.
 4. Historical bullets: look for primary sources (arsenal drawings, museums) rather than seller pages.
 5. Check the mass: a test compares it with the bullet volume. If they disagree, the length is the most likely error.
 6. Update the expected id list in `src/data/schema.test.ts`.
+
+## Weapon photos
+
+Photos are optional: a weapon without one is plain text. Only free licenses from Wikimedia Commons (500 px thumbnails, stored locally); record author, license and file page in `src/data/weapons.json`. Look at every photo before adding it. Commons rate-limits requests: batch titles in one API call, download one by one and honor `retry-after`.
 
 ## Weak spots in the current data
 
@@ -49,4 +54,5 @@ The shotshell type is postponed until stage 6.
 - `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.
 - `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.
 - Primers: Berdan sizes come from collector forums; `5-45x39` and `8mm-lebel` use the Boxer size listed in Wikipedia; the earliest `45-70-government` and `45-colt` cases are not covered.
+- No photo yet: Winchester Model 1866, Marlin 1895 SBL, Smith & Wesson Model 1854, Henry Side Gate (no free photo on Commons), Long Land Pattern, India Pattern, Charleville Model 1717.
 - `weapons`: some examples have no separate source.

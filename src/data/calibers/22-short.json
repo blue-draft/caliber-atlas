@@ -47,7 +47,11 @@
     }
   },
   "weapons": [
-    "Smith & Wesson Model 1"
+    "Smith & Wesson Model 1",
+    "Beretta 950",
+    "NAA-22S",
+    "Browning SA-22",
+    "Henry Golden Boy"
   ],
   "description": {
     "uk": "Набій кільцевого запалення, створений для першого револьвера Smith & Wesson. Один із найстаріших унітарних набоїв, які випускають досі.",

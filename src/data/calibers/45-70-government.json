@@ -47,7 +47,12 @@
     }
   },
   "weapons": [
-    "Springfield Model 1873"
+    "Springfield Model 1873",
+    "Magnum Research BFR",
+    "Ruger No. 1",
+    "Henry Side Gate",
+    "Marlin 1895 SBL",
+    "Smith & Wesson Model 1854"
   ],
   "description": {
     "uk": "Фланцевий набій армії США для гвинтівки Springfield 1873 року. Назва означає калібр .45 і 70 гранів димного пороху; початкова куля важила 405 гранів.",
@@ -72,6 +77,11 @@
       "title": "Wikipedia: .45-70",
       "url": "https://en.wikipedia.org/wiki/.45-70",
       "note": "Рік, маса кулі, історія; в армії до 1892–1893, у флоті й Національній гвардії до 1897"
+    },
+    {
+      "title": "Shooting Sports USA: Smith & Wesson Model 1854 in .45-70 Gov't",
+      "url": "https://www.ssusa.org/content/new-smith-wesson-model-1854-chambered-in-45-70-gov-t/",
+      "note": "Сучасна зброя: модель 1854 під цей набій, 2025 рік"
     }
   ]
 }

@@ -46,7 +46,9 @@
   },
   "weapons": [
     "Smith & Wesson Model 27",
-    "Marlin Model 1894C"
+    "Marlin Model 1894C",
+    "Colt Python",
+    "Ruger GP100"
   ],
   "description": {
     "uk": "Перший револьверний набій із назвою Magnum. Створений на основі .38 Special: гільзу подовжили, а потужність значно збільшили. Показано свинцеву кулю з плоским носом масою 158 гранів.",

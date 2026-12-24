@@ -1,8 +1,10 @@
 import type { Caliber } from '../data/schema'
+import { weaponPhoto } from '../data/weapons'
 import { approximateLabels, caliberFacts, serviceYears, typeLabels } from '../labels'
 import { MAX_COMPARED } from './CompareBar'
 import { Drawing } from './Drawing'
 import { Modal } from './Modal'
+import { WeaponList } from './WeaponList'
 
 /** Картка калібру: креслення, історія, дані та джерела. */
 export function CaliberDialog(props: {
@@ -15,6 +17,11 @@ export function CaliberDialog(props: {
   onClose: () => void
 }) {
   const { caliber, span, compared, compareFull, onToggleCompare, onClose } = props
+  const photos = caliber.weapons.flatMap((name) => {
+    const photo = weaponPhoto(name)
+    return photo ? [{ name, ...photo }] : []
+  })
+
   return (
     <Modal
       title={
@@ -41,7 +48,7 @@ export function CaliberDialog(props: {
         {caliberFacts(caliber).map(({ label, value }) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dd>{label === 'Зброя' ? <WeaponList names={caliber.weapons} /> : value}</dd>
           </div>
         ))}
       </dl>
@@ -73,6 +80,21 @@ export function CaliberDialog(props: {
           </li>
         ))}
       </ul>
+      {photos.length > 0 && (
+        <p className="legend">
+          Фото зброї, Wikimedia Commons:{' '}
+          {photos.map((photo, i) => (
+            <span key={photo.name}>
+              {i > 0 && '; '}
+              <a href={photo.page} target="_blank" rel="noreferrer">
+                {photo.name}
+              </a>{' '}
+              – {photo.author}, {photo.license}
+            </span>
+          ))}
+          .
+        </p>
+      )}
     </Modal>
   )
 }

@@ -15,6 +15,8 @@ src/data/equivalents.ts    → inch ↔ metric caliber table; a new nominalCalib
 src/components/Modal.tsx   → shared modal window
 src/components/EquivalentsDialog.tsx → inch ↔ metric table, opened by a toolbar button
 src/components/CaliberDialog.tsx → full card (drawing, history, facts, sources), opened by clicking an item
+src/data/weapons.json      → weapon photo credits, keyed by the exact name in `weapons`; files in src/assets/weapons
+src/components/WeaponList.tsx → weapon names in the card, photo on hover, focus or tap
 src/components/CompareBar.tsx → sticky panel with the calibers picked for comparison (up to 4)
 src/components/CompareDialog.tsx → drawings at one scale (`span` = longest picked) and a data table
 src/App.tsx                → main screen and its state

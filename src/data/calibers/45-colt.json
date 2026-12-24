@@ -45,7 +45,9 @@
     }
   },
   "weapons": [
-    "Colt Single Action Army"
+    "Colt Single Action Army",
+    "Ruger Vaquero",
+    "Taurus Judge"
   ],
   "description": {
     "uk": "Револьверний набій для Colt Single Action Army, відомого як Peacemaker. 1892 року армія перейшла на .38 Long Colt, але 1909–1917 років знову використовувала .45 Colt.",
