@@ -1,0 +1,74 @@
+{
+  "id": "45-acp",
+  "type": "cartridge",
+  "name": {
+    "uk": ".45 ACP",
+    "en": ".45 ACP"
+  },
+  "aliases": [
+    ".45 Auto",
+    "11.43×23mm"
+  ],
+  "epoch": "smokeless",
+  "year": 1904,
+  "country": "US",
+  "nominalCaliber": ".45",
+  "bullet": {
+    "diameter": 11.48,
+    "length": 16.8,
+    "mass": 14.9,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 9.5,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 11.66],
+      [0.38, 12.19],
+      [1.24, 12.19],
+      [1.24, 10.16],
+      [2.13, 10.16],
+      [4.11, 12.094],
+      [5.08, 12.09],
+      [21.59, 12.019],
+      [22.81, 12.014]
+    ]
+  },
+  "overallLength": 32.39,
+  "service": {
+    "from": 1911,
+    "to": null,
+    "where": {
+      "uk": "армія США, згодом поліція й цивільна зброя",
+      "en": "US Army, later police and civilian arms"
+    }
+  },
+  "weapons": [
+    "Colt M1911",
+    "Thompson"
+  ],
+  "description": {
+    "uk": "Набій Джона Браунінга для самозарядного пістолета, прийнятого армією США як M1911. Важка повільна куля масою 230 гранів лишається стандартною й досі.",
+    "en": "John Browning's cartridge for the self-loading pistol the US Army adopted as the M1911. The heavy, slow 230-grain bullet is still standard today."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Wikipedia: .45 ACP",
+      "url": "https://en.wikipedia.org/wiki/.45_ACP",
+      "note": "Рік, маса кулі 230 гранів, історія. Довжину кулі обчислено з маси."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "7-62x54r",
+  "type": "cartridge",
+  "name": {
+    "uk": "7,62×54 мм R",
+    "en": "7.62×54mmR"
+  },
+  "aliases": [
+    "7.62 Russian",
+    "7.62 Mosin–Nagant"
+  ],
+  "epoch": "smokeless",
+  "year": 1891,
+  "country": "RU",
+  "nominalCaliber": "7.62 mm",
+  "bullet": {
+    "diameter": 7.82,
+    "length": 30.48,
+    "mass": 13.73,
+    "material": "cupronickel-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 8,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 11.18],
+      [0.6, 14.48],
+      [1.6, 14.48],
+      [1.6, 12.37],
+      [39.7, 11.61],
+      [44.3, 8.53],
+      [53.72, 8.53]
+    ]
+  },
+  "overallLength": 77.16,
+  "service": {
+    "from": 1891,
+    "to": null,
+    "where": {
+      "uk": "російська, згодом радянська армія та багато інших",
+      "en": "Russian, later Soviet Army and many others"
+    }
+  },
+  "weapons": [
+    "Гвинтівка Мосіна",
+    "Кулемет Максима",
+    "СВД"
+  ],
+  "description": {
+    "uk": "Набій гвинтівки Мосіна, який стоїть на озброєнні понад 130 років, один із найдовговічніших у світі. Показано початкову тупоносу кулю 1891 року; з 1908 року її замінила легша гостроноса.",
+    "en": "Cartridge of the Mosin rifle, in service for over 130 years, among the longest of any cartridge. Shown with the original 1891 round-nose bullet, replaced by a lighter pointed one from 1908."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. II: 7,62 x 54 R",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-ii/7-62-x-54-r-en.pdf",
+      "note": "Розміри гільзи, найбільша довжина набою"
+    },
+    {
+      "title": "Weaponland: 7,62-мм винтовочно-пулеметные патроны",
+      "url": "https://weaponland.ru/publ/7_62_mm_vintovochno_pulemetnye_patrony/13-1-0-845",
+      "note": "Куля 1891 року: 13.73 г, довжина 30.48, діаметр 7.77–7.82 мм, мельхіорова оболонка"
+    },
+    {
+      "title": "Wikipedia: 7.62×54mmR",
+      "url": "https://en.wikipedia.org/wiki/7.62×54mmR",
+      "note": "Роки, зброя, історія"
+    }
+  ]
+}

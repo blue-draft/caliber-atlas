@@ -24,8 +24,12 @@ describe('записи', () => {
       '44-henry',
       '45-colt',
       '45-70-government',
+      '8mm-lebel',
+      '7-62x54r',
       '9x19-parabellum',
+      '45-acp',
       '30-06-springfield',
+      '50-bmg',
     ])
   })
 

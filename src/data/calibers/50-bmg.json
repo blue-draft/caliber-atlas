@@ -1,0 +1,86 @@
+{
+  "id": "50-bmg",
+  "type": "cartridge",
+  "name": {
+    "uk": ".50 BMG",
+    "en": ".50 BMG"
+  },
+  "aliases": [
+    "12.7×99mm NATO",
+    ".50 Browning"
+  ],
+  "epoch": "smokeless",
+  "year": 1918,
+  "country": "US",
+  "nominalCaliber": ".50",
+  "bullet": {
+    "diameter": 12.98,
+    "length": 58.42,
+    "mass": 42.8,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 39,
+      "tipDiameter": 1.5
+    },
+    "boatTail": {
+      "length": 8,
+      "endDiameter": 10.4
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 18.74],
+      [0.84, 20.42],
+      [2.26, 20.42],
+      [2.26, 17.27],
+      [4.06, 17.27],
+      [6.23, 20.42],
+      [76.34, 18.14],
+      [83.3, 14.22],
+      [99.31, 14.22]
+    ]
+  },
+  "overallLength": 138.43,
+  "service": {
+    "from": 1921,
+    "to": null,
+    "where": {
+      "uk": "армія США, країни НАТО",
+      "en": "US Army, NATO countries"
+    }
+  },
+  "weapons": [
+    "Browning M2",
+    "Barrett M82"
+  ],
+  "description": {
+    "uk": "Великокаліберний набій, розроблений для кулемета Браунінга наприкінці Першої світової війни. За формою це збільшений .30-06. Показано кулю типу M33 Ball зі сталевим осердям.",
+    "en": "Heavy machine-gun cartridge developed for John Browning's gun at the end of the First World War. In shape it is a scaled-up .30-06. Shown with the steel-core M33 Ball bullet."
+  },
+  "approximate": [
+    "year",
+    "bullet.length",
+    "bullet.mass",
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 50 Browning",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/50-browning-en.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Guns.com: .50 BMG History",
+      "url": "https://www.guns.com/news/browning-50-bmg-cal-bullet-history",
+      "note": "Куля M33: довжина 2.3 дюйма, 660 гранів. Розміри звуженого хвоста оцінено з маси кулі."
+    },
+    {
+      "title": "Wikipedia: .50 BMG",
+      "url": "https://en.wikipedia.org/wiki/.50_BMG",
+      "note": "Розробка наприкінці 1910-х, служба з 1921, маса кулі M33 661 гран"
+    }
+  ]
+}

@@ -34,7 +34,7 @@ src/App.tsx                → main screen and its state
 ## Timeline
 
 - Horizontal axis is years, from the earliest `service.from` rounded down to 50, to the current year. Search does not change the range.
-- One row per caliber, grouped by epoch. The silhouette starts at `service.from`; the bar spans the service period and ends with an arrow when `service.to` is `null`.
+- One row per caliber, grouped by epoch and ordered by `service.from`. The silhouette starts at `service.from`; the bar spans the service period and ends with an arrow when `service.to` is `null`.
 - From the middle of the axis on, the label moves to the left of the silhouette. A silhouette that would cross the right edge is shifted back to fit; the bar stays exact.
 - All silhouettes share `PX_PER_MM`. The bullet type is shown in parentheses after the name; there are no epoch or type filters.
 - Search normalizes spelling (`×`/`x`/Cyrillic `х`, `,`/`.`, `мм`/`mm`); every word of the query must match some field.

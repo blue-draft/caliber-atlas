@@ -1,0 +1,83 @@
+{
+  "id": "8mm-lebel",
+  "type": "cartridge",
+  "name": {
+    "uk": "8 мм Lebel",
+    "en": "8mm Lebel"
+  },
+  "aliases": [
+    "8×50mmR Lebel",
+    "8×51 R Lebel",
+    "Balle D"
+  ],
+  "epoch": "smokeless",
+  "year": 1886,
+  "country": "FR",
+  "nominalCaliber": "8 mm",
+  "bullet": {
+    "diameter": 8.3,
+    "length": 39.45,
+    "mass": 12.8,
+    "material": "brass",
+    "nose": {
+      "shape": "ogive",
+      "length": 24.65,
+      "tipDiameter": 1.3
+    },
+    "boatTail": {
+      "length": 9.4,
+      "endDiameter": 6.9
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 13.2],
+      [0.41, 15.18],
+      [1.4, 16],
+      [1.8, 16],
+      [1.8, 13.77],
+      [23.05, 13.06],
+      [36.44, 11.42],
+      [40.92, 8.85],
+      [50.5, 8.85]
+    ]
+  },
+  "overallLength": 75,
+  "service": {
+    "from": 1887,
+    "to": 1945,
+    "where": {
+      "uk": "французька армія",
+      "en": "French Army"
+    }
+  },
+  "weapons": [
+    "Lebel Model 1886",
+    "Hotchkiss M1914"
+  ],
+  "description": {
+    "uk": "Перший у світі військовий набій на бездимному поросі. Гільза з подвійною конусністю дісталася від старішого 11-мм набою. Показано кулю Balle D 1898 року, першу військову кулю одночасно з гострим носом і звуженим хвостом.",
+    "en": "The first military cartridge loaded with smokeless powder. Its double-tapered case was inherited from an older 11 mm round. Shown with the 1898 Balle D, the first military bullet with both a pointed nose and a boat tail."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. II: 8 x 51 R Lebel (2015, архів)",
+      "url": "https://web.archive.org/web/2015/http://www.cip-bobp.org/homologation/uploads/tdcc/tab-ii/8-x-51-r-lebel.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Cartouche Mle 1886 D, французьке креслення кулі",
+      "url": "https://commons.wikimedia.org/wiki/File:Balle_D.jpg",
+      "note": "Найбільша куля: довжина 39.45, ніс 24.65 (радіус 87.61), хвіст 9.40 мм. Підпис притуплення нечіткий."
+    },
+    {
+      "title": "Wikipedia: 8×50mmR Lebel",
+      "url": "https://en.wikipedia.org/wiki/8×50mmR_Lebel",
+      "note": "Маса кулі 12.8 г, роки, історія"
+    }
+  ]
+}

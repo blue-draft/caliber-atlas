@@ -19,6 +19,7 @@ const approximable = z.enum([
   'bullet.mass',
   'bullet.nose',
   'bullet.grooves',
+  'bullet.boatTail',
 ])
 
 const source = z.strictObject({
@@ -31,7 +32,7 @@ const source = z.strictObject({
 const bulletBase = {
   diameter: mm,
   mass: z.number().positive(),
-  material: z.enum(['lead', 'copper-jacketed', 'steel-jacketed']),
+  material: z.enum(['lead', 'brass', 'copper-jacketed', 'cupronickel-jacketed', 'steel-jacketed']),
 }
 
 const roundBall = z.strictObject(bulletBase)

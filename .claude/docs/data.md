@@ -26,7 +26,7 @@ The shotshell type is postponed until stage 6.
 
 ## Adding a caliber
 
-1. Case: SAAMI drawings (saami.org, Z299.x standards) or C.I.P. (bobp.cip-bobp.org). Text extracted from the PDFs scrambles dimensions, so render the page to an image and read it visually.
+1. Case: SAAMI drawings (saami.org, Z299.x standards) or C.I.P. (bobp.cip-bobp.org). C.I.P. sheet URLs look like `/uploads/tdcc/tab-i/<name>-en.pdf` (rimless) and `tab-ii` (rimmed); withdrawn ones may be on web.archive.org. Text extracted from the PDFs scrambles dimensions, so render the page to an image and read it visually.
 2. The drawings give maximum dimensions; record those. Their bullet outline is illustrative only, so the bullet needs its own source.
 3. Calculate bevels and the extractor groove slope from the angles on the drawing.
 4. Historical bullets: look for primary sources (arsenal drawings, museums) rather than seller pages.
@@ -40,6 +40,8 @@ The shotshell type is postponed until stage 6.
 - `enfield-1853`: no source gives the bullet length; it and the nose were chosen to match the 530-grain mass.
 - `22-short`, `44-henry`: bullet length was calculated from the mass; the narrower heel inside the case is not modelled.
 - `44-henry`: dimensions come from two measured specimens, not a standard.
+- `45-acp`: bullet length was calculated from the mass.
+- `50-bmg`: bullet length comes from a news article; the boat tail (hidden in the case) was estimated from the mass.
 - `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.
 - `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.
 - `weapons`: some examples have no separate source.

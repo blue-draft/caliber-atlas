@@ -89,7 +89,9 @@ export function Timeline(props: {
           ))}
         </div>
         {epochs.map((epoch) => {
-          const group = calibers.filter((c) => c.epoch === epoch)
+          const group = calibers
+            .filter((c) => c.epoch === epoch)
+            .sort((a, b) => a.service.from - b.service.from)
           if (group.length === 0) return null
           return (
             <section key={epoch} className="epoch">

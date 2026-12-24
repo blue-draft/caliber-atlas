@@ -303,6 +303,7 @@ body:has(dialog[open]) {
 .copper,
 .copper-jacketed { fill: var(--copper); }
 .lead { fill: var(--lead); }
+.cupronickel-jacketed,
 .steel,
 .steel-jacketed { fill: var(--steel); }
 
