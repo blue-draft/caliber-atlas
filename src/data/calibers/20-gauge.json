@@ -1,0 +1,93 @@
+{
+  "id": "20-gauge",
+  "type": "shotshell",
+  "name": {
+    "uk": "20 калібр",
+    "en": "20 Gauge"
+  },
+  "aliases": [
+    "20 gauge",
+    "20/70",
+    "20×70 мм"
+  ],
+  "epoch": "early-metallic",
+  "year": 1861,
+  "country": "GB",
+  "nominalCaliber": "20 gauge",
+  "boreDiameter": 15.62,
+  "shot": {
+    "material": "lead",
+    "diameter": 2.41,
+    "mass": 24.8
+  },
+  "case": {
+    "material": "yellow-plastic",
+    "cap": {
+      "material": "brass",
+      "height": 16
+    },
+    "profile": [
+      [0, 19.46],
+      [0.91, 19.46],
+      [1.52, 17.704],
+      [62.1, 17.37]
+    ]
+  },
+  "service": {
+    "from": 1861,
+    "to": null,
+    "where": {
+      "uk": "мисливці та спортсмени",
+      "en": "hunters and sport shooters"
+    }
+  },
+  "weapons": [
+    "Browning Auto-5",
+    "Remington Model 870",
+    "Mossberg 500",
+    "Browning Citori"
+  ],
+  "description": {
+    "uk": "Молодший брат 12 калібру: рушниці легші, а віддача менша. Жовтий колір гільзи в США закріплено саме за 20 калібром, щоб набій не сплутали з іншими. Показано сучасний набій із дробом № 7½.",
+    "en": "The smaller brother of the 12 gauge: lighter guns and less recoil. In the US, yellow hulls are reserved for the 20 gauge so that the shell is not mistaken for another. Shown as a modern shell with No. 7½ shot."
+  },
+  "approximate": [
+    "year",
+    "service",
+    "case.cap"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.2-2019, Shotshell",
+      "url": "https://saami.org/wp-content/uploads/2025/09/ANSI-SAAMI-Z299.2-Shotshell-2019-Approved-2025-09-23.pdf",
+      "note": {
+        "uk": "Розміри закритого набою довжиною 2¾ дюйма, канал ствола, діаметр дробу № 7½",
+        "en": "Dimensions of the closed 2¾-inch shell, bore, No. 7½ shot diameter"
+      }
+    },
+    {
+      "title": "Encyclopædia Britannica 1911: Gun",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Gun",
+      "note": {
+        "uk": "Поява набою центрального запалення в Англії з 1861 року; окремо для 20 калібру рік не вказано",
+        "en": "Centre-fire cartridge introduced in England in 1861; no separate year is given for the 20 gauge"
+      }
+    },
+    {
+      "title": "Ballistic Products: Cheddite 20ga 2.75″ 16mm hull",
+      "url": "https://ballisticproducts.com/Cheddite-20ga-275-16mm-Primed-Hull-100_bag/productinfo/1392070",
+      "note": {
+        "uk": "Жовта гільза, висота металевого дна 16 мм; в інших гільз вона інша",
+        "en": "Yellow hull, metal cap height 16 mm; it differs on other hulls"
+      }
+    },
+    {
+      "title": "Wikipedia: 20-gauge shotgun",
+      "url": "https://en.wikipedia.org/wiki/20-gauge_shotgun",
+      "note": {
+        "uk": "Заряд 7/8 унції дробу № 7½, жовтий колір, історія",
+        "en": "7/8 oz load of No. 7½ shot, yellow color, history"
+      }
+    }
+  ]
+}

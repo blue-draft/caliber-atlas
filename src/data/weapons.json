@@ -5,6 +5,12 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:9mm_KBP_9A-91_compact_assault_rifle_-_06.jpg"
   },
+  "AG m/42": {
+    "file": "ag-m42.jpg",
+    "author": "Armémuseum (The Swedish Army Museum)",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Automatgev%C3%A4r_m-1942B_-_6,5x55mm_-_Arm%C3%A9museum.jpg"
+  },
   "AR-15": {
     "file": "ar-15.jpg",
     "author": "TheAlphaWolf",
@@ -16,6 +22,12 @@
     "author": "Vitaly V. Kuzmin, MathKnight",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:AWM-338-white.jpg"
+  },
+  "Baby Browning": {
+    "file": "baby-browning.jpg",
+    "author": "Everett Walker",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baby_browning_Made_in_Belgium_in_1968.jpg"
   },
   "Barrett M82": {
     "file": "barrett-m82.jpg",
@@ -59,11 +71,29 @@
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Beretta_34_(6825664724).jpg"
   },
+  "Beretta Tomcat": {
+    "file": "beretta-tomcat.jpg",
+    "author": "Parajedi",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beretta_3032_Tomcat_Inox.jpg"
+  },
+  "Bren": {
+    "file": "bren.jpg",
+    "author": "Robert DuHamel",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bren_wog.jpg"
+  },
   "Bren Ten": {
     "file": "bren-ten.jpg",
     "author": "Beetle1911",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Bren_Ten_Special_Forces.JPG"
+  },
+  "Browning Auto-5": {
+    "file": "browning-auto-5.jpg",
+    "author": "Arthurrh",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Browning_Auto-5_20g_Mag.jpg"
   },
   "Browning BAR (мисливська)": {
     "file": "browning-bar-safari.jpg",
@@ -143,6 +173,12 @@
     "license": "CC BY-SA 3.0 fr",
     "page": "https://commons.wikimedia.org/wiki/File:French_infantry_musket_model_1777-MCAH_HIS_91_01-IMG_8104-gradient.jpg"
   },
+  "CheyTac M200": {
+    "file": "cheytac-m200.jpg",
+    "author": "Usyflad10",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:CheyTacIntervention.jpg"
+  },
   "Colt Delta Elite": {
     "file": "colt-delta-elite.jpg",
     "author": "Jsumike",
@@ -161,11 +197,23 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:M1911_and_M1911A1_pistols.JPG"
   },
+  "Colt Model 1903": {
+    "file": "colt-1903.jpg",
+    "author": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "page": "https://commons.wikimedia.org/wiki/File:Frederic_Laboureur_Colt_1903_Pocket_pistol-2013.19.1-IMG_7577-white.jpg"
+  },
   "Colt Model 1908": {
     "file": "colt-model-1908.jpg",
     "author": "Rama",
     "license": "CC BY-SA 3.0 fr",
     "page": "https://commons.wikimedia.org/wiki/File:Frederic_Laboureur_Colt_1903_Pocket_pistol-2013.19.1-IMG_7577-white.jpg"
+  },
+  "Colt Model 1908 Vest Pocket": {
+    "file": "colt-1908-vest-pocket.jpg",
+    "author": "Costas-1963",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Colt_Pocket_.25Auto_Hummerless.jpg"
   },
   "Colt Python": {
     "file": "colt-python.jpg",
@@ -220,6 +268,12 @@
     "author": "Bruxton",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:FN_Five-seveN_FDE_right_side.jpg"
+  },
+  "FN M1900": {
+    "file": "fn-m1900.jpg",
+    "author": "Askild Antonsen",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Browning_1900_(6971783631).jpg"
   },
   "FN MAG": {
     "file": "fn-mag.jpg",
@@ -347,11 +401,23 @@
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Kel-tec_KSG1.jpg"
   },
-  "KelTec P50": {
+  "Kel-Tec P-32": {
+    "file": "kel-tec-p32.jpg",
+    "author": "Yaf",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Kel-Tec_P-32_(Yaf).jpg"
+  },
+  "Kel-Tec P50": {
     "file": "keltec-p50.jpg",
     "author": "east718",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Lel-Kek_P50.jpg"
+  },
+  "Krag–Jørgensen": {
+    "file": "krag-m1912.png",
+    "author": "WegianWarrior",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Norwegian_K-J_M1912_closeup.png"
   },
   "Lebel Model 1886": {
     "file": "lebel-model-1886.jpg",
@@ -359,11 +425,23 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Lebel_Mle._1886.JPG"
   },
+  "Lee-Enfield": {
+    "file": "lee-enfield.jpg",
+    "author": "Armémuseum (The Swedish Army Museum)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Short_Magazine_Lee-Enfield_Mk_1_(1903)_-_UK_-_cal_303_British_-_Arm%C3%A9museum_noBG.jpg"
+  },
   "Luger P08": {
     "file": "luger-p08.jpg",
     "author": "Luger_IMG_6768.jpg: Rama",
     "license": "CC BY-SA 2.0 fr",
     "page": "https://commons.wikimedia.org/wiki/File:Luger_IMG_6768-retouched.jpg"
+  },
+  "M1 Carbine": {
+    "file": "m1-carbine.png",
+    "author": "Armémuseum (The Swedish Army Museum), Rama",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:M1_Carbine_Mk_I_USA_Arm%C3%A9museum_noBG_new.png"
   },
   "M1 Garand": {
     "file": "m1-garand.png",
@@ -413,11 +491,29 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:M60.jpg"
   },
+  "MG 34": {
+    "file": "mg-34.png",
+    "author": "Armémuseum (The Swedish Army Museum)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Digital_Museum_MG_34_Right_noBG.png"
+  },
+  "MG 42": {
+    "file": "mg-42.jpg",
+    "author": "Phanatic",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MG42-1.jpg"
+  },
   "Magnum Research BFR": {
     "file": "magnum-research-bfr.jpg",
     "author": "Arthurrh",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:BFR_45-70_1.jpg"
+  },
+  "Marlin 336": {
+    "file": "marlin-336.png",
+    "author": "Boris Barowski",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Marlin_336W.png"
   },
   "Marlin Model 1894C": {
     "file": "marlin-model-1894c.jpg",
@@ -430,6 +526,18 @@
     "author": "Nemo5576",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Marlin_Model_60_22LR.JPG"
+  },
+  "Mauser 98k": {
+    "file": "mauser-98k.png",
+    "author": "Armémuseum (The Swedish Army Museum)",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kar_98K_AM021488_noBG.png"
+  },
+  "Mauser M96": {
+    "file": "mauser-m96.jpg",
+    "author": "Armémuseum (The Swedish Army Museum)",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Gev%C3%A4r_m-1896_-_Modellexemplar_tillverkat_1896_-_6,5x55mm_-_Armemuseum.jpg"
   },
   "McMillan TAC-50": {
     "file": "mcmillan-tac-50.jpg",
@@ -460,6 +568,12 @@
     "author": "The Smithsonian Institution",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:British_Pattern_1853_Rifle_transparent.png"
+  },
+  "Pattern 1914 Enfield": {
+    "file": "pattern-1914-enfield.jpg",
+    "author": "Armémuseum (The Swedish Army Museum)",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Rifle_Pattern_1914_Enfield_-_AM.006960.jpg"
   },
   "Remington Model 700": {
     "file": "remington-model-700.jpg",
@@ -683,6 +797,12 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Springfield_Model_1873_Trapdoor.jpg"
   },
+  "StG 44": {
+    "file": "stg-44.jpg",
+    "author": "Armémuseum (The Swedish Army Museum)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sturmgewehr44_noBG.jpg"
+  },
   "Steyr AUG": {
     "file": "steyr-aug.webp",
     "author": "Alexdelarge15",
@@ -725,6 +845,18 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Zbroyar_Z-15,_Kyiv_2018,_89.jpg"
   },
+  "Vickers": {
+    "file": "vickers.jpg",
+    "author": "York Museums Trust",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vickers_Machine_Gun_YORCM_CA78ac_(cropped).jpg"
+  },
+  "Walther Model 9": {
+    "file": "walther-model-9.jpg",
+    "author": "Jwh",
+    "license": "CC BY-SA 3.0 lu",
+    "page": "https://commons.wikimedia.org/wiki/File:Walther%27s_Patent_Mod_9-102.jpg"
+  },
   "Walther P22": {
     "file": "walther-p22.jpg",
     "author": "Davken1102",
@@ -743,6 +875,12 @@
     "license": "Attribution",
     "page": "https://commons.wikimedia.org/wiki/File:M1887_LH.JPG"
   },
+  "Winchester Model 1894": {
+    "file": "winchester-1894.jpg",
+    "author": "Hmaag",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Winchester_Mod_1894.jpg"
+  },
   "Winchester Model 1897": {
     "file": "winchester-1897.jpg",
     "author": "Winchester, 1921",
@@ -755,6 +893,12 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Winchestermodel70.jpg"
   },
+  "Zastava M53": {
+    "file": "zastava-m53.jpg",
+    "author": "Aleksej fon Grozni",
+    "license": "CC BY-SA 3.0 rs",
+    "page": "https://commons.wikimedia.org/wiki/File:M53_%C5%A1arac.JPG"
+  },
   "Zastava M70": {
     "file": "zastava-m70.jpg",
     "author": "Srđan Popović",
@@ -766,6 +910,12 @@
     "author": "Jan Hrdonka",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Sa_58-JH01.jpg"
+  },
+  "vz. 61 Škorpion": {
+    "file": "skorpion-vz-61.jpg",
+    "author": "Land68",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sa_vz._61_%C5%A0korpion.jpg"
   },
   "«Малюк»": {
     "file": "maliuk.jpg",

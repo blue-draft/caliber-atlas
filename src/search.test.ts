@@ -18,7 +18,7 @@ describe('пошук', () => {
     expect(ids('міньє')).toEqual(['springfield-1861'])
     expect(ids('garand')).toEqual(['30-06-springfield'])
     expect(ids('1873')).toEqual(['45-70-government'])
-    expect(ids('британська')).toEqual(['brown-bess', 'enfield-1853'])
+    expect(ids('британська')).toEqual(['brown-bess', 'enfield-1853', '303-british'])
   })
 
   it('шукає англійською незалежно від мови сторінки', () => {

@@ -41,7 +41,8 @@ describe.each(calibers.filter((c) => c.type === 'shotshell'))('у дробово
   })
 
   it('кількість дробинок збігається з таблицею SAAMI', () => {
-    // № 8, 2 % сурми: 407 дробинок на унцію.
-    expect(pelletCount(c) / ((c.shot.mass / 28.35) * 407)).toBeCloseTo(1, 1)
+    // Дробинок на унцію: № 8 (2,29 мм) 407, № 7½ (2,41 мм) 346; 2 % сурми.
+    const perOunce = { 2.29: 407, 2.41: 346 }[c.shot.diameter]!
+    expect(pelletCount(c) / ((c.shot.mass / 28.35) * perOunce)).toBeCloseTo(1, 1)
   })
 })

@@ -1,0 +1,91 @@
+{
+  "id": "6-5x55-swedish",
+  "type": "cartridge",
+  "name": {
+    "uk": "6,5×55 мм Swedish",
+    "en": "6.5×55mm Swedish"
+  },
+  "aliases": [
+    "6.5×55mm SE",
+    "6.5×55mm Mauser"
+  ],
+  "epoch": "smokeless",
+  "year": 1894,
+  "country": "SE",
+  "nominalCaliber": "6.5 mm",
+  "bullet": {
+    "diameter": 6.711,
+    "length": 31.93,
+    "mass": 10.37,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 15,
+      "tipDiameter": 1.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 11.49],
+      [0.51, 12.2],
+      [1.5, 12.2],
+      [1.5, 10.5],
+      [2.4, 10.5],
+      [3.23, 12.16],
+      [5.08, 12.146],
+      [43.49, 11.039],
+      [47.136, 7.599],
+      [54.99, 7.531]
+    ]
+  },
+  "overallLength": 75.06,
+  "service": {
+    "from": 1894,
+    "to": null,
+    "where": {
+      "uk": "армії Швеції та Норвегії, досі мисливці й спортсмени",
+      "en": "Swedish and Norwegian armies, still used by hunters and sport shooters"
+    }
+  },
+  "weapons": [
+    "Krag–Jørgensen",
+    "Mauser M96",
+    "AG m/42",
+    "Tikka T3"
+  ],
+  "description": {
+    "uk": "Спільна розробка Швеції та Норвегії, один із найстаріших набоїв, популярних досі. Відомий точністю й м’якою віддачею. Показано круглоносу кулю Hornady масою 160 гранів, схожу на первісну 1894 року.",
+    "en": "A joint design of Sweden and Norway and one of the oldest cartridges still popular today, known for accuracy and mild recoil. Shown with a 160-grain Hornady round-nosed bullet, similar to the original of 1894."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
+      "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі Hornady InterLock Round Nose 160 gr: 1.257 дюйма, тобто 31.93 мм. Довжину носа обрано приблизно.",
+        "en": "Hornady InterLock Round Nose 160 gr bullet length: 1.257 in, which is 31.93 mm. The nose length is an estimate."
+      }
+    },
+    {
+      "title": "Wikipedia: 6.5×55mm Swedish",
+      "url": "https://en.wikipedia.org/wiki/6.5×55mm_Swedish",
+      "note": {
+        "uk": "Рік, форма первісної кулі, історія",
+        "en": "Year, original bullet shape, history"
+      }
+    }
+  ]
+}

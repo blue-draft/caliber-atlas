@@ -1,0 +1,88 @@
+{
+  "id": "303-british",
+  "type": "cartridge",
+  "name": {
+    "uk": ".303 British",
+    "en": ".303 British"
+  },
+  "aliases": [
+    "7.7×56mmR"
+  ],
+  "epoch": "smokeless",
+  "year": 1889,
+  "country": "GB",
+  "nominalCaliber": ".303",
+  "bullet": {
+    "diameter": 7.938,
+    "length": 31.6,
+    "mass": 11.66,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 19,
+      "tipDiameter": 1.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 13.17],
+      [0.39, 13.72],
+      [1.63, 13.72],
+      [1.63, 11.685],
+      [5.08, 11.567],
+      [45.468, 10.184],
+      [48.005, 8.64],
+      [56.44, 8.59]
+    ]
+  },
+  "overallLength": 78.11,
+  "service": {
+    "from": 1889,
+    "to": null,
+    "where": {
+      "uk": "британська армія й країни Співдружності до 1950-х, згодом мисливці",
+      "en": "British and Commonwealth armies until the 1950s, later hunters"
+    }
+  },
+  "weapons": [
+    "Lee-Enfield",
+    "Vickers",
+    "Pattern 1914 Enfield",
+    "Bren"
+  ],
+  "description": {
+    "uk": "Набій Британської імперії в обох світових війнах. Спершу мав круглоносу кулю, з 1910 року гостру. Гільза з фланцем і помітно конічна. Показано сучасну оболонкову кулю Sellier & Bellot масою 180 гранів.",
+    "en": "The cartridge of the British Empire in both world wars. It first had a round-nosed bullet and from 1910 a pointed one. The case is rimmed and noticeably tapered. Shown with a modern 180-grain Sellier & Bellot full metal jacket bullet."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
+      "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі Sellier & Bellot FMJ 180 gr: 1.244 дюйма, тобто 31.6 мм. Довжину носа обрано приблизно.",
+        "en": "Sellier & Bellot FMJ 180 gr bullet length: 1.244 in, which is 31.6 mm. The nose length is an estimate."
+      }
+    },
+    {
+      "title": "Wikipedia: .303 British",
+      "url": "https://en.wikipedia.org/wiki/.303_British",
+      "note": {
+        "uk": "Рік, історія",
+        "en": "Year, history"
+      }
+    }
+  ]
+}

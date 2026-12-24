@@ -1,0 +1,92 @@
+{
+  "id": "408-cheytac",
+  "type": "cartridge",
+  "name": {
+    "uk": ".408 CheyTac",
+    "en": ".408 CheyTac"
+  },
+  "aliases": [
+    ".408 Cheyenne Tactical",
+    "10.36×77mm"
+  ],
+  "epoch": "modern",
+  "year": 2001,
+  "country": "US",
+  "nominalCaliber": ".408",
+  "bullet": {
+    "diameter": 10.36,
+    "length": 55.19,
+    "mass": 27.15,
+    "material": "copper-alloy",
+    "nose": {
+      "shape": "ogive",
+      "length": 34,
+      "tipDiameter": 1
+    },
+    "boatTail": {
+      "length": 9,
+      "endDiameter": 7.6
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 15.54],
+      [0.5, 16.25],
+      [1.6, 16.25],
+      [1.6, 13.8],
+      [3.6, 13.8],
+      [4.47, 16.18],
+      [62.23, 15.24],
+      [67.31, 11.12],
+      [77.21, 11.12]
+    ]
+  },
+  "overallLength": 115.5,
+  "service": {
+    "from": 2001,
+    "to": null,
+    "where": {
+      "uk": "військові снайпери та стрільці на наддалекі відстані",
+      "en": "military snipers and extreme long-range shooters"
+    }
+  },
+  "weapons": [
+    "CheyTac M200"
+  ],
+  "description": {
+    "uk": "Набій для стрільби далі 2 км, проміжний між .338 Lapua Magnum і .50 BMG. Довгу кулю масою 419 гранів виточено на верстаті з прутка мідно-нікелевого сплаву, без свинцю й оболонки.",
+    "en": "A cartridge for shooting beyond 2 km, between the .338 Lapua Magnum and the .50 BMG. The long 419-grain bullet is turned on a lathe from a copper-nickel alloy bar, with no lead and no jacket."
+  },
+  "approximate": [
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 408 Chey Tac",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/408-chey-tac-en.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі CheyTac Solid 419 gr: 2.173 дюйма, тобто 55.19 мм. Форму носа й хвоста підібрано, щоб об’єм відповідав масі.",
+        "en": "CheyTac Solid 419 gr bullet length: 2.173 in, which is 55.19 mm. The nose and boat tail were chosen so that the volume matches the weight."
+      }
+    },
+    {
+      "title": "Wikipedia: .408 Cheyenne Tactical",
+      "url": "https://en.wikipedia.org/wiki/.408_Cheyenne_Tactical",
+      "note": {
+        "uk": "Рік, матеріал кулі, історія",
+        "en": "Year, bullet material, history"
+      }
+    }
+  ]
+}

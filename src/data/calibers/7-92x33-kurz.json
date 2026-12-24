@@ -1,0 +1,85 @@
+{
+  "id": "7-92x33-kurz",
+  "type": "cartridge",
+  "name": {
+    "uk": "7,92×33 мм Kurz",
+    "en": "7.92×33mm Kurz"
+  },
+  "aliases": [
+    "8mm Kurz",
+    "Kurzpatrone 43"
+  ],
+  "epoch": "modern",
+  "year": 1942,
+  "country": "DE",
+  "nominalCaliber": "7.92 mm",
+  "bullet": {
+    "diameter": 8.22,
+    "length": 23.0,
+    "mass": 8.1,
+    "material": "bimetal-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 14,
+      "tipDiameter": 2
+    },
+    "boatTail": {
+      "length": 3.5,
+      "endDiameter": 7
+    }
+  },
+  "case": {
+    "material": "steel",
+    "primer": "berdan-5.5",
+    "profile": [
+      [0, 11.35],
+      [0.3, 11.95],
+      [1.3, 11.95],
+      [1.3, 10.5],
+      [2.3, 10.5],
+      [3.5, 11.94],
+      [24.38, 11.4],
+      [28.03, 9.1],
+      [33, 9.04]
+    ]
+  },
+  "overallLength": 48,
+  "service": {
+    "from": 1942,
+    "to": null,
+    "where": {
+      "uk": "німецька армія до 1945 року, згодом обмежено інші країни",
+      "en": "German Army until 1945, later limited use in other countries"
+    }
+  },
+  "weapons": [
+    "StG 44"
+  ],
+  "description": {
+    "uk": "Перший масовий проміжний набій: слабший за гвинтівковий, але сильніший за пістолетний. Для нього створили StG 44, предка сучасних штурмових гвинтівок. Показано кулю зі сталевим осердям масою 8,1 г у сталевій гільзі.",
+    "en": "The first intermediate cartridge made in large numbers: weaker than a rifle round but stronger than a pistol round. The StG 44, forerunner of modern assault rifles, was built for it. Shown with the 8.1 g steel-core bullet in a steel case."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. I: 7,92 x 33 kurz",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/7-92-x-33-kurz-en.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Wikipedia: 7.92×33mm Kurz",
+      "url": "https://en.wikipedia.org/wiki/7.92×33mm_Kurz",
+      "note": {
+        "uk": "Роки, маса кулі 8.1 г, сталеве осердя, історія. Довжину кулі обчислено з маси.",
+        "en": "Years, bullet weight 8.1 g, steel core, history. The bullet length was calculated from the weight."
+      }
+    }
+  ]
+}

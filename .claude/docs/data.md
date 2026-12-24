@@ -51,7 +51,7 @@ Photos are optional: a weapon without one is plain text. Only free licenses from
 - Every text has `uk` and `en`, including source notes. A Cyrillic weapon name or alias also needs a line in `names-en.json`.
 - `ukraine.json`: mark a weapon only with a source; without one leave it out. Public, general facts only: no quantities, units or locations. Police-only use is not marked.
 - `12-7x108`, `14-5x114`: no C.I.P. sheet found; the case comes from drawings in Wikipedia without a cited standard. Bullet lengths are approximate, the primer size `bmg` is assumed.
-- No free photo: Snipex M100, Fort-230, Fort-28, AAC Honey Badger, Glock 20.
+- No free photo: Snipex M100, Fort-230, Fort-28, AAC Honey Badger, Glock 20, Browning Citori.
 - `12-gauge`, `410-bore`: SAAMI leaves the cap height optional; ours come from a hull listing and from the SAAMI picture.
 - `22-long-rifle`, `380-acp`, `9x18-makarov`, `50-ae`: bullet length was calculated from the mass.
 - `7-62x51-nato`, `40-sw`: bullet length came from a search result; the shop pages could not be opened. The M80 boat tail is not modelled.
@@ -62,6 +62,11 @@ Photos are optional: a weapon without one is plain text. Only free licenses from
 - `4-6x30`, `38-special`, `7-62x25-tokarev`: bullet length was calculated from the mass.
 - `5-7x28`: bullet length is from the Wikipedia article on the Five-seven pistol (the hollow-point SS192 has the same figure); the steel and aluminium core makes it light, so the density test has its own range.
 - `9x39`: shows the SP-6, because the only length found for the SP-5 contradicts its mass; nose and boat tail are estimates.
+- `32-acp`, `25-acp`, `7-92x33-kurz`: bullet length was calculated from the mass; the Kurz bullet density (steel core, 8.9) is assumed.
+- `7-92x57-mauser`, `408-cheytac`: bullet length from the JBM list; nose and boat tail were chosen to match the mass.
+- `303-british`, `6-5x55-swedish`: modern bullets, not the historical military ones.
+- `20-gauge`: year as for `12-gauge`; the cap height comes from one hull listing. The hull is yellow (`yellow-plastic`) because SAAMI reserves that color for it.
+- Vickers is not marked for Ukraine: the article confirms its use there but not the chambering.
 - `10mm-auto`: uses the bullet of `40-sw`.
 - `338-lapua-magnum`: bullet dimensions are an owner's measurements quoted in a search result.
 - `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.

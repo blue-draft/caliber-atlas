@@ -12,7 +12,9 @@
     "12-gauge",
     "12-7x108",
     "14-5x114",
-    "7-62x25-tokarev"
+    "7-62x25-tokarev",
+    "32-acp",
+    "7-92x57-mauser"
   ],
   "weapons": {
     "«Малюк»": {
@@ -198,6 +200,14 @@
     "SIG MCX": {
       "status": "used",
       "source": "https://en.wikipedia.org/wiki/SIG_MCX"
+    },
+    "vz. 61 Škorpion": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Armed_Forces_of_Ukraine"
+    },
+    "Zastava M53": {
+      "status": "used",
+      "source": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Armed_Forces_of_Ukraine"
     }
   }
 }

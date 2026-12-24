@@ -9,6 +9,7 @@
   --copper: light-dark(#c98258, #ad6a44);
   --lead: light-dark(#a3a9b0, #7c838b);
   --plastic: light-dark(#c9574c, #9c3b33);
+  --yellow-plastic: light-dark(#efd04a, #d8bd3a);
   --steel: light-dark(#bcc2c8, #929aa2);
 }
 
@@ -523,8 +524,10 @@ thead th {
 .copper,
 .copper-jacketed,
 .bimetal-jacketed { fill: var(--copper); }
+.copper-alloy { fill: var(--copper); }
 .lead { fill: var(--lead); }
 .plastic { fill: var(--plastic); }
+.yellow-plastic { fill: var(--yellow-plastic); }
 .cupronickel-jacketed,
 .steel { fill: var(--steel); }
 

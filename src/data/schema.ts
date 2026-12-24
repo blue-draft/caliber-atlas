@@ -33,8 +33,8 @@ const source = z.strictObject({
 const bulletBase = {
   diameter: mm,
   mass: z.number().positive(),
-  /** `bimetal-jacketed`: сталева оболонка, вкрита томпаком. */
-  material: z.enum(['lead', 'brass', 'copper-jacketed', 'cupronickel-jacketed', 'bimetal-jacketed']),
+  /** `bimetal-jacketed`: сталева оболонка, вкрита томпаком; `copper-alloy`: суцільна, без оболонки. */
+  material: z.enum(['lead', 'brass', 'copper-jacketed', 'cupronickel-jacketed', 'bimetal-jacketed', 'copper-alloy']),
 }
 
 const roundBall = z.strictObject(bulletBase)
@@ -115,7 +115,7 @@ const cartridgeCase = z.strictObject({
 
 /** Гільза дробового набою; профіль описує вже закритий набій, разом із завальцьованим краєм. */
 const shotshellCase = z.strictObject({
-  material: z.enum(['plastic']),
+  material: z.enum(['plastic', 'yellow-plastic']),
   /** Металеве дно; висота від дна набою. */
   cap: z.strictObject({ material: z.enum(['brass', 'steel']), height: mm }),
   profile: caseProfile,

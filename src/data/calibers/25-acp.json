@@ -1,0 +1,81 @@
+{
+  "id": "25-acp",
+  "type": "cartridge",
+  "name": {
+    "uk": ".25 ACP",
+    "en": ".25 ACP"
+  },
+  "aliases": [
+    "6.35×16mmSR",
+    "6.35mm Browning"
+  ],
+  "epoch": "smokeless",
+  "year": 1905,
+  "country": "BE",
+  "nominalCaliber": ".25",
+  "bullet": {
+    "diameter": 6.375,
+    "length": 11.9,
+    "mass": 3.24,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 6.5,
+      "tipDiameter": 1
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 7.11],
+      [0.4, 7.67],
+      [1.09, 7.67],
+      [1.09, 6.4],
+      [1.85, 6.4],
+      [2.76, 7.06],
+      [15.62, 7.06]
+    ]
+  },
+  "overallLength": 23.11,
+  "service": {
+    "from": 1905,
+    "to": null,
+    "where": {
+      "uk": "кишенькові пістолети",
+      "en": "pocket pistols"
+    }
+  },
+  "weapons": [
+    "Colt Model 1908 Vest Pocket",
+    "Walther Model 9",
+    "Baby Browning",
+    "Beretta 950"
+  ],
+  "description": {
+    "uk": "Один із найменших набоїв центрального запалення. Браунінг створив його для пістолетів, що вміщуються в кишеню жилета. Показано оболонкову кулю масою 50 гранів.",
+    "en": "One of the smallest centerfire cartridges. Browning designed it for pistols that fit in a vest pocket. Shown with the 50-grain full metal jacket bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Wikipedia: .25 ACP",
+      "url": "https://en.wikipedia.org/wiki/.25_ACP",
+      "note": {
+        "uk": "Рік, маса кулі 50 гранів, історія. Довжину кулі обчислено з маси.",
+        "en": "Year, bullet weight 50 grains, history. The bullet length was calculated from the weight."
+      }
+    }
+  ]
+}

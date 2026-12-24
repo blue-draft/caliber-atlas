@@ -214,8 +214,9 @@ const uk: Messages = {
     'copper-jacketed': 'оболонка з мідного сплаву',
     'cupronickel-jacketed': 'мельхіорова оболонка',
     'bimetal-jacketed': 'сталева оболонка, вкрита томпаком',
+    'copper-alloy': 'суцільний мідний сплав',
   },
-  caseMaterials: { brass: 'латунь', copper: 'мідь', steel: 'сталь', plastic: 'пластик' },
+  caseMaterials: { brass: 'латунь', copper: 'мідь', steel: 'сталь', plastic: 'пластик', 'yellow-plastic': 'жовтий пластик' },
   approximate: {
     year: 'рік появи',
     service: 'роки використання',
@@ -348,8 +349,9 @@ const en: Messages = {
     'copper-jacketed': 'copper-alloy jacket',
     'cupronickel-jacketed': 'cupronickel jacket',
     'bimetal-jacketed': 'steel jacket clad with gilding metal',
+    'copper-alloy': 'solid copper alloy',
   },
-  caseMaterials: { brass: 'brass', copper: 'copper', steel: 'steel', plastic: 'plastic' },
+  caseMaterials: { brass: 'brass', copper: 'copper', steel: 'steel', plastic: 'plastic', 'yellow-plastic': 'yellow plastic' },
   approximate: {
     year: 'year of introduction',
     service: 'years of use',

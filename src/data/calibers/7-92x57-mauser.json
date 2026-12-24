@@ -1,0 +1,96 @@
+{
+  "id": "7-92x57-mauser",
+  "type": "cartridge",
+  "name": {
+    "uk": "7,92×57 мм Mauser",
+    "en": "7.92×57mm Mauser"
+  },
+  "aliases": [
+    "8mm Mauser",
+    "8×57mm IS"
+  ],
+  "epoch": "smokeless",
+  "year": 1903,
+  "country": "DE",
+  "nominalCaliber": "7.92 mm",
+  "bullet": {
+    "diameter": 8.2,
+    "length": 33.55,
+    "mass": 12.83,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 20,
+      "tipDiameter": 1.5
+    },
+    "boatTail": {
+      "length": 5,
+      "endDiameter": 6.8
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 11.48],
+      [0.38, 12.01],
+      [1.24, 12.01],
+      [1.24, 10.39],
+      [2.08, 10.39],
+      [3.15, 11.95],
+      [5.08, 11.933],
+      [46.413, 10.947],
+      [49.098, 8.908],
+      [56.9, 8.872]
+    ]
+  },
+  "overallLength": 82.55,
+  "service": {
+    "from": 1903,
+    "to": null,
+    "where": {
+      "uk": "німецька армія в обох світових війнах, згодом багато країн, мисливці й подекуди Україна",
+      "en": "German Army in both world wars, later many countries, hunters and occasionally Ukraine"
+    }
+  },
+  "weapons": [
+    "Mauser 98k",
+    "MG 34",
+    "MG 42",
+    "Zastava M53"
+  ],
+  "description": {
+    "uk": "Головний гвинтівковий і кулеметний набій Німеччини в обох світових війнах. У 1903 році кругла куля старого набою 1888 року поступилася гострій. Показано сучасну оболонкову кулю PPU масою 198 гранів, близьку до важкої кулі sS часів Другої світової.",
+    "en": "Germany’s main rifle and machine-gun cartridge in both world wars. In 1903 a pointed bullet replaced the round-nosed one of the older 1888 cartridge. Shown with a modern 198-grain PPU full metal jacket bullet, close to the heavy sS bullet of the Second World War."
+  },
+  "approximate": [
+    "bullet.nose",
+    "bullet.boatTail"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
+      "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "JBM Ballistics: Bullet Length List",
+      "url": "https://web.archive.org/web/2020/http://www.jbmballistics.com/ballistics/lengths/lengths.shtml",
+      "note": {
+        "uk": "Довжина кулі Prvi Partizan FMJ BT 198 gr: 1.321 дюйма, тобто 33.55 мм. Форму носа й хвоста підібрано, щоб об’єм відповідав масі.",
+        "en": "Prvi Partizan FMJ BT 198 gr bullet length: 1.321 in, which is 33.55 mm. The nose and boat tail were chosen so that the volume matches the weight."
+      }
+    },
+    {
+      "title": "Wikipedia: 7.92×57mm Mauser",
+      "url": "https://en.wikipedia.org/wiki/7.92×57mm_Mauser",
+      "note": {
+        "uk": "Рік, історія",
+        "en": "Year, history"
+      }
+    }
+  ]
+}

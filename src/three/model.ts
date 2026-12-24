@@ -27,9 +27,11 @@ export const surfaces: Record<string, typeof COPPER> = {
   copper: COPPER,
   'copper-jacketed': COPPER,
   'bimetal-jacketed': COPPER,
+  'copper-alloy': COPPER,
   steel: STEEL,
   'cupronickel-jacketed': { color: 0xc9c8c2, metalness: 1, roughness: 0.3 },
   plastic: { color: 0xb3261e, metalness: 0, roughness: 0.45 },
+  'yellow-plastic': { color: 0xe0b020, metalness: 0, roughness: 0.45 },
   lead: { color: 0x7d838b, metalness: 0.75, roughness: 0.6 },
 }
 

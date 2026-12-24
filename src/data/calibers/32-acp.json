@@ -1,0 +1,85 @@
+{
+  "id": "32-acp",
+  "type": "cartridge",
+  "name": {
+    "uk": ".32 ACP",
+    "en": ".32 ACP"
+  },
+  "aliases": [
+    "7.65×17mmSR",
+    "7.65mm Browning"
+  ],
+  "epoch": "smokeless",
+  "year": 1899,
+  "country": "BE",
+  "nominalCaliber": ".32",
+  "bullet": {
+    "diameter": 7.938,
+    "length": 11.1,
+    "mass": 4.6,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 7,
+      "tipDiameter": 1.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 8.53],
+      [0.4, 9.09],
+      [1.14, 9.09],
+      [1.14, 7.98],
+      [1.78, 7.98],
+      [2.59, 8.57],
+      [5.08, 8.567],
+      [15.24, 8.55],
+      [17.27, 8.546]
+    ]
+  },
+  "overallLength": 24.99,
+  "service": {
+    "from": 1899,
+    "to": null,
+    "where": {
+      "uk": "поліція й армії Європи у ХХ столітті, кишенькові пістолети, «Шкорпіони» в Україні",
+      "en": "20th-century European police and armies, pocket pistols, Škorpions in Ukraine"
+    }
+  },
+  "weapons": [
+    "FN M1900",
+    "Colt Model 1903",
+    "Walther PPK",
+    "vz. 61 Škorpion",
+    "Kel-Tec P-32",
+    "Beretta Tomcat"
+  ],
+  "description": {
+    "uk": "Набій Джона Браунінга для FN M1900, одного з перших масових самозарядних пістолетів. Пів століття був звичним для європейської поліції. Показано оболонкову кулю масою 71 гран.",
+    "en": "A John Browning cartridge for the FN M1900, one of the first mass-produced semi-automatic pistols. For half a century it was common with European police. Shown with the 71-grain full metal jacket bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
+    },
+    {
+      "title": "Wikipedia: .32 ACP",
+      "url": "https://en.wikipedia.org/wiki/.32_ACP",
+      "note": {
+        "uk": "Рік, маса кулі 71 гран, історія. Довжину кулі обчислено з маси.",
+        "en": "Year, bullet weight 71 grains, history. The bullet length was calculated from the weight."
+      }
+    }
+  ]
+}
