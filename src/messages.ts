@@ -1,6 +1,6 @@
 import type { BulletCaliber, Caliber } from './data/schema'
 import type { UkraineStatus } from './data/ukraine'
-import type { StopId } from './intro'
+import type { StatKey, StopId } from './intro'
 
 export const langs = ['uk', 'en'] as const
 export type Lang = (typeof langs)[number]
@@ -37,6 +37,9 @@ export interface Messages {
     final: (total: number) => string
     centimetres: (n: number) => string
     traced: string
+    stats: Record<StatKey, string>
+    /** Масштаб сітки на тлі. */
+    grid: string
   }
   search: string
   searchPlaceholder: string
@@ -117,6 +120,8 @@ const uk: Messages = {
     },
     centimetres: (n) => `${n} см`,
     traced: 'Макет за фото',
+    stats: { diameter: 'Діаметр кулі, мм', mass: 'Маса кулі, г', length: 'Довжина, мм' },
+    grid: 'Клітинка: 1 см',
     final: (total) => `Це лише п'ять зупинок. В атласі ${total} калібр${ukPlural.select(total) === 'one' ? '' : ukPlural.select(total) === 'few' ? 'и' : 'ів'}.`,
   },
   search: 'Пошук',
@@ -250,6 +255,8 @@ const en: Messages = {
     },
     centimetres: (n) => `${n} cm`,
     traced: 'Model based on a photo',
+    stats: { diameter: 'Bullet diameter, mm', mass: 'Bullet weight, g', length: 'Length, mm' },
+    grid: 'Grid square: 1 cm',
     final: (total) => `These are only five stops. The atlas has ${total} calibers.`,
   },
   search: 'Search',

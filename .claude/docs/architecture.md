@@ -70,6 +70,7 @@ src/App.tsx                → main screen and its state
 - SVG silhouettes show until 3D is ready or when WebGL is missing. `--mm` in CSS sets the scale for both.
 - At rest the real model is shown; between stops a single surface interpolates the two envelopes, with per-vertex color, roughness and metalness.
 - Weapons under the caption are drawn by code, external shape only, no internal parts. Thicknesses are approximate; the overall length has a source and a test. They are fitted to the screen, not to the common scale, sway instead of spinning, and are hidden on screens lower than 520px. `weaponAt` keeps a weapon until the middle of the fall; the last one stays. The label credits the traced photo (some are CC BY-SA).
+- Around the title stands a lineup of eight atlas calibers (hidden up to 1000px wide). Right of the item three numbers follow the morph (`statAt`, hidden up to 1150px). The background grid square is 10 mm at the item's scale.
 - With reduced motion it is one static screen without 3D.
 - The top bar (link to the atlas, inch ↔ mm table, `LangMenu` with a flag per language) is in `App.tsx`: fixed, always dark, 56px high; `scroll-padding-top` and the observer margin in `Intro.tsx` depend on that height.
 - `#atlas` skips the intro. The stage is always dark (`color-scheme: dark`).

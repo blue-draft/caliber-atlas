@@ -1,4 +1,5 @@
 import { calibers } from './data'
+import { buildProfile } from './geometry/profile'
 
 export const stopIds = [
   'brown-bess',
@@ -11,6 +12,13 @@ export type StopId = (typeof stopIds)[number]
 
 export const introCalibers = stopIds.map((id) => calibers.find((c) => c.id === id)!)
 export const stopYears = introCalibers.map((c) => c.service.from)
+
+/** Шеренга обабіч назви: ліворуч давніші, праворуч новіші. */
+const lineupIds = [
+  ['charleville', 'enfield-1853', '44-henry', '45-70-government'],
+  ['9x19-parabellum', '7-62x39', '7-62x51-nato', '5-45x39'],
+]
+export const lineup = lineupIds.map((ids) => ids.map((id) => calibers.find((c) => c.id === id)!))
 
 /** Кількість падінь: між зупинками й останнє, до сьогодення перед атласом. */
 export const STEPS = stopIds.length
@@ -71,6 +79,39 @@ export function weaponAt(p: number): { row: number; shift: number } {
 export function outlineOpacity(row: number, p: number): number {
   if (p >= row) return Math.min(smooth((p - row - DROP) / 0.12), 1 - smooth((p - row - 0.26) / 0.12))
   return Math.min(smooth((p - row + 0.68) / 0.18), 1 - smooth((p - row + 0.3) / 0.15))
+}
+
+export interface Stat {
+  value: number
+  approximate: boolean
+}
+
+/** Діаметр і маса кулі та повна довжина кожного виробу вступу. */
+const stopStats = introCalibers.map((c): Record<StatKey, Stat> => {
+  if (c.type === 'shotshell') throw new Error(`${c.id}: у вступі потрібна куля`)
+  const has = (...fields: (typeof c.approximate)[number][]) =>
+    fields.some((field) => c.approximate.includes(field))
+  const lengthField =
+    c.type === 'cartridge' ? 'overallLength' : c.type === 'minie' ? 'bullet.length' : 'bullet.diameter'
+  return {
+    diameter: { value: c.bullet.diameter, approximate: has('bullet.diameter') },
+    mass: { value: c.bullet.mass, approximate: has('bullet.mass') },
+    length: { value: buildProfile(c).length, approximate: has(lengthField) },
+  }
+})
+
+export const statKeys = ['diameter', 'mass', 'length'] as const
+export type StatKey = (typeof statKeys)[number]
+
+/** Числа біля виробу: перетікають разом із його формою. */
+export function statAt(key: StatKey, p: number): Stat {
+  const { from, mix } = stageAt(p)
+  const a = stopStats[from]![key]
+  const b = stopStats[Math.min(from + 1, STEPS - 1)]![key]
+  return {
+    value: a.value + (b.value - a.value) * mix,
+    approximate: mix < 0.5 ? a.approximate : b.approximate,
+  }
 }
 
 /** Рік навпроти середини екрана; останній рядок – `now`. */

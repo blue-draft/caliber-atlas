@@ -1,5 +1,16 @@
 import { expect, test } from 'vitest'
-import { captionOpacity, introCalibers, outlineOpacity, stageAt, STEPS, stopYears, weaponAt, yearAt } from './intro'
+import {
+  captionOpacity,
+  introCalibers,
+  lineup,
+  outlineOpacity,
+  stageAt,
+  statAt,
+  STEPS,
+  stopYears,
+  weaponAt,
+  yearAt,
+} from './intro'
 
 const steps = Array.from({ length: 501 }, (_, i) => (i / 500) * STEPS)
 
@@ -48,4 +59,21 @@ test('зброя не зникає від невеликої прокрутки,
   expect(weaponAt(1.61)).toMatchObject({ row: 2 })
   expect(weaponAt(1.61).shift).toBeGreaterThan(0.99)
   expect(weaponAt(STEPS)).toEqual({ row: STEPS - 1, shift: 0 })
+})
+
+test('шеренга біля назви йде за роками', () => {
+  const years = lineup.flat().map((c) => c.service.from)
+  expect(years).toHaveLength(8)
+  expect(years).toEqual(years.toSorted((a, b) => a - b))
+})
+
+test('числа на зупинках точні, а між ними проміжні', () => {
+  expect(statAt('mass', 0)).toEqual({ value: 32, approximate: true })
+  expect(statAt('mass', 3).value).toBe(9.72)
+  expect(statAt('length', 0).value).toBeCloseTo(17.53)
+  expect(statAt('length', 3).value).toBe(84.84)
+  expect(statAt('diameter', STEPS)).toEqual({ value: 5.7, approximate: false })
+  const between = statAt('mass', 2.55).value
+  expect(between).toBeLessThan(16.52)
+  expect(between).toBeGreaterThan(9.72)
 })

@@ -6,8 +6,11 @@ import { useLang } from '../i18n'
 import {
   captionOpacity,
   introCalibers,
+  lineup,
   outlineOpacity,
   stageAt,
+  statAt,
+  statKeys,
   STEPS,
   stopIds,
   stopYears,
@@ -15,6 +18,7 @@ import {
   yearAt,
 } from '../intro'
 import { localName } from '../labels'
+import type { Lang } from '../messages'
 import type { IntroScene } from '../three/introScene'
 import { weaponModels } from '../three/weapons'
 import { Shape } from './Shape'
@@ -32,6 +36,9 @@ const WEAPON = 0.85
 const WEAPON_HEIGHT = 0.17
 
 const weapons = stopIds.map((id) => weaponModels[id])
+
+const statFormat = (lang: Lang) =>
+  new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 const motionQuery = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 const watchMotion = (notify: () => void) => {
@@ -60,6 +67,32 @@ function Silhouette({ index, small }: { index: number; small?: boolean }) {
   )
 }
 
+/** Набої атласу, що стоять обабіч назви; на вузькому екрані сховані. */
+function Lineup() {
+  return lineup.map((group, side) => (
+    <div key={side} className={side === 0 ? 'intro-lineup before' : 'intro-lineup'} aria-hidden="true">
+      {group.map((caliber) => {
+        const profile = buildProfile(caliber)
+        const w = profile.length + 1
+        const h = profile.maxDiameter + 1
+        return (
+          <div key={caliber.id}>
+            <svg
+              style={{ width: `calc(var(--lineup) * ${h})` }}
+              viewBox={`${-h / 2} ${-w + 0.5} ${h} ${w}`}
+            >
+              <g transform="rotate(-90)">
+                <Shape profile={profile} noseStart={noseStartOf(caliber, profile)} />
+              </g>
+            </svg>
+            {caliber.service.from}
+          </div>
+        )
+      })}
+    </div>
+  ))
+}
+
 /** Поділки через 10 років між сусідніми зупинками; рядки рівні, тож густота показує час. */
 function Ticks({ row, from, to }: { row: number; from: number; to: number }) {
   const ticks: number[] = []
@@ -82,13 +115,20 @@ export function Intro({ now, total }: { now: number; total: number }) {
   const sceneRef = useRef<HTMLDivElement>(null)
   const rulerRef = useRef<HTMLDivElement>(null)
   const yearRef = useRef<HTMLDivElement>(null)
+  const statsRef = useRef<HTMLDListElement>(null)
   const [ready, setReady] = useState(false)
+  // Через ref, щоб зміна мови не перебудовувала 3D-сцену.
+  const numberRef = useRef(statFormat(lang))
+  useLayoutEffect(() => {
+    numberRef.current = statFormat(lang)
+  }, [lang])
 
   useEffect(() => {
     if (still) return
     const section = sectionRef.current!
     const stage = stageRef.current!
     const rows = [...stage.querySelectorAll<HTMLElement>('.intro-row')]
+    const stats = [...statsRef.current!.querySelectorAll('dd')]
     const labels = [...stage.querySelectorAll<HTMLElement>('.intro-weapon')]
     let scene: IntroScene | undefined
     let loading = false
@@ -124,6 +164,14 @@ export function Intro({ now, total }: { now: number; total: number }) {
       const year = String(yearAt(p, now))
       if (label.textContent !== year) label.textContent = year
       stage.style.setProperty('--tape', String(tape))
+      statKeys.forEach((key, i) => {
+        const { value, approximate } = statAt(key, p)
+        const text = (approximate ? '≈ ' : '') + numberRef.current.format(value)
+        const cell = stats[i]!
+        if (cell.textContent !== text) cell.textContent = text
+      })
+      // В останньому падінні набій меншає, і сітка вже не показує його масштаб.
+      statsRef.current!.style.opacity = String(Math.min(1, Math.max(0, 1 - (p - last - 0.1) * 5)))
       // На титулі над виробом стоїть назва, рік з'являється після неї.
       stage.style.setProperty('--year', String(Math.min(1, Math.max(0, p * 4 - 1))))
       rows.forEach((row, i) => {
@@ -214,6 +262,7 @@ export function Intro({ now, total }: { now: number; total: number }) {
     <section ref={sectionRef} className={className} aria-label={t.intro.label}>
       <div ref={stageRef} className="intro-stage">
         <div ref={rulerRef} className="intro-ruler" />
+        <div className="intro-grid" />
         <div className="intro-tape">
           {!still && (
             <div className="intro-axis" aria-hidden="true">
@@ -232,10 +281,13 @@ export function Intro({ now, total }: { now: number; total: number }) {
             <div key={id} className="intro-row" style={{ top: `${(MIDDLE + i * ROW) * 100}%` }}>
               <Silhouette index={i} />
               {i === 0 && (
-                <div className="intro-above">
-                  <h1>Caliber Atlas</h1>
-                  <p className="intro-lead">{t.intro.lead}</p>
-                </div>
+                <>
+                  <Lineup />
+                  <div className="intro-above">
+                    <h1>Caliber Atlas</h1>
+                    <p className="intro-lead">{t.intro.lead}</p>
+                  </div>
+                </>
               )}
               <div className="intro-below">
                 <h2>
@@ -259,6 +311,15 @@ export function Intro({ now, total }: { now: number; total: number }) {
         {!still && (
           <>
             <div ref={yearRef} className="intro-year" aria-hidden="true" />
+            <dl ref={statsRef} className="intro-stats" aria-hidden="true">
+              {statKeys.map((key) => (
+                <div key={key}>
+                  <dd />
+                  <dt>{t.intro.stats[key]}</dt>
+                </div>
+              ))}
+              <div className="intro-scale">{t.intro.grid}</div>
+            </dl>
             <div ref={sceneRef} className="intro-scene" />
             {stopIds.map((id, i) => {
               const { name, length } = weapons[i]!
