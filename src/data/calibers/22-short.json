@@ -1,0 +1,76 @@
+{
+  "id": "22-short",
+  "type": "cartridge",
+  "name": {
+    "uk": ".22 Short",
+    "en": ".22 Short"
+  },
+  "aliases": [
+    "5.6×11mmR"
+  ],
+  "epoch": "early-metallic",
+  "year": 1857,
+  "country": "US",
+  "nominalCaliber": ".22",
+  "bullet": {
+    "diameter": 5.72,
+    "length": 8.5,
+    "mass": 1.88,
+    "material": "lead",
+    "nose": {
+      "shape": "round",
+      "length": 5,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 6.3],
+      [0.11, 6.84],
+      [0.38, 7.06],
+      [0.71, 7.06],
+      [0.98, 6.84],
+      [1.09, 6.3],
+      [1.09, 5.74],
+      [10.69, 5.74]
+    ]
+  },
+  "overallLength": 17.65,
+  "service": {
+    "from": 1857,
+    "to": null,
+    "where": {
+      "uk": "кишенькові револьвери, згодом спортивна стрільба",
+      "en": "pocket revolvers, later target shooting"
+    }
+  },
+  "weapons": [
+    "Smith & Wesson Model 1"
+  ],
+  "description": {
+    "uk": "Набій кільцевого запалення, створений для першого револьвера Smith & Wesson. Один із найстаріших унітарних набоїв, які випускають досі.",
+    "en": "Rimfire cartridge created for the first Smith & Wesson revolver. One of the oldest self-contained cartridges still in production."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.1-R2026, Rimfire",
+      "url": "https://saami.org/wp-content/uploads/2026/05/SAAMI-Z299.1-R2026-Rimfire-FINAL-Approved-2026-05-08.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Wikipedia: .22 Short",
+      "url": "https://en.wikipedia.org/wiki/.22_Short",
+      "note": "Рік, історія"
+    },
+    {
+      "title": "American Hunter: Behind the Bullet: .22 Short",
+      "url": "https://www.americanhunter.org/content/behind-the-bullet-22-short/",
+      "note": "Маса кулі 29 гранів. Довжину кулі не вказано, її обчислено з маси; вужчий хвостик у гільзі не описано."
+    }
+  ]
+}

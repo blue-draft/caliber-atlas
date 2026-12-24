@@ -1,0 +1,78 @@
+{
+  "id": "44-henry",
+  "type": "cartridge",
+  "name": {
+    "uk": ".44 Henry",
+    "en": ".44 Henry"
+  },
+  "aliases": [
+    ".44 Henry Flat",
+    ".44 Rimfire"
+  ],
+  "epoch": "early-metallic",
+  "year": 1860,
+  "country": "US",
+  "nominalCaliber": ".44",
+  "bullet": {
+    "diameter": 11.13,
+    "length": 14.8,
+    "mass": 12.96,
+    "material": "lead",
+    "nose": {
+      "shape": "ogive",
+      "length": 9.5,
+      "tipDiameter": 6
+    }
+  },
+  "case": {
+    "material": "copper",
+    "profile": [
+      [0, 13.21],
+      [1.65, 13.21],
+      [1.65, 11.18],
+      [22.61, 11.18]
+    ]
+  },
+  "overallLength": 33.93,
+  "service": {
+    "from": 1860,
+    "to": 1930,
+    "where": {
+      "uk": "кіннота Союзу в Громадянській війні, згодом цивільна зброя",
+      "en": "Union cavalry in the American Civil War, later civilian arms"
+    }
+  },
+  "weapons": [
+    "Henry Model 1860",
+    "Winchester Model 1866"
+  ],
+  "description": {
+    "uk": "Набій кільцевого запалення для магазинної гвинтівки Генрі, однієї з перших вдалих багатозарядних. Плаский ніс кулі дав набою другу назву, Henry Flat.",
+    "en": "Rimfire cartridge for the Henry rifle, one of the first successful repeaters. The flat bullet nose gave it its other name, Henry Flat."
+  },
+  "approximate": [
+    "service",
+    "case.profile",
+    "overallLength",
+    "bullet.diameter",
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "Horse Soldier: USCC .44 Henry Rimfire Cartridge, Flat Top, Long Case",
+      "url": "https://www.horsesoldier.com/products/firearms/cartridges-and-gun-tools/39246",
+      "note": "Обміри оригінального набою: діаметр кулі .438, гільза .890, загальна довжина 1.336 дюйма, мідна гільза"
+    },
+    {
+      "title": "SASS Wire Forum: 44 Rimfire, 44 Rimfire long and 44 Henry Flat",
+      "url": "https://forums.sassnet.com/index.php?%2Ftopic%2F332709-44-rimfire-44-rimfire-long-and-44-henry-flat-original-carrier-length-henry-1860-and-winchester-1866%2F=",
+      "note": "Обміри іншого зразка: фланець .520 × .065, гільза .440 дюйма"
+    },
+    {
+      "title": "Wikipedia: .44 Henry",
+      "url": "https://en.wikipedia.org/wiki/.44_Henry",
+      "note": "Рік, маса кулі 200 гранів, історія; випуск до 1920–1930-х. Довжину кулі обчислено з маси."
+    }
+  ]
+}

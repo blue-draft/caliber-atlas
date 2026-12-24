@@ -1,0 +1,79 @@
+{
+  "id": "45-colt",
+  "type": "cartridge",
+  "name": {
+    "uk": ".45 Colt",
+    "en": ".45 Colt"
+  },
+  "aliases": [
+    ".45 Long Colt",
+    "11.48×33mmR"
+  ],
+  "epoch": "early-metallic",
+  "year": 1872,
+  "country": "US",
+  "nominalCaliber": ".45",
+  "bullet": {
+    "diameter": 11.53,
+    "length": 17.55,
+    "mass": 16.52,
+    "material": "lead",
+    "nose": {
+      "shape": "ogive",
+      "length": 8,
+      "tipDiameter": 6.22
+    }
+  },
+  "case": {
+    "material": "brass",
+    "profile": [
+      [0, 12.44],
+      [0.4, 13],
+      [1.52, 13],
+      [1.52, 12.19],
+      [32.64, 12.19]
+    ]
+  },
+  "overallLength": 40.64,
+  "service": {
+    "from": 1873,
+    "to": 1892,
+    "where": {
+      "uk": "армія США",
+      "en": "US Army"
+    }
+  },
+  "weapons": [
+    "Colt Single Action Army"
+  ],
+  "description": {
+    "uk": "Револьверний набій для Colt Single Action Army, відомого як Peacemaker. 1892 року армія перейшла на .38 Long Colt, але 1909–1917 років знову використовувала .45 Colt.",
+    "en": "Revolver cartridge for the Colt Single Action Army, known as the Peacemaker. The army switched to .38 Long Colt in 1892 but used .45 Colt again from 1909 to 1917."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": "Розміри гільзи, найбільша довжина набою"
+    },
+    {
+      "title": "GUNSweek: The .45 Colt cartridge",
+      "url": "https://gunsweek.com/en/ammunition/articles/45-colt-cartridge",
+      "note": "Початкова куля: .454 дюйма, 255 гранів"
+    },
+    {
+      "title": "Buffalo Arms: Lyman #454190",
+      "url": "https://www.buffaloarms.com/454-250-grn-fn-lyman-2-cav-lym2660190.html",
+      "note": "Довжина кулі .691 і притуплення .245 дюйма: форма для куль довоєнних револьверів"
+    },
+    {
+      "title": "Wikipedia: .45 Colt",
+      "url": "https://en.wikipedia.org/wiki/.45_Colt",
+      "note": "Рік і періоди служби"
+    }
+  ]
+}

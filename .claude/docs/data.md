@@ -15,7 +15,7 @@ The shotshell type is postponed until stage 6.
 ## Fields that are easy to get wrong
 
 - `year`: when the bullet or cartridge appeared, not the weapon (Springfield 1861 has 1855).
-- `service`: main military service period and `where`; `to: null` means still in use. It cannot start before `year`.
+- `service`: main period of use (military service for military rounds) and `where`; `to: null` means still in use. It cannot start before `year`.
 - `case.profile`: `[distance from base, diameter]` points from base to mouth. Diameter, not radius. Two points at the same distance make a step (rim, extractor groove).
 - `bullet.nose.shape`: `round` (ellipse), `ogive` (arc tangent to the body), `cone`.
 - `bullet.nose.tipDiameter`: diameter of the blunted tip; 0 means a sharp nose.
@@ -38,6 +38,8 @@ The shotshell type is postponed until stage 6.
 - `9x19-parabellum`: bullet length came from a search result; the SIG page could not be opened.
 - `30-06-springfield`: bullet length is from a hobby project; the nose was calculated for a 7-caliber ogive.
 - `enfield-1853`: no source gives the bullet length; it and the nose were chosen to match the 530-grain mass.
+- `22-short`, `44-henry`: bullet length was calculated from the mass; the narrower heel inside the case is not modelled.
+- `44-henry`: dimensions come from two measured specimens, not a standard.
 - `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.
 - `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.
 - `weapons`: some examples have no separate source.
