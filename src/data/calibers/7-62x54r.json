@@ -26,6 +26,7 @@
   },
   "case": {
     "material": "brass",
+    "primer": "berdan-6.45",
     "profile": [
       [0, 11.18],
       [0.6, 14.48],

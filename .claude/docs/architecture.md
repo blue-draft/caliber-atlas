@@ -5,15 +5,16 @@ src/data/calibers/*.json   → records
 src/data/schema.ts         → Zod schema and the Caliber type
 src/data/index.ts          → loading and validation, exports calibers
 src/geometry/profile.ts    → dimensions → profile
+src/geometry/hidden.ts     → parts hidden in the case (seated bullet, primer), dashed in Drawing
 src/search.ts              → search (pure function)
-src/labels.ts              → Ukrainian names of epochs and types
+src/labels.ts              → Ukrainian labels, number format, rows of the caliber card
 src/components/Shape.tsx   → profile → SVG outline, shared by the two below
 src/components/Timeline.tsx → year axis with a silhouette and service bar per caliber
 src/components/Drawing.tsx → horizontal drawing with dimensions
 src/data/equivalents.ts    → inch ↔ metric caliber table; a new nominalCaliber must be added to a row (tested)
 src/components/Modal.tsx   → shared modal window
 src/components/EquivalentsDialog.tsx → inch ↔ metric table, opened by a toolbar button
-src/components/CaliberDialog.tsx → modal with the drawing, opened by clicking an item
+src/components/CaliberDialog.tsx → full card (drawing, history, facts, sources), opened by clicking an item
 src/App.tsx                → main screen and its state
 ```
 

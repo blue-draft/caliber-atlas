@@ -29,6 +29,7 @@
   },
   "case": {
     "material": "brass",
+    "primer": "large",
     "profile": [
       [0, 13.93],
       [0.5, 14.93],

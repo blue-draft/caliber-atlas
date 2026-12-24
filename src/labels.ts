@@ -19,3 +19,78 @@ export function serviceYears({ service, approximate }: Caliber): string {
   const years = service.to === null ? `${service.from} – дотепер` : `${service.from}–${service.to}`
   return approximate.includes('service') ? `≈ ${years}` : years
 }
+
+export const bulletMaterialLabels: Record<Caliber['bullet']['material'], string> = {
+  lead: 'свинець',
+  brass: 'латунь',
+  'copper-jacketed': 'оболонка з мідного сплаву',
+  'cupronickel-jacketed': 'мельхіорова оболонка',
+  'bimetal-jacketed': 'сталева оболонка, вкрита томпаком',
+}
+
+export const caseMaterialLabels: Record<
+  Extract<Caliber, { type: 'cartridge' }>['case']['material'],
+  string
+> = { brass: 'латунь', copper: 'мідь', steel: 'сталь' }
+
+export const approximateLabels: Record<Caliber['approximate'][number], string> = {
+  year: 'рік появи',
+  service: 'роки використання',
+  boreDiameter: 'калібр ствола',
+  overallLength: 'довжина набою',
+  'case.profile': 'розміри гільзи',
+  'bullet.diameter': 'діаметр кулі',
+  'bullet.length': 'довжина кулі',
+  'bullet.mass': 'маса кулі',
+  'bullet.nose': 'форма носа кулі',
+  'bullet.grooves': 'канавки кулі',
+  'bullet.boatTail': 'звужений хвіст кулі',
+}
+
+const GRAMS_PER_GRAIN = 0.06479891
+const plural = new Intl.PluralRules('uk')
+
+/** Маса в гранах: «53 грани», «158 гранів». */
+function grains(grams: number): string {
+  const n = Math.round(grams / GRAMS_PER_GRAIN)
+  const word = { one: 'гран', few: 'грани' }[plural.select(n) as string] ?? 'гранів'
+  return `${n} ${word}`
+}
+
+export const formatNumber = (n: number) => n.toLocaleString('uk', { maximumFractionDigits: 2 })
+
+export interface Fact {
+  label: string
+  value: string
+}
+
+/** Рядки картки калібру; «≈» стоїть біля приблизних значень. */
+export function caliberFacts(c: Caliber): Fact[] {
+  const approx = (field: Caliber['approximate'][number]) => (c.approximate.includes(field) ? '≈ ' : '')
+  const { bullet } = c
+  const facts: Fact[] = [
+    { label: 'Рік появи', value: `${approx('year')}${c.year}` },
+    {
+      label: 'Маса кулі',
+      value: `${approx('bullet.mass')}${formatNumber(bullet.mass)} г (${grains(bullet.mass)})`,
+    },
+  ]
+  if ('length' in bullet) {
+    facts.push({
+      label: 'Довжина кулі',
+      value: `${approx('bullet.length')}${formatNumber(bullet.length)} мм`,
+    })
+  }
+  facts.push({ label: 'Матеріал кулі', value: bulletMaterialLabels[bullet.material] })
+  if (c.type === 'cartridge') {
+    facts.push({ label: 'Матеріал гільзи', value: caseMaterialLabels[c.case.material] })
+  } else {
+    facts.push({
+      label: 'Калібр ствола',
+      value: `${approx('boreDiameter')}${formatNumber(c.boreDiameter)} мм`,
+    })
+  }
+  facts.push({ label: 'Зброя', value: c.weapons.join(', ') })
+  if (c.aliases.length > 0) facts.push({ label: 'Інші назви', value: c.aliases.join(', ') })
+  return facts
+}

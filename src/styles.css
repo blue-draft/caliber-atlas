@@ -285,6 +285,46 @@ body:has(dialog[open]) {
   line-height: 1.5;
 }
 
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 32px;
+  margin: 20px 0 0;
+}
+
+.facts div {
+  display: flex;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.facts dt {
+  flex: 0 0 120px;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+h3 {
+  margin: 20px 0 0;
+  font-size: 0.95rem;
+}
+
+.sources {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.sources a {
+  color: inherit;
+}
+
 .table-scroll {
   overflow-x: auto;
   margin-top: 16px;
@@ -350,6 +390,30 @@ thead th {
   fill: var(--ink);
   stroke: none;
   font-size: 2.6px;
+}
+
+.hidden {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.2;
+  stroke-dasharray: 1 0.6;
+}
+
+.callout line {
+  stroke: var(--ink);
+  stroke-width: 0.1;
+}
+
+.callout circle,
+.callout text {
+  fill: var(--ink);
+  font-size: 2.6px;
+}
+
+.dialog-body .legend {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .extension {

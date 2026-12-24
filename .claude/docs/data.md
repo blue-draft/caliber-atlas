@@ -17,6 +17,7 @@ The shotshell type is postponed until stage 6.
 - `year`: when the bullet or cartridge appeared, not the weapon (Springfield 1861 has 1855).
 - `service`: main period of use (military service for military rounds) and `where`; `to: null` means still in use. It cannot start before `year`.
 - `case.profile`: `[distance from base, diameter]` points from base to mouth. Diameter, not radius. Two points at the same distance make a step (rim, extractor groove).
+- `case.primer`: primer type or `rimfire`; sizes are in `src/geometry/hidden.ts`, depth is schematic.
 - `bullet.nose.shape`: `round` (ellipse), `ogive` (arc tangent to the body), `cone`.
 - `bullet.nose.tipDiameter`: diameter of the blunted tip; 0 means a sharp nose.
 - `bullet.grooves`: optional `{ start, length, depth }` from the base, sawtooth only: deepest at the base end, rising to full diameter toward the nose. Depth is radial. They must fit on the cylindrical part.
@@ -47,4 +48,5 @@ The shotshell type is postponed until stage 6.
 - `338-lapua-magnum`: bullet dimensions are an owner's measurements quoted in a search result.
 - `long-rifle`: there was no standard caliber; the ball is a modern .440 for a .45 bore.
 - `springfield-1861`: groove depth was scaled from the 1855 drawing because its label is illegible.
+- Primers: Berdan sizes come from collector forums; `5-45x39` and `8mm-lebel` use the Boxer size listed in Wikipedia; the earliest `45-70-government` and `45-colt` cases are not covered.
 - `weapons`: some examples have no separate source.

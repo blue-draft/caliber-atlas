@@ -27,6 +27,7 @@
   },
   "case": {
     "material": "steel",
+    "primer": "berdan-5.5",
     "profile": [
       [0, 10.85],
       [0.25, 11.35],

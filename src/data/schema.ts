@@ -98,6 +98,8 @@ const profilePoint = z.tuple([z.number().nonnegative(), mm])
 
 const cartridgeCase = z.strictObject({
   material: z.enum(['brass', 'copper', 'steel']),
+  /** Тип капсуля; `rimfire`: кільцеве запалення, капсуля немає. */
+  primer: z.enum(['small', 'large', 'bmg', 'berdan-5.5', 'berdan-6.45', 'rimfire']),
   profile: z
     .array(profilePoint)
     .min(2)

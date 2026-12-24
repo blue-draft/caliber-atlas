@@ -1,9 +1,9 @@
 import type { Caliber } from '../data/schema'
-import { serviceYears, typeLabels } from '../labels'
+import { approximateLabels, caliberFacts, serviceYears, typeLabels } from '../labels'
 import { Drawing } from './Drawing'
 import { Modal } from './Modal'
 
-/** Модальне вікно з кресленням. */
+/** Картка калібру: креслення, історія, дані та джерела. */
 export function CaliberDialog(props: { caliber: Caliber; span: number; onClose: () => void }) {
   const { caliber, span, onClose } = props
   return (
@@ -16,10 +16,42 @@ export function CaliberDialog(props: { caliber: Caliber; span: number; onClose: 
       onClose={onClose}
     >
       <Drawing caliber={caliber} span={span} />
+      {caliber.type === 'cartridge' && (
+        <p className="legend">
+          {caliber.case.primer !== 'rimfire' && '1 – капсуль, '}2 – порох, 3 – куля в гільзі.{' '}
+          {caliber.case.primer === 'rimfire' &&
+            'Окремого капсуля немає: запальна суміш у фланці гільзи. '}
+          Штрихова лінія показує сховане в гільзі, схематично.
+        </p>
+      )}
       <p className="service">
         {serviceYears(caliber)}, {caliber.service.where.uk}
       </p>
       <p>{caliber.description.uk}</p>
+      <dl className="facts">
+        {caliberFacts(caliber).map(({ label, value }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {caliber.approximate.length > 0 && (
+        <p className="service">
+          ≈ Приблизні дані: {caliber.approximate.map((field) => approximateLabels[field]).join(', ')}.
+        </p>
+      )}
+      <h3>Джерела</h3>
+      <ul className="sources">
+        {caliber.sources.map((source) => (
+          <li key={source.url}>
+            <a href={source.url} target="_blank" rel="noreferrer">
+              {source.title}
+            </a>
+            {source.note && <small> {source.note}</small>}
+          </li>
+        ))}
+      </ul>
     </Modal>
   )
 }

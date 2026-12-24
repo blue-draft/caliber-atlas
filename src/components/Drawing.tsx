@@ -1,14 +1,16 @@
 import type { Caliber } from '../data/schema'
 import { buildProfile, noseStartOf } from '../geometry/profile'
+import { hiddenParts } from '../geometry/hidden'
+import { formatNumber as format } from '../labels'
 import { Shape } from './Shape'
 
 /** Поля навколо виробу для розмірних ліній, мм. */
 const LEFT = 20
 const RIGHT = 20
 const TOP = 3
+/** Додаткове місце вгорі для номерів частин усередині гільзи. */
+const CALLOUTS = 4
 const ROW = 5
-
-const format = (n: number) => n.toLocaleString('uk', { maximumFractionDigits: 2 })
 
 function LengthDimension(props: { to: number; y: number; from: number; label: string }) {
   const { to, y, from, label } = props
@@ -38,6 +40,44 @@ function DiameterDimension(props: { x: number; from: number; diameter: number; l
   )
 }
 
+/** Номер над гільзою з виноскою до частини всередині. */
+function Callout({ n, x, top }: { n: number; x: number; top: number }) {
+  return (
+    <g className="callout">
+      <line x1={x} x2={x} y1={top - 0.8} y2={-1} />
+      <circle cx={x} cy={-1} r={0.35} />
+      <text x={x} y={top - 1.4} textAnchor="middle">
+        {n}
+      </text>
+    </g>
+  )
+}
+
+/** Штрихові контури схованого в гільзі: 1 капсуль, 2 порох, 3 куля. */
+function Hidden({ caliber, top }: { caliber: Extract<Caliber, { type: 'cartridge' }>; top: number }) {
+  const { primer, bullet } = hiddenParts(caliber)
+  const base = bullet[0]![0]
+  const mouth = bullet.at(-1)![0]
+  const side = (sign: 1 | -1) => bullet.map(([x, r]) => `${x},${sign * r}`)
+  const start = primer?.depth ?? 0
+  return (
+    <>
+      <polyline className="hidden" points={[...side(-1).toReversed(), ...side(1)].join(' ')} />
+      {primer && (
+        <>
+          <path
+            className="hidden"
+            d={`M0 ${-primer.diameter / 2}H${primer.depth}V${primer.diameter / 2}H0`}
+          />
+          <Callout n={1} x={primer.depth / 2} top={top} />
+        </>
+      )}
+      <Callout n={2} x={(start + base) / 2} top={top} />
+      <Callout n={3} x={(base + mouth) / 2} top={top} />
+    </>
+  )
+}
+
 /** Креслення в мм. Масштаб однаковий для всіх, доки однакові `span` і ширина на екрані. */
 export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
   const profile = buildProfile(caliber)
@@ -58,16 +98,18 @@ export function Drawing({ caliber, span }: { caliber: Caliber; span: number }) {
   }
 
   const noseStart = noseStartOf(caliber, profile)
-  const height = TOP * 2 + maxDiameter + lengths.length * ROW
+  const top = TOP + (caliber.type === 'cartridge' ? CALLOUTS : 0)
+  const height = top + TOP + maxDiameter + lengths.length * ROW
 
   return (
     <svg
       className="drawing"
-      viewBox={`${-LEFT} ${-half - TOP} ${LEFT + span + RIGHT} ${height}`}
+      viewBox={`${-LEFT} ${-half - top} ${LEFT + span + RIGHT} ${height}`}
       role="img"
       aria-label={`Креслення: ${caliber.name.uk}`}
     >
       <Shape profile={profile} noseStart={noseStart} />
+      {caliber.type === 'cartridge' && <Hidden caliber={caliber} top={-half} />}
       <line className="axis" x1={-2} x2={length + 2} y1={0} y2={0} />
       {lengths.map((d, i) => (
         <LengthDimension key={d.to} {...d} from={half + 0.8} y={half + (i + 1) * ROW} />

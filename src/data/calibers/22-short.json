@@ -25,6 +25,7 @@
   },
   "case": {
     "material": "brass",
+    "primer": "rimfire",
     "profile": [
       [0, 6.3],
       [0.11, 6.84],

@@ -26,6 +26,7 @@
   },
   "case": {
     "material": "copper",
+    "primer": "rimfire",
     "profile": [
       [0, 13.21],
       [1.65, 13.21],

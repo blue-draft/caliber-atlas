@@ -6,12 +6,11 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 - Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 20 calibers.
 - The "Дюйми ↔ мм" button opens a table of inch calibers and their metric counterparts.
-- Clicking a caliber opens a dialog with the drawing, service years and description.
+- Clicking a caliber opens a full card: drawing, service years, description, mass, materials, weapons, approximate values and sources.
 
-## Next: stage 4
+## Next: rest of stage 4
 
-1. Extend the dialog (`src/components/CaliberDialog.tsx`) into a full card: bullet mass and material, case material, weapons, sources with links, a note on approximate values. All of this is already in the data.
-2. Compare 2–4 calibers side by side or overlaid, at the same scale.
+Compare 2–4 calibers side by side or overlaid, at the same scale. The full caliber card is done.
 
 The user has not yet approved a design for the comparison. Show the result in the browser before proposing a commit.
 
@@ -19,6 +18,7 @@ The user has not yet approved a design for the comparison. Show the result in th
 
 - The main screen is a real year axis, not rows of buttons. No epoch or type filters; the type is shown in parentheses.
 - The drawing opens in a modal dialog.
+- The card drawing shows the primer, powder space and seated bullet as a dashed schematic.
 - 5.45×39mm and .357 Magnum were added to the original list of 18.
 
 ## Open questions

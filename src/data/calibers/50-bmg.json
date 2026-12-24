@@ -30,6 +30,7 @@
   },
   "case": {
     "material": "brass",
+    "primer": "bmg",
     "profile": [
       [0, 18.74],
       [0.84, 20.42],
