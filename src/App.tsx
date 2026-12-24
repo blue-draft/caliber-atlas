@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CaliberDialog } from './components/CaliberDialog'
 import { DrawingDefs } from './components/Drawing'
+import { EquivalentsDialog } from './components/EquivalentsDialog'
 import { PX_PER_MM, Timeline } from './components/Timeline'
 import { calibers } from './data'
 import { buildProfile } from './geometry/profile'
@@ -17,6 +18,7 @@ const range = {
 export function App() {
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string>()
+  const [showEquivalents, setShowEquivalents] = useState(false)
 
   const visible = searchCalibers(calibers, query)
   const selected = calibers.find((c) => c.id === selectedId)
@@ -39,6 +41,9 @@ export function App() {
         <span className="scale-bar">
           <i style={{ width: 10 * PX_PER_MM }} /> 10 мм, масштаб однаковий
         </span>
+        <button type="button" className="button" onClick={() => setShowEquivalents(true)}>
+          Дюйми ↔ мм
+        </button>
       </div>
 
       {visible.length > 0 ? (
@@ -46,11 +51,12 @@ export function App() {
       ) : (
         <div className="empty">
           <p>Нічого не знайдено.</p>
-          <button type="button" onClick={() => setQuery('')}>
+          <button type="button" className="button" onClick={() => setQuery('')}>
             Очистити пошук
           </button>
         </div>
       )}
+      {showEquivalents && <EquivalentsDialog onClose={() => setShowEquivalents(false)} />}
       {selected && (
         <CaliberDialog caliber={selected} span={span} onClose={() => setSelectedId(undefined)} />
       )}

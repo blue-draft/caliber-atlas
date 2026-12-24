@@ -5,6 +5,7 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 ## Done
 
 - Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 20 calibers.
+- The "Дюйми ↔ мм" button opens a table of inch calibers and their metric counterparts.
 - Clicking a caliber opens a dialog with the drawing, service years and description.
 
 ## Next: stage 4
