@@ -521,6 +521,24 @@
     "license": "CC BY-SA 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_~Steve_Z~_-_686-2.jpg"
   },
+  "Snipex Alligator": {
+    "file": "snipex-alligator.jpg",
+    "author": "Сергій Воронков, обрізано",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B2%D0%B8%D0%BD%D1%82%D1%96%D0%B2%D0%BA%D0%B0_%C2%AB%D0%90%D0%BB%D1%96%D0%B3%D0%B0%D1%82%D0%BE%D1%80%C2%BB.jpg"
+  },
+  "Snipex Rhino Hunter": {
+    "file": "snipex-rhino-hunter.jpg",
+    "author": "Lancer mitsu",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snipex_Rhino_Hunter.jpg"
+  },
+  "Snipex T-Rex": {
+    "file": "snipex-t-rex.jpg",
+    "author": "Lancer mitsu",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snipex_T-REX.jpg"
+  },
   "Springfield M1903": {
     "file": "springfield-m1903.jpg",
     "author": "Armémuseum (The Swedish Army Museum)",
@@ -574,6 +592,12 @@
     "author": "VoidWanderer",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Zbroyar_UAR-10_16_inch,_Kyiv_2021,_02.jpg"
+  },
+  "UAR-15": {
+    "file": "uar-15.jpg",
+    "author": "VoidWanderer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Zbroyar_Z-15,_Kyiv_2018,_89.jpg"
   },
   "Walther P22": {
     "file": "walther-p22.jpg",
@@ -659,11 +683,23 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Stechkin_APS.jpg"
   },
+  "Володар обрію": {
+    "file": "volodar-obriiu.jpg",
+    "author": "АрміяInform / Микола Федорків",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ArmyInform_snajperska-gvyntivka-yaka-shvydko-zminyuye-kalibry-pid-speczzavdannya_img_9665-2048x1365.jpg"
+  },
   "Гвинтівка Мосіна": {
     "file": "mosin-nagant.png",
     "author": "Armémuseum (The Swedish Army Museum)",
     "license": "CC0",
     "page": "https://commons.wikimedia.org/wiki/File:Mosin-remove-bg.png"
+  },
+  "ДШК": {
+    "file": "dshk.jpg",
+    "author": "George Shuklin",
+    "license": "CC BY-SA 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:12,7-%D0%BC%D0%BC_%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BF%D1%83%D0%BB%D0%B5%D0%BC%D1%91%D1%82_%D0%94%D0%A8%D0%9A_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D1%86%D0%B0_1938_%D0%B3%D0%BE%D0%B4%D0%B0_(3-1).jpg"
   },
   "Довга рушниця (Kentucky / Pennsylvania rifle)": {
     "file": "long-rifle.jpg",
@@ -671,11 +707,29 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:John_Spitzer_-_Kentucky_Rifle_-_Walters_511434_-_Side_A.jpg"
   },
+  "КМ-7,62": {
+    "file": "km-762.jpg",
+    "author": "Олександр Дідур",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%9C-7,62.jpg"
+  },
+  "КПВ": {
+    "file": "kpv.jpg",
+    "author": "Sturmvogel 66",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KPVrear.jpg"
+  },
   "Кулемет Максима": {
     "file": "maxim-m1910.jpg",
     "author": "1970gemini",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Maxim_Maschinengewehr_1910.jpg"
+  },
+  "НСВ «Утьос»": {
+    "file": "nsv.jpg",
+    "author": "Vitaly V. Kuzmin",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:NSV_machine_gun-04.jpg"
   },
   "ПКМ": {
     "file": "pkm.jpg",
@@ -688,6 +742,18 @@
     "author": "Vitaly V. Kuzmin",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%9F-91_%D0%9A%D0%B5%D0%B4%D1%80_-_%D0%9E%D0%A1%D0%9D_%D0%A1%D0%B0%D1%82%D1%83%D1%80%D0%BD_04.jpg"
+  },
+  "ПТРД-41": {
+    "file": "ptrd-41.jpg",
+    "author": "Vitaly V. Kuzmin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PTRD_rifle_at_Great_Patriotic_War_museum_in_Smolensk.jpg"
+  },
+  "ПТРС-41": {
+    "file": "ptrs-41.jpg",
+    "author": "Stefan Kühn",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PTRS_41.jpg"
   },
   "Пістолет Макарова": {
     "file": "makarov-pm.png",

@@ -1,0 +1,78 @@
+{
+  "id": "14-5x114",
+  "type": "cartridge",
+  "name": {
+    "uk": "14,5×114 мм",
+    "en": "14.5×114mm"
+  },
+  "aliases": [
+    "14.5 Soviet"
+  ],
+  "epoch": "modern",
+  "year": 1941,
+  "country": "SU",
+  "nominalCaliber": "14.5 mm",
+  "bullet": {
+    "diameter": 14.88,
+    "length": 65,
+    "mass": 64,
+    "material": "bimetal-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 40,
+      "tipDiameter": 2.3
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "bmg",
+    "profile": [
+      [0, 25.95],
+      [0.5, 26.95],
+      [2.5, 26.95],
+      [2.5, 23],
+      [6.5, 23],
+      [8.5, 26.95],
+      [88.37, 25.5],
+      [99.37, 16.5],
+      [114, 16.5]
+    ]
+  },
+  "overallLength": 155.8,
+  "service": {
+    "from": 1941,
+    "to": null,
+    "where": {
+      "uk": "радянська армія, згодом армії багатьох країн і Україна",
+      "en": "Soviet Army, later the armies of many countries and Ukraine"
+    }
+  },
+  "weapons": [
+    "ПТРД-41",
+    "ПТРС-41",
+    "КПВ",
+    "Snipex T-Rex",
+    "Snipex Alligator"
+  ],
+  "description": {
+    "uk": "Найбільший набій в атласі. Створений для протитанкових рушниць, після війни став кулеметним. Під нього зроблено й українські великокаліберні гвинтівки Snipex. Показано кулю Б-32 масою 64 г.",
+    "en": "The largest cartridge in the atlas. Created for anti-tank rifles, it became a machine-gun round after the war. The Ukrainian Snipex heavy rifles use it too. Shown with the 64 g B-32 bullet."
+  },
+  "approximate": [
+    "case.profile",
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: 14.5×114mm",
+      "url": "https://en.wikipedia.org/wiki/14.5×114mm",
+      "note": "Креслення гільзи (у статті без посилання на стандарт), рік, маса кулі Б-32. Довжину кулі обчислено з маси за густиною Б-32 калібру 12,7 мм; звужений хвіст не описано."
+    },
+    {
+      "title": "Weaponland: 14,5×114",
+      "url": "https://weaponland.ru/board/patron_145kh114/50-1-0-257",
+      "note": "Матеріал оболонки кулі: сталь, вкрита томпаком"
+    }
+  ]
+}

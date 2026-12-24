@@ -1,0 +1,78 @@
+{
+  "id": "12-7x108",
+  "type": "cartridge",
+  "name": {
+    "uk": "12,7×108 мм",
+    "en": "12.7×108mm"
+  },
+  "aliases": [
+    "12.7×108 DShK",
+    "12.7 Soviet"
+  ],
+  "epoch": "smokeless",
+  "year": 1935,
+  "country": "SU",
+  "nominalCaliber": "12.7 mm",
+  "bullet": {
+    "diameter": 13,
+    "length": 63,
+    "mass": 48.3,
+    "material": "bimetal-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 37,
+      "tipDiameter": 2
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "bmg",
+    "profile": [
+      [0, 20.5],
+      [0.6, 21.7],
+      [1.9, 21.7],
+      [1.9, 17.9],
+      [3.9, 17.9],
+      [6, 21.75],
+      [85.27, 18.9],
+      [92.81, 13.95],
+      [108, 13.9]
+    ]
+  },
+  "overallLength": 147.5,
+  "service": {
+    "from": 1938,
+    "to": null,
+    "where": {
+      "uk": "радянська армія, згодом армії багатьох країн і Україна",
+      "en": "Soviet Army, later the armies of many countries and Ukraine"
+    }
+  },
+  "weapons": [
+    "ДШК",
+    "НСВ «Утьос»",
+    "Snipex M100",
+    "Володар обрію"
+  ],
+  "description": {
+    "uk": "Радянський великокаліберний набій, відповідник американського .50 BMG. Калібр той самий, але гільза на 9 мм довша, тому набої не взаємозамінні. Показано кулю Б-32 масою 48,3 г.",
+    "en": "Soviet heavy cartridge, the counterpart of the American .50 BMG. The caliber is the same, but the case is 9 mm longer, so the rounds are not interchangeable. Shown with the 48.3 g B-32 bullet."
+  },
+  "approximate": [
+    "case.profile",
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: 12.7×108mm",
+      "url": "https://en.wikipedia.org/wiki/12.7×108mm",
+      "note": "Креслення гільзи (у статті без посилання на стандарт), маса кулі Б-32, історія. Куля Б-32 завдовжки 62,6–63,5 мм за пошуковою видачею, саму сторінку не прочитано; попередня Б-30 мала 64 мм. Звужений хвіст не описано."
+    },
+    {
+      "title": "Wikipedia: DShK",
+      "url": "https://en.wikipedia.org/wiki/DShK",
+      "note": "На озброєнні з 1938 року"
+    }
+  ]
+}
