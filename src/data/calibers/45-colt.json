@@ -38,10 +38,10 @@
   "overallLength": 40.64,
   "service": {
     "from": 1873,
-    "to": 1892,
+    "to": null,
     "where": {
-      "uk": "армія США",
-      "en": "US Army"
+      "uk": "армія США до 1892 і в 1909–1917, досі цивільна зброя",
+      "en": "US Army until 1892 and in 1909–1917, still in civilian use"
     }
   },
   "weapons": [

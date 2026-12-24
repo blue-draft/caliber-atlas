@@ -44,10 +44,10 @@
   "overallLength": 84.84,
   "service": {
     "from": 1906,
-    "to": 1978,
+    "to": null,
     "where": {
-      "uk": "армія США",
-      "en": "US Army"
+      "uk": "армія США до кінця 1970-х, досі мисливці",
+      "en": "US Army until the late 1970s, still used by hunters"
     }
   },
   "weapons": [
@@ -62,7 +62,6 @@
     "en": "Main US Army rifle and machine-gun cartridge of both world wars; \"06\" stands for 1906. Shown with the 150-grain flat-base M2 Ball bullet."
   },
   "approximate": [
-    "service",
     "bullet.length",
     "bullet.nose"
   ],

@@ -19,12 +19,12 @@ Three.js model from the same profile (`LatheGeometry`), materials, rotation. Agr
 - The main screen is a real year axis, not rows of buttons. No epoch or type filters; the type is shown in parentheses.
 - The drawing opens in a modal dialog.
 - The card drawing shows the primer, powder space and seated bullet as a dashed schematic.
+- The timeline shows the whole period of use, civilian included, not only military service.
 - 5.45×39mm and .357 Magnum were added to the original list of 18.
 
 ## Open questions
 
 - Add the American M193 (1960s) as a separate record? The 5.56 NATO record starts in 1980.
-- .45 Colt served twice (1873–1892, 1909–1917), but `service` holds one period.
 - Long cartridges near the right edge (.50 BMG, 5.56, .338) are shifted left of their start year.
 - Dimension labels in the dialog are too small on phones; planned for stage 6.
 - Weak data is listed at the end of `data.md`.

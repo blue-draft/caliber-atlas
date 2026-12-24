@@ -121,7 +121,7 @@ const common = {
   country: z.string().regex(/^[A-Z]{2}$/),
   /** Номінальний калібр, як його називають; не дорівнює діаметру кулі. */
   nominalCaliber: z.string().min(1),
-  /** Основний період використання, для військових набоїв військового; `to: null` означає «дотепер». */
+  /** Увесь період використання, разом із цивільним; `to: null` означає «дотепер». */
   service: z
     .strictObject({ from: z.number().int(), to: z.number().int().nullable(), where: text })
     .refine((s) => s.to === null || s.to >= s.from, 'Кінець служби раніше за початок'),

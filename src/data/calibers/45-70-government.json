@@ -40,10 +40,10 @@
   "overallLength": 64.77,
   "service": {
     "from": 1873,
-    "to": 1897,
+    "to": null,
     "where": {
-      "uk": "армія, флот і Національна гвардія США",
-      "en": "US Army, Navy and National Guard"
+      "uk": "армія, флот і Національна гвардія США до 1897, досі мисливці",
+      "en": "US Army, Navy and National Guard until 1897, still used by hunters"
     }
   },
   "weapons": [

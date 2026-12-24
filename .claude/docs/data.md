@@ -15,7 +15,7 @@ The shotshell type is postponed until stage 6.
 ## Fields that are easy to get wrong
 
 - `year`: when the bullet or cartridge appeared, not the weapon (Springfield 1861 has 1855).
-- `service`: main period of use (military service for military rounds) and `where`; `to: null` means still in use. It cannot start before `year`.
+- `service`: whole period of use, civilian included, and `where`; `to: null` means still in use. If military service ended earlier, say so in `where` (`.45 Colt`). It cannot start before `year`.
 - `case.profile`: `[distance from base, diameter]` points from base to mouth. Diameter, not radius. Two points at the same distance make a step (rim, extractor groove).
 - `case.primer`: primer type or `rimfire`; sizes are in `src/geometry/hidden.ts`, depth is schematic.
 - `bullet.nose.shape`: `round` (ellipse), `ogive` (arc tangent to the body), `cone`.
