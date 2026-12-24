@@ -69,12 +69,18 @@
     {
       "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
       "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Wikipedia: .380 ACP",
       "url": "https://en.wikipedia.org/wiki/.380_ACP",
-      "note": "Рік, маса кулі 95 гранів, історія. Довжину кулі обчислено з маси."
+      "note": {
+        "uk": "Рік, маса кулі 95 гранів, історія. Довжину кулі обчислено з маси.",
+        "en": "Year, bullet weight 95 grains, history. The bullet length was calculated from the weight."
+      }
     }
   ]
 }

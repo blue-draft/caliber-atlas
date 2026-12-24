@@ -73,17 +73,26 @@
     {
       "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
       "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою (.308 Winchester). Зовні гільза 7,62×51 мм така сама."
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою (.308 Winchester). Зовні гільза 7,62×51 мм така сама.",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length (.308 Winchester). The 7.62×51mm case is the same on the outside."
+      }
     },
     {
       "title": "Livens Gun Shop: GGG 7.62x51 M80 Ball 147gr",
       "url": "https://www.livens.co.uk/product/ggg-7-62x51-nato-m80-ball-147gr-ammunition/",
-      "note": "Довжина кулі 28.95 ± 1 мм. Розмірів звуженого хвоста не вказано, його не описано; довжину носа обчислено як для .30-06."
+      "note": {
+        "uk": "Довжина кулі 28.95 ± 1 мм. Розмірів звуженого хвоста не вказано, його не описано; довжину носа обчислено як для .30-06.",
+        "en": "Bullet length 28.95 ± 1 mm. Boat tail dimensions are not given, so it is not modelled; the nose length was calculated as for the .30-06."
+      }
     },
     {
       "title": "Wikipedia: 7.62×51mm NATO",
       "url": "https://en.wikipedia.org/wiki/7.62×51mm_NATO",
-      "note": "Рік, маса кулі M80 147 гранів, історія"
+      "note": {
+        "uk": "Рік, маса кулі M80 147 гранів, історія",
+        "en": "Year, M80 bullet weight 147 grains, history"
+      }
     }
   ]
 }

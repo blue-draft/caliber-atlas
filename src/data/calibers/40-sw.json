@@ -65,17 +65,26 @@
     {
       "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
       "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "SIG Sauer: 40S&W 180gr Elite Ball FMJ",
       "url": "https://www.sigsauer.com/40s-w-180gr-elite-ball-fmj.html",
-      "note": "Довжина кулі 14.351 мм"
+      "note": {
+        "uk": "Довжина кулі 14.351 мм",
+        "en": "Bullet length 14.351 mm"
+      }
     },
     {
       "title": "Wikipedia: .40 S&W",
       "url": "https://en.wikipedia.org/wiki/.40_S&W",
-      "note": "Рік, маса кулі 180 гранів, історія"
+      "note": {
+        "uk": "Рік, маса кулі 180 гранів, історія",
+        "en": "Year, bullet weight 180 grains, history"
+      }
     }
   ]
 }

@@ -48,6 +48,7 @@ Photos are optional: a weapon without one is plain text. Only free licenses from
 - `44-henry`: dimensions come from two measured specimens, not a standard.
 - `45-acp`: bullet length was calculated from the mass.
 - `357-magnum`: the bullet is a modern 158-grain semi-wadcutter quoted on a forum, not the 1935 original; the shoulder in front of the nose is not modelled.
+- Every text has `uk` and `en`, including source notes. A Cyrillic weapon name or alias also needs a line in `names-en.json`.
 - `ukraine.json`: mark a weapon only with a source; without one leave it out. Public, general facts only: no quantities, units or locations. Police-only use is not marked.
 - `12-7x108`, `14-5x114`: no C.I.P. sheet found; the case comes from drawings in Wikipedia without a cited standard. Bullet lengths are approximate, the primer size `bmg` is assumed.
 - No free photo: Snipex M100, Fort-230.

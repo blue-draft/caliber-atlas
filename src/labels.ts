@@ -1,161 +1,121 @@
-import type { BulletCaliber, Caliber } from './data/schema'
+import type { Caliber } from './data/schema'
+import names from './data/names-en.json'
 import { pelletCount } from './geometry/hidden'
+import { messages, type FactKey, type Lang } from './messages'
 
-export const epochLabels: Record<Caliber['epoch'], { name: string; years: string }> = {
-  flintlock: { name: 'Кремнієва зброя', years: 'XVII – поч. XIX ст.' },
-  percussion: { name: 'Капсульна зброя', years: '1840–1860-ті' },
-  'early-metallic': { name: 'Перші гільзи', years: '1850–1880-ті' },
-  smokeless: { name: 'Бездимний порох', years: '1886–1930-ті' },
-  modern: { name: 'Сучасні', years: 'від 1940-х' },
-}
-
-export const typeLabels: Record<Caliber['type'], string> = {
-  'round-ball': 'кругла куля',
-  minie: 'куля типу Міньє',
-  cartridge: 'унітарний набій',
-  shotshell: 'дробовий набій',
-}
+/** Назва зброї або інша назва набою обраною мовою; латиниця однакова для обох. */
+export const localName = (name: string, lang: Lang): string =>
+  lang === 'uk' ? name : ((names as Record<string, string>)[name] ?? name)
 
 /** «1722–1836», «1904 – дотепер»; «≈», якщо роки приблизні. */
-export function serviceYears({ service, approximate }: Caliber): string {
-  const years = service.to === null ? `${service.from} – дотепер` : `${service.from}–${service.to}`
+export function serviceYears({ service, approximate }: Caliber, lang: Lang): string {
+  const years =
+    service.to === null
+      ? `${service.from} – ${messages[lang].present}`
+      : `${service.from}–${service.to}`
   return approximate.includes('service') ? `≈ ${years}` : years
 }
 
-export const bulletMaterialLabels: Record<BulletCaliber['bullet']['material'], string> = {
-  lead: 'свинець',
-  brass: 'латунь',
-  'copper-jacketed': 'оболонка з мідного сплаву',
-  'cupronickel-jacketed': 'мельхіорова оболонка',
-  'bimetal-jacketed': 'сталева оболонка, вкрита томпаком',
-}
-
-export const caseMaterialLabels: Record<
-  Extract<Caliber, { type: 'cartridge' | 'shotshell' }>['case']['material'],
-  string
-> = { brass: 'латунь', copper: 'мідь', steel: 'сталь', plastic: 'пластик' }
-
-export const approximateLabels: Record<Caliber['approximate'][number], string> = {
-  year: 'рік появи',
-  service: 'роки використання',
-  boreDiameter: 'калібр ствола',
-  overallLength: 'довжина набою',
-  'case.profile': 'розміри гільзи',
-  'case.cap': 'висота металевого дна',
-  'bullet.diameter': 'діаметр кулі',
-  'bullet.length': 'довжина кулі',
-  'bullet.mass': 'маса кулі',
-  'bullet.nose': 'форма носа кулі',
-  'bullet.grooves': 'канавки кулі',
-  'bullet.boatTail': 'звужений хвіст кулі',
-}
-
 const GRAMS_PER_GRAIN = 0.06479891
-const plural = new Intl.PluralRules('uk')
 
-/** Маса в гранах: «53 грани», «158 гранів». */
-function grains(grams: number): string {
-  const n = Math.round(grams / GRAMS_PER_GRAIN)
-  const word = { one: 'гран', few: 'грани' }[plural.select(n) as string] ?? 'гранів'
-  return `${n} ${word}`
-}
-
-export const formatNumber = (n: number) => n.toLocaleString('uk', { maximumFractionDigits: 2 })
+export const formatNumber = (n: number, lang: Lang) =>
+  n.toLocaleString(lang, { maximumFractionDigits: 2 })
 
 export interface Fact {
+  key: FactKey
   label: string
   value: string
 }
 
-/** Рядки картки калібру; «≈» стоїть біля приблизних значень. */
-export function caliberFacts(c: Caliber): Fact[] {
-  const approx = (field: Caliber['approximate'][number]) => (c.approximate.includes(field) ? '≈ ' : '')
-  const facts: Fact[] = [{ label: 'Рік появи', value: `${approx('year')}${c.year}` }]
+type Values = [FactKey, string][]
+
+const toFacts = (values: Values, lang: Lang): Fact[] =>
+  values.map(([key, value]) => ({ key, label: messages[lang].facts[key], value }))
+
+const approxOf = (c: Caliber) => (field: Caliber['approximate'][number]) =>
+  c.approximate.includes(field) ? '≈ ' : ''
+
+function cardValues(c: Caliber, lang: Lang): Values {
+  const t = messages[lang]
+  const approx = approxOf(c)
+  const mm = (n: number) => `${formatNumber(n, lang)} ${t.mm}`
+  const grams = (n: number) => `${formatNumber(n, lang)} ${t.grams}`
+
+  const values: Values = [['year', `${approx('year')}${c.year}`]]
   if (c.type === 'shotshell') {
     const count = Math.round(pelletCount(c) / 10) * 10
-    facts.push(
-      { label: 'Маса дробу', value: `${formatNumber(c.shot.mass)} г (≈ ${count} дробинок)` },
-      { label: 'Діаметр дробинки', value: `${formatNumber(c.shot.diameter)} мм` },
-      { label: 'Матеріал дробу', value: bulletMaterialLabels[c.shot.material] },
+    values.push(
+      ['shotMass', `${grams(c.shot.mass)} (${t.pellets(count)})`],
+      ['pelletDiameter', mm(c.shot.diameter)],
+      ['shotMaterial', t.bulletMaterials[c.shot.material]],
     )
   } else {
     const { bullet } = c
-    facts.push({
-      label: 'Маса кулі',
-      value: `${approx('bullet.mass')}${formatNumber(bullet.mass)} г (${grains(bullet.mass)})`,
-    })
-    if ('length' in bullet) {
-      facts.push({
-        label: 'Довжина кулі',
-        value: `${approx('bullet.length')}${formatNumber(bullet.length)} мм`,
-      })
-    }
-    facts.push({ label: 'Матеріал кулі', value: bulletMaterialLabels[bullet.material] })
+    const weight = `${grams(bullet.mass)} (${t.grains(Math.round(bullet.mass / GRAMS_PER_GRAIN))})`
+    values.push(['bulletMass', approx('bullet.mass') + weight])
+    if ('length' in bullet)
+      values.push(['bulletLength', approx('bullet.length') + mm(bullet.length)])
+    values.push(['bulletMaterial', t.bulletMaterials[bullet.material]])
   }
-  if (c.type === 'cartridge' || c.type === 'shotshell') {
-    facts.push({ label: 'Матеріал гільзи', value: caseMaterialLabels[c.case.material] })
-  }
-  if (c.type !== 'cartridge') {
-    facts.push({
-      label: 'Калібр ствола',
-      value: `${approx('boreDiameter')}${formatNumber(c.boreDiameter)} мм`,
-    })
-  }
-  facts.push({ label: 'Зброя', value: c.weapons.join(', ') })
-  if (c.aliases.length > 0) facts.push({ label: 'Інші назви', value: c.aliases.join(', ') })
-  return facts
+  if (c.type === 'cartridge' || c.type === 'shotshell')
+    values.push(['caseMaterial', t.caseMaterials[c.case.material]])
+  if (c.type !== 'cartridge') values.push(['bore', approx('boreDiameter') + mm(c.boreDiameter)])
+  const list = (items: string[]) => items.map((name) => localName(name, lang)).join(', ')
+  values.push(['weapons', list(c.weapons)])
+  if (c.aliases.length > 0) values.push(['aliases', list(c.aliases)])
+  return values
 }
 
+/** Рядки картки калібру; «≈» стоїть біля приблизних значень. */
+export const caliberFacts = (c: Caliber, lang: Lang): Fact[] => toFacts(cardValues(c, lang), lang)
+
+const compareOrder: FactKey[] = [
+  'type',
+  'year',
+  'service',
+  'bore',
+  'bulletDiameter',
+  'bulletLength',
+  'bulletMass',
+  'pelletDiameter',
+  'shotMass',
+  'caseLength',
+  'overallLength',
+  'bulletMaterial',
+  'shotMaterial',
+  'caseMaterial',
+  'weapons',
+]
+
 /** Рядки таблиці порівняння: значення в порядку калібрів, «–» там, де даних не буває. */
-export function compareRows(calibers: Caliber[]): { label: string; values: string[] }[] {
+export function compareRows(
+  calibers: Caliber[],
+  lang: Lang,
+): { key: FactKey; label: string; values: string[] }[] {
+  const t = messages[lang]
   const columns = calibers.map((c) => {
-    const approx = (field: Caliber['approximate'][number]) =>
-      c.approximate.includes(field) ? '≈ ' : ''
-    const facts: Fact[] = [
-      { label: 'Тип', value: typeLabels[c.type] },
-      { label: 'Використання', value: `${serviceYears(c)}, ${c.service.where.uk}` },
+    const approx = approxOf(c)
+    const mm = (n: number) => `${formatNumber(n, lang)} ${t.mm}`
+    const values: Values = [
+      ['type', t.types[c.type]],
+      ['service', `${serviceYears(c, lang)}, ${c.service.where[lang]}`],
     ]
-    if (c.type === 'shotshell') {
-      facts.push({
-        label: 'Довжина набою',
-        value: `${approx('case.profile')}${formatNumber(c.case.profile.at(-1)![0])} мм`,
-      })
-    } else {
-      facts.push({
-        label: 'Діаметр кулі',
-        value: `${approx('bullet.diameter')}${formatNumber(c.bullet.diameter)} мм`,
-      })
-    }
+    if (c.type === 'shotshell')
+      values.push(['overallLength', approx('case.profile') + mm(c.case.profile.at(-1)![0])])
+    else values.push(['bulletDiameter', approx('bullet.diameter') + mm(c.bullet.diameter)])
     if (c.type === 'cartridge') {
-      const caseLength = c.case.profile.at(-1)![0]
-      facts.push(
-        { label: 'Довжина гільзи', value: `${approx('case.profile')}${formatNumber(caseLength)} мм` },
-        {
-          label: 'Довжина набою',
-          value: `${approx('overallLength')}${formatNumber(c.overallLength)} мм`,
-        },
+      values.push(
+        ['caseLength', approx('case.profile') + mm(c.case.profile.at(-1)![0])],
+        ['overallLength', approx('overallLength') + mm(c.overallLength)],
       )
     }
-    return new Map([...facts, ...caliberFacts(c)].map((f) => [f.label, f.value]))
+    return new Map([...values, ...cardValues(c, lang)])
   })
-  const order = [
-    'Тип',
-    'Рік появи',
-    'Використання',
-    'Калібр ствола',
-    'Діаметр кулі',
-    'Довжина кулі',
-    'Маса кулі',
-    'Діаметр дробинки',
-    'Маса дробу',
-    'Довжина гільзи',
-    'Довжина набою',
-    'Матеріал кулі',
-    'Матеріал дробу',
-    'Матеріал гільзи',
-    'Зброя',
-  ]
-  return order
-    .filter((label) => columns.some((column) => column.has(label)))
-    .map((label) => ({ label, values: columns.map((column) => column.get(label) ?? '–') }))
+  return compareOrder
+    .filter((key) => columns.some((column) => column.has(key)))
+    .map((key) => ({
+      key,
+      label: t.facts[key],
+      values: columns.map((column) => column.get(key) ?? '–'),
+    }))
 }

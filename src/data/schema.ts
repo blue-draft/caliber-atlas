@@ -3,7 +3,7 @@ import { z } from 'zod'
 /** Усі розміри в міліметрах, маса в грамах. */
 const mm = z.number().positive()
 
-const text = z.strictObject({ uk: z.string().min(1), en: z.string().min(1).optional() })
+const text = z.strictObject({ uk: z.string().min(1), en: z.string().min(1) })
 
 export const epochs = ['flintlock', 'percussion', 'early-metallic', 'smokeless', 'modern'] as const
 
@@ -27,7 +27,7 @@ const source = z.strictObject({
   title: z.string().min(1),
   url: z.url({ protocol: /^https?$/ }),
   /** Що саме взято з цього джерела. */
-  note: z.string().min(1).optional(),
+  note: text.optional(),
 })
 
 const bulletBase = {

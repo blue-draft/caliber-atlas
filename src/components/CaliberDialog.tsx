@@ -2,7 +2,8 @@ import { Fragment, lazy, Suspense, useState } from 'react'
 import type { Caliber } from '../data/schema'
 import { splitWeapons, ukraine, usedByUkraine } from '../data/ukraine'
 import { weaponPhoto } from '../data/weapons'
-import { approximateLabels, caliberFacts, serviceYears, typeLabels } from '../labels'
+import { useLang } from '../i18n'
+import { caliberFacts, localName, serviceYears } from '../labels'
 import { MAX_COMPARED } from './CompareBar'
 import { Drawing } from './Drawing'
 import { Modal } from './Modal'
@@ -23,6 +24,7 @@ export function CaliberDialog(props: {
   onClose: () => void
 }) {
   const { caliber, span, compared, compareFull, onToggleCompare, onClose } = props
+  const { lang, t } = useLang()
   const [in3d, setIn3d] = useState(false)
   const { marked, rest } = usedByUkraine(caliber.id)
     ? splitWeapons(caliber.weapons)
@@ -36,25 +38,24 @@ export function CaliberDialog(props: {
     <Modal
       title={
         <>
-          {caliber.name.uk} <small>({typeLabels[caliber.type]})</small>
+          {caliber.name[lang]} <small>({t.types[caliber.type]})</small>
         </>
       }
       onClose={onClose}
     >
-      <div className="view-toggle" role="group" aria-label="Вигляд">
+      <div className="view-toggle" role="group" aria-label={t.view}>
         <button type="button" className="button" aria-pressed={!in3d} onClick={() => setIn3d(false)}>
-          Креслення
+          {t.drawing}
         </button>
         <button type="button" className="button" aria-pressed={in3d} onClick={() => setIn3d(true)}>
-          3D
+          {t.model}
         </button>
       </div>
       {in3d ? (
-        <Suspense fallback={<div className="model">Завантаження…</div>}>
+        <Suspense fallback={<div className="model">{t.loading}</div>}>
           <Model caliber={caliber} />
           <p className="legend">
-            Обертайте мишкою або пальцем, коліщатко змінює відстань. Розмір підігнано під вікно, це
-            не спільний масштаб.
+            {t.modelHint}
           </p>
         </Suspense>
       ) : (
@@ -62,31 +63,29 @@ export function CaliberDialog(props: {
           <Drawing caliber={caliber} span={span} />
           {caliber.type === 'cartridge' && (
             <p className="legend">
-              {caliber.case.primer !== 'rimfire' && '1 – капсуль, '}2 – порох, 3 – куля в гільзі.{' '}
-              {caliber.case.primer === 'rimfire' &&
-                'Окремого капсуля немає: запальна суміш у фланці гільзи. '}
-              Штрихова лінія показує сховане в гільзі, схематично.
+              {caliber.case.primer !== 'rimfire' && t.primer}
+              {t.hiddenCartridge} {caliber.case.primer === 'rimfire' && `${t.rimfire} `}
+              {t.hiddenNote}
             </p>
           )}
           {caliber.type === 'shotshell' && (
             <p className="legend">
-              1 – капсуль, 2 – порох, 3 – пиж, 4 – дріб. Штрихова лінія показує сховане в гільзі,
-              схематично.
+              {t.hiddenShot} {t.hiddenNote}
             </p>
           )}
         </>
       )}
       <p className="service">
-        {serviceYears(caliber)}, {caliber.service.where.uk}
+        {serviceYears(caliber, lang)}, {caliber.service.where[lang]}
       </p>
-      <p>{caliber.description.uk}</p>
+      <p>{caliber.description[lang]}</p>
       <dl className="facts">
-        {caliberFacts(caliber).map(({ label, value }) =>
-          label === 'Зброя' ? (
-            <Fragment key={label}>
+        {caliberFacts(caliber, lang).map(({ key, label, value }) =>
+          key === 'weapons' ? (
+            <Fragment key={key}>
               {marked.length > 0 && (
                 <div>
-                  <dt>В Україні</dt>
+                  <dt>{t.inUkraine}</dt>
                   <dd>
                     <WeaponList names={marked} caliberId={caliber.id} marked />
                     <UkraineLegend />
@@ -95,7 +94,7 @@ export function CaliberDialog(props: {
               )}
               {rest.length > 0 && (
                 <div>
-                  <dt>{marked.length > 0 ? 'Інша зброя' : label}</dt>
+                  <dt>{marked.length > 0 ? t.otherWeapons : label}</dt>
                   <dd>
                     <WeaponList names={rest} caliberId={caliber.id} />
                   </dd>
@@ -103,7 +102,7 @@ export function CaliberDialog(props: {
               )}
             </Fragment>
           ) : (
-            <div key={label}>
+            <div key={key}>
               <dt>{label}</dt>
               <dd>{value}</dd>
             </div>
@@ -112,7 +111,7 @@ export function CaliberDialog(props: {
       </dl>
       {caliber.approximate.length > 0 && (
         <p className="service">
-          ≈ Приблизні дані: {caliber.approximate.map((field) => approximateLabels[field]).join(', ')}.
+          ≈ {t.approximateData}: {caliber.approximate.map((field) => t.approximate[field]).join(', ')}.
         </p>
       )}
       <button
@@ -122,30 +121,30 @@ export function CaliberDialog(props: {
         onClick={onToggleCompare}
       >
         {compared
-          ? 'Прибрати з порівняння'
+          ? t.removeFromCompare
           : compareFull
-            ? `Уже обрано ${MAX_COMPARED} калібри`
-            : 'Додати до порівняння'}
+            ? t.compareFull(MAX_COMPARED)
+            : t.addToCompare}
       </button>
-      <h3>Джерела</h3>
+      <h3>{t.sources}</h3>
       <ul className="sources">
         {caliber.sources.map((source) => (
           <li key={source.url}>
             <a href={source.url} target="_blank" rel="noreferrer">
               {source.title}
             </a>
-            {source.note && <small> {source.note}</small>}
+            {source.note && <small> {source.note[lang]}</small>}
           </li>
         ))}
       </ul>
       {marked.length > 0 && (
         <p className="legend">
-          Зброя в Україні, Wikipedia:{' '}
+          {t.ukraineSources}:{' '}
           {marked.map((name, i) => (
             <span key={name}>
               {i > 0 && ', '}
               <a href={ukraine.weapons[name]!.source} target="_blank" rel="noreferrer">
-                {name}
+                {localName(name, lang)}
               </a>
             </span>
           ))}
@@ -154,12 +153,12 @@ export function CaliberDialog(props: {
       )}
       {photos.length > 0 && (
         <p className="legend">
-          Фото зброї, Wikimedia Commons:{' '}
+          {t.photos}:{' '}
           {photos.map((photo, i) => (
             <span key={photo.name}>
               {i > 0 && '; '}
               <a href={photo.page} target="_blank" rel="noreferrer">
-                {photo.name}
+                {localName(photo.name, lang)}
               </a>{' '}
               – {photo.author}, {photo.license}
             </span>

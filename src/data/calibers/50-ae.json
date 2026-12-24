@@ -63,12 +63,18 @@
     {
       "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
       "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Wikipedia: .50 Action Express",
       "url": "https://en.wikipedia.org/wiki/.50_Action_Express",
-      "note": "Рік, маса кулі 300 гранів, історія. Довжину кулі обчислено з маси."
+      "note": {
+        "uk": "Рік, маса кулі 300 гранів, історія. Довжину кулі обчислено з маси.",
+        "en": "Year, bullet weight 300 grains, history. The bullet length was calculated from the weight."
+      }
     }
   ]
 }

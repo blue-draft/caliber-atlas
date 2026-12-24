@@ -64,22 +64,34 @@
     {
       "title": "ANSI/SAAMI Z299.2-2019, Shotshell",
       "url": "https://saami.org/wp-content/uploads/2025/09/ANSI-SAAMI-Z299.2-Shotshell-2019-Approved-2025-09-23.pdf",
-      "note": "Розміри закритого набою довжиною 2¾ дюйма, канал ствола, діаметр дробу № 8, заряд 1⅛ унції"
+      "note": {
+        "uk": "Розміри закритого набою довжиною 2¾ дюйма, канал ствола, діаметр дробу № 8, заряд 1⅛ унції",
+        "en": "Dimensions of the closed 2¾-inch shell, bore, No. 8 shot diameter, 1⅛ oz load"
+      }
     },
     {
       "title": "Encyclopædia Britannica 1911: Gun",
       "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Gun",
-      "note": "Поява набою центрального запалення в Англії з 1861 року; окремо для 12 калібру рік не вказано"
+      "note": {
+        "uk": "Поява набою центрального запалення в Англії з 1861 року; окремо для 12 калібру рік не вказано",
+        "en": "Centre-fire cartridge introduced in England in 1861; no separate year is given for the 12 gauge"
+      }
     },
     {
       "title": "Ballistic Products: Cheddite 12ga 2.75″ hull",
       "url": "https://www.ballisticproducts.com/Cheddite-12ga-2-3_4-12mm-bag_100/productinfo/139127012",
-      "note": "Висота металевого дна 12 мм; в інших гільз вона інша"
+      "note": {
+        "uk": "Висота металевого дна 12 мм; в інших гільз вона інша",
+        "en": "Metal cap height 12 mm; it differs on other hulls"
+      }
     },
     {
       "title": "Wikipedia: Shotgun cartridge",
       "url": "https://en.wikipedia.org/wiki/Shotgun_cartridge",
-      "note": "Матеріали гільз, будова, історія"
+      "note": {
+        "uk": "Матеріали гільз, будова, історія",
+        "en": "Hull materials, construction, history"
+      }
     }
   ]
 }

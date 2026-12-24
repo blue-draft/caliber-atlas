@@ -74,17 +74,26 @@
     {
       "title": "C.I.P. TDCC, Tab. I: 50 Browning",
       "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/50-browning-en.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Guns.com: .50 BMG History",
       "url": "https://www.guns.com/news/browning-50-bmg-cal-bullet-history",
-      "note": "Куля M33: довжина 2.3 дюйма, 660 гранів. Розміри звуженого хвоста оцінено з маси кулі."
+      "note": {
+        "uk": "Куля M33: довжина 2.3 дюйма, 660 гранів. Розміри звуженого хвоста оцінено з маси кулі.",
+        "en": "M33 bullet: length 2.3 inches, 660 grains. Boat tail dimensions were estimated from the bullet weight."
+      }
     },
     {
       "title": "Wikipedia: .50 BMG",
       "url": "https://en.wikipedia.org/wiki/.50_BMG",
-      "note": "Розробка наприкінці 1910-х, служба з 1921, маса кулі M33 661 гран"
+      "note": {
+        "uk": "Розробка наприкінці 1910-х, служба з 1921, маса кулі M33 661 гран",
+        "en": "Development in the late 1910s, service from 1921, M33 bullet weight 661 grains"
+      }
     }
   ]
 }

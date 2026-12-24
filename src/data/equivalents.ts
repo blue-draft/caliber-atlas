@@ -1,3 +1,4 @@
+import type { Lang } from '../messages'
 import type { Caliber } from './schema'
 
 export interface Equivalent {
@@ -7,10 +8,13 @@ export interface Equivalent {
   metric: string | null
   /** Значення `nominalCaliber`, які належать до цього рядка. */
   nominals: string[]
-  note?: string
+  note?: Record<Lang, string>
 }
 
-const BORE = 'калібр ствола, куля менша'
+const BORE = {
+  uk: 'калібр ствола, куля менша',
+  en: 'bore diameter, the ball is smaller',
+}
 
 export const equivalents: Equivalent[] = [
   { inch: '.22', metric: '5,56 мм; 5,45 мм', nominals: ['.22', '5.56 mm', '5.45 mm'] },
@@ -20,13 +24,13 @@ export const equivalents: Equivalent[] = [
   { inch: '.315', metric: '8 мм', nominals: ['8 mm'] },
   { inch: '.338', metric: '8,6 мм', nominals: ['.338'] },
   { inch: '.357', metric: '9 мм', nominals: ['.357', '9 mm'] },
-  { inch: '.38', metric: '9 мм', nominals: ['.380'], note: 'у .38 Special куля насправді .357' },
+  { inch: '.38', metric: '9 мм', nominals: ['.380'], note: { uk: 'у .38 Special куля насправді .357', en: 'the .38 Special bullet is really .357' } },
   { inch: '.40', metric: '10 мм', nominals: ['.40'] },
-  { inch: '.410', metric: '10,4 мм', nominals: ['.410'], note: 'дробовий, калібр ствола' },
+  { inch: '.410', metric: '10,4 мм', nominals: ['.410'], note: { uk: 'дробовий, калібр ствола', en: 'shotshell, bore diameter' } },
   { inch: '.44', metric: '11 мм', nominals: ['.44'] },
   { inch: '.45', metric: '11,43 мм', nominals: ['.45'] },
   { inch: '.50', metric: '12,7 мм', nominals: ['.50', '12.7 mm'] },
-  { inch: '.57', metric: '14,5 мм', nominals: ['14.5 mm'], note: 'у дюймах так не називають' },
+  { inch: '.57', metric: '14,5 мм', nominals: ['14.5 mm'], note: { uk: 'у дюймах так не називають', en: 'not used as an inch name' } },
   { inch: '.577', metric: null, nominals: ['.577'], note: BORE },
   { inch: '.58', metric: null, nominals: ['.58'], note: BORE },
   { inch: '.69', metric: null, nominals: ['.69'], note: BORE },
@@ -34,7 +38,7 @@ export const equivalents: Equivalent[] = [
     inch: '.729',
     metric: '18,5 мм',
     nominals: ['12 gauge'],
-    note: '12 калібр: дробовий, калібр ствола',
+    note: { uk: '12 калібр: дробовий, калібр ствола', en: '12 gauge: shotshell, bore diameter' },
   },
   { inch: '.75', metric: null, nominals: ['.75'], note: BORE },
 ].sort((a, b) => Number(a.inch) - Number(b.inch))

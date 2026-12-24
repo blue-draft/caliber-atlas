@@ -48,12 +48,18 @@
     {
       "title": "Wikipedia: Pattern 1853 Enfield",
       "url": "https://en.wikipedia.org/wiki/Pattern_1853_Enfield",
-      "note": "Канал ствола .577, маса 530 гранів, діаметр .568 і пізніше .55, роки служби"
+      "note": {
+        "uk": "Канал ствола .577, маса 530 гранів, діаметр .568 і пізніше .55, роки служби",
+        "en": "Bore .577, weight 530 grains, diameter .568 and later .55, years of service"
+      }
     },
     {
       "title": "College Hill Arsenal: Pritchett Marked P-1853 Enfield Mold",
       "url": "https://collegehillarsenal.com/pritchett-marked-p-1853-enfield-mold",
-      "note": "Оригінальна форма для лиття: діаметр близько .570, блок завдовжки 1 1/8 дюйма. Довжину кулі не вказано, її обчислено з маси."
+      "note": {
+        "uk": "Оригінальна форма для лиття: діаметр близько .570, блок завдовжки 1 1/8 дюйма. Довжину кулі не вказано, її обчислено з маси.",
+        "en": "Original bullet mould: diameter about .570, block 1 1/8 inches long. The bullet length is not given and was calculated from the weight."
+      }
     }
   ]
 }

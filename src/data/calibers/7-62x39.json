@@ -70,12 +70,18 @@
     {
       "title": "C.I.P. TDCC, Tab. I: 7,62 x 39",
       "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/7-62-x-39-en.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Wikipedia: 7.62×39mm",
       "url": "https://en.wikipedia.org/wiki/7.62×39mm",
-      "note": "Куля ПС: довжина 26.8 мм, найбільший радіус за 15.95 мм від вершини, 7.9 г; роки, історія. Розмірів звуженого хвоста не вказано, його не описано."
+      "note": {
+        "uk": "Куля ПС: довжина 26.8 мм, найбільший радіус за 15.95 мм від вершини, 7.9 г; роки, історія. Розмірів звуженого хвоста не вказано, його не описано.",
+        "en": "PS bullet: length 26.8 mm, greatest radius 15.95 mm from the tip, 7.9 g; years, history. Boat tail dimensions are not given, so it is not modelled."
+      }
     }
   ]
 }

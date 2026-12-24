@@ -65,17 +65,26 @@
     {
       "title": "C.I.P. TDCC, Tab. II: 7,62 x 54 R",
       "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-ii/7-62-x-54-r-en.pdf",
-      "note": "Розміри гільзи, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільша довжина набою",
+        "en": "Case dimensions, maximum overall length"
+      }
     },
     {
       "title": "Weaponland: 7,62-мм винтовочно-пулеметные патроны",
       "url": "https://weaponland.ru/publ/7_62_mm_vintovochno_pulemetnye_patrony/13-1-0-845",
-      "note": "Куля 1891 року: 13.73 г, довжина 30.48, діаметр 7.77–7.82 мм, мельхіорова оболонка"
+      "note": {
+        "uk": "Куля 1891 року: 13.73 г, довжина 30.48, діаметр 7.77–7.82 мм, мельхіорова оболонка",
+        "en": "Bullet of 1891: 13.73 g, length 30.48, diameter 7.77–7.82 mm, cupronickel jacket"
+      }
     },
     {
       "title": "Wikipedia: 7.62×54mmR",
       "url": "https://en.wikipedia.org/wiki/7.62×54mmR",
-      "note": "Роки, зброя, історія"
+      "note": {
+        "uk": "Роки, зброя, історія",
+        "en": "Years, weapons, history"
+      }
     }
   ]
 }

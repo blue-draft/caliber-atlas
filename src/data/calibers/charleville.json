@@ -44,12 +44,18 @@
     {
       "title": "Veteran Arms: Caliber Related Questions About 18th Century Muskets",
       "url": "https://veteranarms.com/blog/71-aren-t-charleville-muskets-supposed-to-be-69-caliber-are-brown-bess-muskets-75-caliber-and-other-caliber-related-questions-about-18th-century-muskets",
-      "note": "Кулі .629–.652, більшість збережених близько .643. Масу обчислено для свинцю, вона відповідає 18–20 кулям з лівра."
+      "note": {
+        "uk": "Кулі .629–.652, більшість збережених близько .643. Масу обчислено для свинцю, вона відповідає 18–20 кулям з лівра.",
+        "en": "Balls of .629–.652, most surviving ones about .643. The weight was calculated for lead and matches 18–20 balls to the livre."
+      }
     },
     {
       "title": "Wikipedia: Charleville musket",
       "url": "https://en.wikipedia.org/wiki/Charleville_musket",
-      "note": "Канал ствола .69, роки служби, користувачі"
+      "note": {
+        "uk": "Канал ствола .69, роки служби, користувачі",
+        "en": "Bore .69, years of service, users"
+      }
     }
   ]
 }

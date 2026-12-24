@@ -13,7 +13,16 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 ## Next: stage 6
 
-Shotshells (12 gauge, .410) are done. Ukraine marks are done (trident on the case and on Ukrainian weapons, blue-yellow strip for foreign ones in service). Next: mobile version. Left: more calibers (goal 50+), mobile version, English interface, hosting. The user wants hosting done last; agree on the order of the rest. Overlaying outlines in the comparison was offered as an optional extra.
+Shotshells (12 gauge, .410) are done. Ukraine marks are done (trident on the case and on Ukrainian weapons, blue-yellow strip for foreign ones in service). English interface is done (switch in the header).
+
+Order from here:
+
+1. **Intro (landing) above the timeline**, "Three centuries in one scroll". The full description is in `PLAN.md`. The user asked to write it down; coding has not started. Reuse `buildProfile`, `Shape` and the lazy `Model.tsx` (its `buildModel` is not exported yet); keep Three.js out of the main bundle.
+2. Mobile version: timeline, card, weapon photos on touch, 3D. Never checked on a phone.
+3. More calibers (goal 50+).
+4. Hosting, last (user's decision; GitHub Pages was suggested).
+
+Overlaying outlines in the comparison was offered as an optional extra.
 
 ## Decisions made by the user
 
@@ -22,6 +31,8 @@ Shotshells (12 gauge, .410) are done. Ukraine marks are done (trident on the cas
 - The card drawing shows the primer, powder space and seated bullet as a dashed schematic.
 - The timeline shows the whole period of use, civilian included, not only military service.
 - A weapon photo should show the version in that card's caliber when one exists.
+- Two Ukraine marks: a trident for weapons made in Ukraine, a blue-yellow strip for foreign ones the military uses; a trident on the case for cartridges in use now.
+- New calibers come with modern and well-known weapons, Ukrainian ones included.
 - 5.45×39mm and .357 Magnum were added to the original list of 18.
 
 ## Open questions

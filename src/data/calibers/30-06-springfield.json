@@ -69,17 +69,26 @@
     {
       "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
       "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
-      "title": "Ballistic Flight Simulation: параметри .30 M2 Ball",
+      "title": "Ballistic Flight Simulation: .30 M2 Ball",
       "url": "https://github.com/CJimRuiz/Ballistic-Flight-Simulation",
-      "note": "Довжина кулі 27.7 мм. Довжину носа обчислено для оживала радіусом 7 калібрів, бо вказані там 14 мм цьому радіусу не відповідають."
+      "note": {
+        "uk": "Довжина кулі 27.7 мм. Довжину носа обчислено для оживала радіусом 7 калібрів, бо вказані там 14 мм цьому радіусу не відповідають.",
+        "en": "Bullet length 27.7 mm. The nose length was calculated for a 7-caliber ogive, because the 14 mm given there does not match that radius."
+      }
     },
     {
       "title": "Wikipedia: .30-06 Springfield",
       "url": "https://en.wikipedia.org/wiki/.30-06_Springfield",
-      "note": "Рік, маса кулі, історія; кінець служби вказано як «кінець 1970-х»"
+      "note": {
+        "uk": "Рік, маса кулі, історія; кінець служби вказано як «кінець 1970-х»",
+        "en": "Year, bullet weight, history; the end of service is given as \"late 1970s\""
+      }
     }
   ]
 }

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ukraine } from '../data/ukraine'
 import { weaponPhoto } from '../data/weapons'
+import { useLang } from '../i18n'
+import { localName } from '../labels'
 import { UkraineMark } from './Tryzub'
 
 const WIDTH = 300
@@ -15,6 +17,7 @@ interface Preview {
 /** Назви зброї; фото з'являється після наведення, фокуса або дотику. */
 export function WeaponList(props: { names: string[]; caliberId: string; marked?: boolean }) {
   const { names, caliberId, marked = false } = props
+  const { lang } = useLang()
   const [preview, setPreview] = useState<Preview>()
   const photo = preview && weaponPhoto(preview.name, caliberId)
 
@@ -39,10 +42,10 @@ export function WeaponList(props: { names: string[]; caliberId: string; marked?:
               onBlur={hide}
               onClick={(e) => show(name, e.currentTarget)}
             >
-              {name}
+              {localName(name, lang)}
             </button>
           ) : (
-            name
+            localName(name, lang)
           )}
         </li>
       ))}
@@ -52,8 +55,8 @@ export function WeaponList(props: { names: string[]; caliberId: string; marked?:
           role="tooltip"
           style={{ left: preview.left, top: preview.top, width: WIDTH }}
         >
-          <img src={photo.src} alt={preview.name} />
-          {preview.name}
+          <img src={photo.src} alt={localName(preview.name, lang)} />
+          {localName(preview.name, lang)}
           <small>
             {photo.author}, {photo.license}
           </small>

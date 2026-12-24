@@ -66,22 +66,34 @@
     {
       "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
       "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Buffalo Arms: Lyman #457124",
       "url": "https://www.buffaloarms.com/458-385-grn-rn-lyman-1-cav-lym2640124.html",
-      "note": "Довжина кулі 1.042 дюйма: сучасний аналог початкової кулі"
+      "note": {
+        "uk": "Довжина кулі 1.042 дюйма: сучасний аналог початкової кулі",
+        "en": "Bullet length 1.042 inch: a modern equivalent of the original bullet"
+      }
     },
     {
       "title": "Wikipedia: .45-70",
       "url": "https://en.wikipedia.org/wiki/.45-70",
-      "note": "Рік, маса кулі, історія; в армії до 1892–1893, у флоті й Національній гвардії до 1897"
+      "note": {
+        "uk": "Рік, маса кулі, історія; в армії до 1892–1893, у флоті й Національній гвардії до 1897",
+        "en": "Year, bullet weight, history; in the army until 1892–1893, in the navy and National Guard until 1897"
+      }
     },
     {
       "title": "Shooting Sports USA: Smith & Wesson Model 1854 in .45-70 Gov't",
       "url": "https://www.ssusa.org/content/new-smith-wesson-model-1854-chambered-in-45-70-gov-t/",
-      "note": "Сучасна зброя: модель 1854 під цей набій, 2025 рік"
+      "note": {
+        "uk": "Сучасна зброя: модель 1854 під цей набій, 2025 рік",
+        "en": "Modern weapon: Model 1854 for this cartridge, 2025"
+      }
     }
   ]
 }

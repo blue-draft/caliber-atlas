@@ -67,12 +67,18 @@
     {
       "title": "Wikipedia: 14.5×114mm",
       "url": "https://en.wikipedia.org/wiki/14.5×114mm",
-      "note": "Креслення гільзи (у статті без посилання на стандарт), рік, маса кулі Б-32. Довжину кулі обчислено з маси за густиною Б-32 калібру 12,7 мм; звужений хвіст не описано."
+      "note": {
+        "uk": "Креслення гільзи (у статті без посилання на стандарт), рік, маса кулі Б-32. Довжину кулі обчислено з маси за густиною Б-32 калібру 12,7 мм; звужений хвіст не описано.",
+        "en": "Case drawing (the article cites no standard), year, B-32 bullet weight. The bullet length was calculated from the weight, using the density of the 12.7 mm B-32; the boat tail is not modelled."
+      }
     },
     {
       "title": "Weaponland: 14,5×114",
       "url": "https://weaponland.ru/board/patron_145kh114/50-1-0-257",
-      "note": "Матеріал оболонки кулі: сталь, вкрита томпаком"
+      "note": {
+        "uk": "Матеріал оболонки кулі: сталь, вкрита томпаком",
+        "en": "Bullet jacket material: steel clad with gilding metal"
+      }
     }
   ]
 }

@@ -42,7 +42,8 @@ Every record lists its sources, and uncertain dimensions are marked as approxima
 - [x] First 31 calibers, including shotshells
 - [x] Caliber cards and side-by-side comparison
 - [x] 3D models
-- [ ] 50+ calibers, mobile version, Ukrainian and English interface
+- [x] Ukrainian and English interface
+- [ ] 50+ calibers, mobile version
 
 ## Scope
 

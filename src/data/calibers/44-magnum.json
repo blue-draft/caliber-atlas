@@ -63,17 +63,26 @@
     {
       "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
       "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
-      "note": "Розміри гільзи, діаметр свинцевої кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, діаметр свинцевої кулі, найбільша довжина набою",
+        "en": "Case dimensions, lead bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Handloader: .44 Magnum (Pet Loads)",
       "url": "https://www.handloadermagazine.com/44-magnum-pet-loads",
-      "note": "Куля Кіта (Lyman 429421): довжина .774, притуплення .285–.290 дюйма, 250 гранів. Ніс там .420 дюйма, на кресленні його вкорочено під найбільшу довжину набою; уступ перед ним не описано."
+      "note": {
+        "uk": "Куля Кіта (Lyman 429421): довжина .774, притуплення .285–.290 дюйма, 250 гранів. Ніс там .420 дюйма, на кресленні його вкорочено під найбільшу довжину набою; уступ перед ним не описано.",
+        "en": "Keith bullet (Lyman 429421): length .774, meplat .285–.290 inch, 250 grains. Its nose is .420 inch; the drawing shortens it to fit the maximum cartridge length. The shoulder in front of it is not modelled."
+      }
     },
     {
       "title": "Wikipedia: .44 Magnum",
       "url": "https://en.wikipedia.org/wiki/.44_Magnum",
-      "note": "Рік, історія"
+      "note": {
+        "uk": "Рік, історія",
+        "en": "Year, history"
+      }
     }
   ]
 }

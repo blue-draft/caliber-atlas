@@ -61,22 +61,34 @@
     {
       "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
       "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
-      "note": "Розміри гільзи, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільша довжина набою",
+        "en": "Case dimensions, maximum overall length"
+      }
     },
     {
       "title": "GUNSweek: The .45 Colt cartridge",
       "url": "https://gunsweek.com/en/ammunition/articles/45-colt-cartridge",
-      "note": "Початкова куля: .454 дюйма, 255 гранів"
+      "note": {
+        "uk": "Початкова куля: .454 дюйма, 255 гранів",
+        "en": "Original bullet: .454 inch, 255 grains"
+      }
     },
     {
       "title": "Buffalo Arms: Lyman #454190",
       "url": "https://www.buffaloarms.com/454-250-grn-fn-lyman-2-cav-lym2660190.html",
-      "note": "Довжина кулі .691 і притуплення .245 дюйма: форма для куль довоєнних револьверів"
+      "note": {
+        "uk": "Довжина кулі .691 і притуплення .245 дюйма: форма для куль довоєнних револьверів",
+        "en": "Bullet length .691 and meplat .245 inch: a mould for pre-war revolver bullets"
+      }
     },
     {
       "title": "Wikipedia: .45 Colt",
       "url": "https://en.wikipedia.org/wiki/.45_Colt",
-      "note": "Рік і періоди служби"
+      "note": {
+        "uk": "Рік і періоди служби",
+        "en": "Year and periods of service"
+      }
     }
   ]
 }

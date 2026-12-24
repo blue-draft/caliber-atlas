@@ -44,12 +44,18 @@
     {
       "title": "American Battlefield Trust: A Glossary of Small Arms Across Three Wars",
       "url": "https://www.battlefields.org/learn/articles/glossary-small-arms-across-three-wars",
-      "note": "Канал .75, куля .69. Масу обчислено як масу свинцевої кулі цього діаметра."
+      "note": {
+        "uk": "Канал .75, куля .69. Масу обчислено як масу свинцевої кулі цього діаметра.",
+        "en": "Bore .75, ball .69. The weight was calculated for a lead ball of this diameter."
+      }
     },
     {
       "title": "Wikipedia: Brown Bess",
       "url": "https://en.wikipedia.org/wiki/Brown_Bess",
-      "note": "Роки служби й варіанти мушкета"
+      "note": {
+        "uk": "Роки служби й варіанти мушкета",
+        "en": "Years of service and patterns of the musket"
+      }
     }
   ]
 }

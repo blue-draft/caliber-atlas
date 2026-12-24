@@ -1,7 +1,8 @@
 import type { Caliber, Shotshell } from '../data/schema'
 import { buildProfile, noseStartOf } from '../geometry/profile'
 import { hiddenParts, shotshellParts, shotshellPrimer } from '../geometry/hidden'
-import { formatNumber as format } from '../labels'
+import { useLang } from '../i18n'
+import { formatNumber } from '../labels'
 import { Shape } from './Shape'
 import { TryzubSymbol } from './Tryzub'
 
@@ -105,6 +106,8 @@ function HiddenShot({ caliber, top }: { caliber: Shotshell; top: number }) {
 /** Креслення в мм. Масштаб однаковий для всіх, доки однакові `span` і ширина на екрані. */
 export function Drawing(props: { caliber: Caliber; span: number; showHidden?: boolean }) {
   const { caliber, span, showHidden = true } = props
+  const { lang, t } = useLang()
+  const format = (n: number) => formatNumber(n, lang)
   const profile = buildProfile(caliber)
   const { length, maxDiameter } = profile
   const { approximate } = caliber
@@ -138,7 +141,7 @@ export function Drawing(props: { caliber: Caliber; span: number; showHidden?: bo
       className="drawing"
       viewBox={`${-LEFT} ${-half - top} ${LEFT + span + RIGHT} ${height}`}
       role="img"
-      aria-label={`Креслення: ${caliber.name.uk}`}
+      aria-label={t.drawingOf(caliber.name[lang])}
     >
       <Shape profile={profile} noseStart={noseStart} />
       {showHidden && caliber.type === 'cartridge' && <Hidden caliber={caliber} top={-half} />}

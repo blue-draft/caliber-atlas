@@ -67,12 +67,18 @@
     {
       "title": "ANSI/SAAMI Z299.1-R2026, Rimfire",
       "url": "https://saami.org/wp-content/uploads/2026/05/SAAMI-Z299.1-R2026-Rimfire-FINAL-Approved-2026-05-08.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Wikipedia: .22 Long Rifle",
       "url": "https://en.wikipedia.org/wiki/.22_Long_Rifle",
-      "note": "Рік, маса кулі 40 гранів, історія. Довжину кулі обчислено з маси; вужчий хвостик у гільзі не описано."
+      "note": {
+        "uk": "Рік, маса кулі 40 гранів, історія. Довжину кулі обчислено з маси; вужчий хвостик у гільзі не описано.",
+        "en": "Year, bullet weight 40 grains, history. The bullet length was calculated from the weight; the narrower heel inside the case is not modelled."
+      }
     }
   ]
 }

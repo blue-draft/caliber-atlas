@@ -25,9 +25,21 @@
       "tipDiameter": 0
     },
     "grooves": [
-      { "start": 2.286, "length": 1.778, "depth": 0.9 },
-      { "start": 5.334, "length": 1.778, "depth": 0.9 },
-      { "start": 8.382, "length": 1.778, "depth": 0.9 }
+      {
+        "start": 2.286,
+        "length": 1.778,
+        "depth": 0.9
+      },
+      {
+        "start": 5.334,
+        "length": 1.778,
+        "depth": 0.9
+      },
+      {
+        "start": 8.382,
+        "length": 1.778,
+        "depth": 0.9
+      }
     ]
   },
   "service": {
@@ -46,17 +58,26 @@
     "uk": "Куля Міньє в доопрацюванні Джеймса Бертона з арсеналу Гарперс-Феррі. Порохові гази розширювали порожнисте дно, і куля врізалася в нарізи, хоча вільно заходила в ствол під час заряджання.",
     "en": "James H. Burton's version of the Minié ball from the Harpers Ferry Armory. Powder gases expanded the hollow base into the rifling, although the bullet slid freely down the barrel when loading."
   },
-  "approximate": ["service", "bullet.grooves"],
+  "approximate": [
+    "service",
+    "bullet.grooves"
+  ],
   "sources": [
     {
-      "title": "New Rifle-Musket Ball, креслення 1855 р. (Harpers Ferry NHP, Cat. No. 13645)",
+      "title": "New Rifle-Musket Ball, 1855 (Harpers Ferry NHP, Cat. No. 13645)",
       "url": "https://commons.wikimedia.org/wiki/File:Minie_ball_design_harpers_ferry_burton.jpg",
-      "note": "Діаметр .5775, довжина 1.05, циліндрична частина .4 дюйма, маса 500 гранів. Канавки по .07, пояски .09 і .05 дюйма; глибину виміряно за масштабом креслення, бо підпис нечіткий."
+      "note": {
+        "uk": "Діаметр .5775, довжина 1.05, циліндрична частина .4 дюйма, маса 500 гранів. Канавки по .07, пояски .09 і .05 дюйма; глибину виміряно за масштабом креслення, бо підпис нечіткий.",
+        "en": "Diameter .5775, length 1.05, cylindrical part .4 inch, weight 500 grains. Grooves of .07, bands of .09 and .05 inch; the depth was measured from the drawing scale because the label is illegible."
+      }
     },
     {
       "title": "Wikipedia: Springfield Model 1861",
       "url": "https://en.wikipedia.org/wiki/Springfield_Model_1861",
-      "note": "Канал ствола .58, кінець служби гвинтівки. Початок узято за роком кулі."
+      "note": {
+        "uk": "Канал ствола .58, кінець служби гвинтівки. Початок узято за роком кулі.",
+        "en": "Bore .58, end of the rifle's service. The start follows the year of the bullet."
+      }
     }
   ]
 }

@@ -8,7 +8,10 @@ src/geometry/profile.ts    → dimensions → profile
 src/geometry/hidden.ts     → parts hidden in the case (seated bullet, primer; wad and shot in shotshells), dashed in Drawing
 src/geometry/runs.ts       → splits a profile at creases so 3D edges stay sharp
 src/search.ts              → search (pure function)
-src/labels.ts              → Ukrainian labels, number format, rows of the caliber card
+src/messages.ts            → all interface texts in Ukrainian and English; the `Messages` type makes a missing translation a build error
+src/i18n.ts                → `useLang()` (`lang`, `t`), saved choice, browser language as default
+src/labels.ts              → number format, card and comparison rows; every function takes `lang`
+src/data/names-en.json     → English for weapon names and aliases written in Cyrillic (tested)
 src/components/Shape.tsx   → profile → SVG outline, shared by the two below
 src/components/Timeline.tsx → year axis with a silhouette and service bar per caliber
 src/components/Drawing.tsx → horizontal drawing with dimensions

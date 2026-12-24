@@ -19,6 +19,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import type { Caliber } from '../data/schema'
 import { hiddenParts, shotshellPrimer } from '../geometry/hidden'
 import { buildProfile } from '../geometry/profile'
+import { useLang } from '../i18n'
 import { smoothRuns } from '../geometry/runs'
 
 const SEGMENTS = 96
@@ -89,6 +90,7 @@ function buildModel(caliber: Caliber): Group {
 
 /** Модель, яку можна обертати. Малюється лише після змін, а не щокадру. */
 export default function Model({ caliber }: { caliber: Caliber }) {
+  const { lang, t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const [failed, setFailed] = useState(false)
 
@@ -156,6 +158,6 @@ export default function Model({ caliber }: { caliber: Caliber }) {
     }
   }, [caliber])
 
-  if (failed) return <p>Браузер не підтримує 3D (WebGL).</p>
-  return <div ref={ref} className="model" role="img" aria-label={`3D-модель: ${caliber.name.uk}`} />
+  if (failed) return <p>{t.noWebgl}</p>
+  return <div ref={ref} className="model" role="img" aria-label={t.modelOf(caliber.name[lang])} />
 }

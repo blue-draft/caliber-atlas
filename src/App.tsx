@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CaliberDialog } from './components/CaliberDialog'
 import { CompareBar, MAX_COMPARED } from './components/CompareBar'
 import { CompareDialog } from './components/CompareDialog'
@@ -9,6 +9,8 @@ import { Tryzub } from './components/Tryzub'
 import { calibers } from './data'
 import { usedByUkraine } from './data/ukraine'
 import { buildProfile } from './geometry/profile'
+import { initialLang, LangContext, saveLang } from './i18n'
+import { messages } from './messages'
 import { searchCalibers } from './search'
 
 const span = Math.max(...calibers.map((c) => buildProfile(c).length))
@@ -20,12 +22,24 @@ const range = {
 }
 
 export function App() {
+  const [lang, setLang] = useState(initialLang)
+  const t = messages[lang]
   const [query, setQuery] = useState('')
   const [onlyUkraine, setOnlyUkraine] = useState(false)
   const [selectedId, setSelectedId] = useState<string>()
   const [comparedIds, setComparedIds] = useState<string[]>([])
   const [showCompare, setShowCompare] = useState(false)
   const [showEquivalents, setShowEquivalents] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+
+  const switchLang = () => {
+    const next = lang === 'uk' ? 'en' : 'uk'
+    saveLang(next)
+    setLang(next)
+  }
 
   const visible = searchCalibers(calibers, query).filter(
     (c) => !onlyUkraine || usedByUkraine(c.id),
@@ -40,77 +54,84 @@ export function App() {
     })
 
   return (
-    <main>
-      <DrawingDefs />
-      <h1>Caliber Atlas</h1>
-      <div className="toolbar">
-        <input
-          type="search"
-          aria-label="Пошук"
-          placeholder="Калібр, зброя, армія або рік"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <button
-          type="button"
-          className="button"
-          aria-pressed={onlyUkraine}
-          title="Тризуб на гільзі: набій зараз використовує українська армія"
-          onClick={() => setOnlyUkraine(!onlyUkraine)}
-        >
-          <Tryzub /> Зараз в Україні
-        </button>
-        <span role="status">
-          Показано {visible.length} з {calibers.length}
-        </span>
-        <span className="scale-bar">
-          <i style={{ width: 10 * PX_PER_MM }} /> 10 мм, масштаб однаковий
-        </span>
-        <button type="button" className="button" onClick={() => setShowEquivalents(true)}>
-          Дюйми ↔ мм
-        </button>
-      </div>
-
-      {visible.length > 0 ? (
-        <Timeline calibers={visible} range={range} onSelect={setSelectedId} />
-      ) : (
-        <div className="empty">
-          <p>Нічого не знайдено.</p>
+    <LangContext value={lang}>
+      <main>
+        <DrawingDefs />
+        <header className="page-header">
+          <h1>Caliber Atlas</h1>
+          <button type="button" className="button" lang={lang === 'uk' ? 'en' : 'uk'} onClick={switchLang}>
+            {lang === 'uk' ? 'English' : 'Українська'}
+          </button>
+        </header>
+        <div className="toolbar">
+          <input
+            type="search"
+            aria-label={t.search}
+            placeholder={t.searchPlaceholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
           <button
             type="button"
             className="button"
-            onClick={() => {
-              setQuery('')
-              setOnlyUkraine(false)
-            }}
+            aria-pressed={onlyUkraine}
+            title={t.ukraineNowTitle}
+            onClick={() => setOnlyUkraine(!onlyUkraine)}
           >
-            Показати всі
+            <Tryzub /> {t.ukraineNow}
+          </button>
+          <span role="status">
+            {t.shown(visible.length, calibers.length)}
+          </span>
+          <span className="scale-bar">
+            <i style={{ width: 10 * PX_PER_MM }} /> {t.scale}
+          </span>
+          <button type="button" className="button" onClick={() => setShowEquivalents(true)}>
+            {t.inchToMm}
           </button>
         </div>
-      )}
-      {compared.length > 0 && (
-        <CompareBar
-          calibers={compared}
-          onRemove={toggleCompared}
-          onClear={() => setComparedIds([])}
-          onCompare={() => setShowCompare(true)}
-        />
-      )}
-      {showCompare && <CompareDialog calibers={compared} onClose={() => setShowCompare(false)} />}
-      {showEquivalents && <EquivalentsDialog onClose={() => setShowEquivalents(false)} />}
-      {selected && (
-        <CaliberDialog
-          caliber={selected}
-          span={span}
-          compared={comparedIds.includes(selected.id)}
-          compareFull={comparedIds.length >= MAX_COMPARED}
-          onToggleCompare={() => {
-            toggleCompared(selected.id)
-            setSelectedId(undefined)
-          }}
-          onClose={() => setSelectedId(undefined)}
-        />
-      )}
-    </main>
+
+        {visible.length > 0 ? (
+          <Timeline calibers={visible} range={range} onSelect={setSelectedId} />
+        ) : (
+          <div className="empty">
+            <p>{t.nothingFound}</p>
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                setQuery('')
+                setOnlyUkraine(false)
+              }}
+            >
+              {t.showAll}
+            </button>
+          </div>
+        )}
+        {compared.length > 0 && (
+          <CompareBar
+            calibers={compared}
+            onRemove={toggleCompared}
+            onClear={() => setComparedIds([])}
+            onCompare={() => setShowCompare(true)}
+          />
+        )}
+        {showCompare && <CompareDialog calibers={compared} onClose={() => setShowCompare(false)} />}
+        {showEquivalents && <EquivalentsDialog onClose={() => setShowEquivalents(false)} />}
+        {selected && (
+          <CaliberDialog
+            caliber={selected}
+            span={span}
+            compared={comparedIds.includes(selected.id)}
+            compareFull={comparedIds.length >= MAX_COMPARED}
+            onToggleCompare={() => {
+              toggleCompared(selected.id)
+              setSelectedId(undefined)
+            }}
+            onClose={() => setSelectedId(undefined)}
+          />
+        )}
+      </main>
+    </LangContext>
   )
 }

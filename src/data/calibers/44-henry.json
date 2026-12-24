@@ -63,17 +63,26 @@
     {
       "title": "Horse Soldier: USCC .44 Henry Rimfire Cartridge, Flat Top, Long Case",
       "url": "https://www.horsesoldier.com/products/firearms/cartridges-and-gun-tools/39246",
-      "note": "Обміри оригінального набою: діаметр кулі .438, гільза .890, загальна довжина 1.336 дюйма, мідна гільза"
+      "note": {
+        "uk": "Обміри оригінального набою: діаметр кулі .438, гільза .890, загальна довжина 1.336 дюйма, мідна гільза",
+        "en": "Measurements of an original cartridge: bullet diameter .438, case .890, overall length 1.336 inch, copper case"
+      }
     },
     {
       "title": "SASS Wire Forum: 44 Rimfire, 44 Rimfire long and 44 Henry Flat",
       "url": "https://forums.sassnet.com/index.php?%2Ftopic%2F332709-44-rimfire-44-rimfire-long-and-44-henry-flat-original-carrier-length-henry-1860-and-winchester-1866%2F=",
-      "note": "Обміри іншого зразка: фланець .520 × .065, гільза .440 дюйма"
+      "note": {
+        "uk": "Обміри іншого зразка: фланець .520 × .065, гільза .440 дюйма",
+        "en": "Measurements of another specimen: rim .520 × .065, case .440 inch"
+      }
     },
     {
       "title": "Wikipedia: .44 Henry",
       "url": "https://en.wikipedia.org/wiki/.44_Henry",
-      "note": "Рік, маса кулі 200 гранів, історія; випуск до 1920–1930-х. Довжину кулі обчислено з маси."
+      "note": {
+        "uk": "Рік, маса кулі 200 гранів, історія; випуск до 1920–1930-х. Довжину кулі обчислено з маси.",
+        "en": "Year, bullet weight 200 grains, history; produced until the 1920s–1930s. The bullet length was calculated from the weight."
+      }
     }
   ]
 }

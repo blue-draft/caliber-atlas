@@ -66,17 +66,26 @@
     {
       "title": "C.I.P. TDCC, Tab. I: 5,45 x 39",
       "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/5-45-x-39-en.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "The Firearm Blog: 5.45x39, A History of Development",
       "url": "https://www.thefirearmblog.com/blog/2016/01/10/5-45x39-small-but-perfect-a-history-of-development/",
-      "note": "Довжина кулі 25.55 мм. Розмірів звуженого хвоста не вказано, його не описано."
+      "note": {
+        "uk": "Довжина кулі 25.55 мм. Розмірів звуженого хвоста не вказано, його не описано.",
+        "en": "Bullet length 25.55 mm. Boat tail dimensions are not given, so it is not modelled."
+      }
     },
     {
       "title": "Wikipedia: 5.45×39mm",
       "url": "https://en.wikipedia.org/wiki/5.45×39mm",
-      "note": "Маса кулі 3.43 г, лакована сталева гільза, роки, історія"
+      "note": {
+        "uk": "Маса кулі 3.43 г, лакована сталева гільза, роки, історія",
+        "en": "Bullet weight 3.43 g, lacquered steel case, years, history"
+      }
     }
   ]
 }

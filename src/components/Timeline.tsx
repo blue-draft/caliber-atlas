@@ -1,7 +1,8 @@
 import { epochs, type Caliber } from '../data/schema'
 import { usedByUkraine } from '../data/ukraine'
 import { buildProfile, noseStartOf, widestSpan, type Profile } from '../geometry/profile'
-import { epochLabels, serviceYears, typeLabels } from '../labels'
+import { useLang } from '../i18n'
+import { serviceYears } from '../labels'
 import { Shape } from './Shape'
 import { TRYZUB_RATIO } from './Tryzub'
 
@@ -43,6 +44,7 @@ const span = ({ points }: Profile['parts'][number]) => points.at(-1)![0] - point
 function Row(props: { caliber: Caliber; range: YearRange; onSelect: () => void }) {
   const { caliber, range, onSelect } = props
   const { service } = caliber
+  const { lang, t } = useLang()
   const profile = buildProfile(caliber)
   const w = profile.length + PAD * 2
   const h = profile.maxDiameter + PAD * 2
@@ -72,9 +74,9 @@ function Row(props: { caliber: Caliber; range: YearRange; onSelect: () => void }
           {usedByUkraine(caliber.id) && <CaseTryzub profile={profile} />}
         </svg>
         <span className="item-text">
-          <b>{caliber.name.uk}</b> <span>({typeLabels[caliber.type]})</span>
+          <b>{caliber.name[lang]}</b> <span>({t.types[caliber.type]})</span>
           <span>
-            {serviceYears(caliber)}, {service.where.uk}
+            {serviceYears(caliber, lang)}, {service.where[lang]}
           </span>
         </span>
       </button>
@@ -93,6 +95,7 @@ export function Timeline(props: {
   onSelect: (id: string) => void
 }) {
   const { calibers, range, onSelect } = props
+  const { t } = useLang()
   const years: number[] = []
   for (let y = Math.ceil(range.from / 50) * 50; y <= range.to; y += 50) years.push(y)
   const left = (y: number) => `${((y - range.from) / (range.to - range.from)) * 100}%`
@@ -120,7 +123,7 @@ export function Timeline(props: {
           return (
             <section key={epoch} className="epoch">
               <h2>
-                {epochLabels[epoch].name} <small>{epochLabels[epoch].years}</small>
+                {t.epochs[epoch].name} <small>{t.epochs[epoch].years}</small>
               </h2>
               <ul className="rows">
                 {group.map((c) => (

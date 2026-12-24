@@ -73,17 +73,26 @@
     {
       "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
       "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "SIG Sauer: 9mm 124gr Elite Ball FMJ",
       "url": "https://www.sigsauer.com/9mm-124gr-elite-ball-fmj.html",
-      "note": "Довжина кулі 14.859 мм, маса 124 грани"
+      "note": {
+        "uk": "Довжина кулі 14.859 мм, маса 124 грани",
+        "en": "Bullet length 14.859 mm, weight 124 grains"
+      }
     },
     {
       "title": "Wikipedia: 9×19mm Parabellum",
       "url": "https://en.wikipedia.org/wiki/9×19mm_Parabellum",
-      "note": "Рік, історія, прийняття на озброєння"
+      "note": {
+        "uk": "Рік, історія, прийняття на озброєння",
+        "en": "Year, history, adoption"
+      }
     }
   ]
 }

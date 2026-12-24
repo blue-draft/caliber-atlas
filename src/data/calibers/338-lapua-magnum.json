@@ -69,17 +69,26 @@
     {
       "title": "C.I.P. TDCC, Tab. I: 338 Lapua Mag.",
       "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/338-lapua-mag-en.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Long Range Hunting: 250 grain Lapua Scenar dimensions",
       "url": "https://www.longrangehunting.com/threads/338-250-grain-lapua-scenar-dimensions.16834/",
-      "note": "Обміри власника: довжина 39.5, хвіст 6.25, циліндрична частина близько 14 мм"
+      "note": {
+        "uk": "Обміри власника: довжина 39.5, хвіст 6.25, циліндрична частина близько 14 мм",
+        "en": "Owner's measurements: length 39.5, boat tail 6.25, cylindrical part about 14 mm"
+      }
     },
     {
       "title": "Wikipedia: .338 Lapua Magnum",
       "url": "https://en.wikipedia.org/wiki/.338_Lapua_Magnum",
-      "note": "Маса кулі 16.2 г, рік, історія"
+      "note": {
+        "uk": "Маса кулі 16.2 г, рік, історія",
+        "en": "Bullet weight 16.2 g, year, history"
+      }
     }
   ]
 }

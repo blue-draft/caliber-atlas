@@ -1,4 +1,5 @@
 import type { UkraineStatus } from '../data/ukraine'
+import { useLang } from '../i18n'
 
 /** Висота знака відносно ширини. */
 export const TRYZUB_RATIO = 200 / 120
@@ -26,24 +27,21 @@ export function Tryzub() {
   )
 }
 
-const statusLabels: Record<UkraineStatus, string> = {
-  made: 'зроблено в Україні',
-  used: 'іноземна, є в українських військових',
-}
-
 /** Позначка біля назви зброї: тризуб або синьо-жовта смужка. */
 export function UkraineMark({ status }: { status: UkraineStatus }) {
+  const label = useLang().t.ukraineStatus[status]
   return (
-    <span className="ukraine-mark" role="img" aria-label={statusLabels[status]} title={statusLabels[status]}>
+    <span className="ukraine-mark" role="img" aria-label={label} title={label}>
       {status === 'made' ? <Tryzub /> : <i className="flag" />}
     </span>
   )
 }
 
 export function UkraineLegend() {
+  const { made, used } = useLang().t.ukraineStatus
   return (
     <p className="legend">
-      <Tryzub /> {statusLabels.made}, <i className="flag" /> {statusLabels.used}
+      <Tryzub /> {made}, <i className="flag" /> {used}
     </p>
   )
 }

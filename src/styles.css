@@ -599,3 +599,10 @@ thead th {
   border-radius: 1px;
   background: linear-gradient(#0057b8 50%, #ffd700 50%);
 }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}

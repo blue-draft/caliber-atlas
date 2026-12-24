@@ -64,17 +64,26 @@
     {
       "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
       "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
-      "note": "Розміри гільзи, діаметр свинцевої кулі, найбільша довжина набою"
+      "note": {
+        "uk": "Розміри гільзи, діаметр свинцевої кулі, найбільша довжина набою",
+        "en": "Case dimensions, lead bullet diameter, maximum overall length"
+      }
     },
     {
       "title": "Accurate Shooter Forum: Rim Rock 158 gr SWC",
       "url": "https://forum.accurateshooter.com/threads/question-about-rim-rock-bullet-158gr-lswchp-load-data.4065359/",
-      "note": "Сучасна куля такого типу: довжина .693, притуплення .230 дюйма. Уступ перед носом не описано."
+      "note": {
+        "uk": "Сучасна куля такого типу: довжина .693, притуплення .230 дюйма. Уступ перед носом не описано.",
+        "en": "Modern bullet of this type: length .693, meplat .230 inch. The shoulder in front of the nose is not modelled."
+      }
     },
     {
       "title": "Wikipedia: .357 Magnum",
       "url": "https://en.wikipedia.org/wiki/.357_Magnum",
-      "note": "Рік, маса початкової кулі 158 гранів, використання, історія"
+      "note": {
+        "uk": "Рік, маса початкової кулі 158 гранів, використання, історія",
+        "en": "Year, original bullet weight 158 grains, use, history"
+      }
     }
   ]
 }

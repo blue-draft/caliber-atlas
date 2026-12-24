@@ -1,8 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { useLang } from '../i18n'
 
 /** Модальне вікно. Відкрите, доки змонтоване. */
 export function Modal(props: { title: ReactNode; onClose: () => void; children: ReactNode }) {
   const { title, onClose, children } = props
+  const { t } = useLang()
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -22,7 +24,7 @@ export function Modal(props: { title: ReactNode; onClose: () => void; children: 
       <div className="dialog-body">
         <header>
           <h2 id="modal-title">{title}</h2>
-          <button type="button" aria-label="Закрити" onClick={() => ref.current?.close()}>
+          <button type="button" aria-label={t.close} onClick={() => ref.current?.close()}>
             ✕
           </button>
         </header>

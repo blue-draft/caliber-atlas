@@ -45,12 +45,18 @@
     {
       "title": "Wikipedia: Long rifle",
       "url": "https://en.wikipedia.org/wiki/Long_rifle",
-      "note": "Найпоширеніші калібри .40–.48, приблизні роки використання"
+      "note": {
+        "uk": "Найпоширеніші калібри .40–.48, приблизні роки використання",
+        "en": "Most common calibers .40–.48, approximate years of use"
+      }
     },
     {
       "title": "Speer: Lead Round Ball .440",
       "url": "https://www.speer.com/bullets/lead-round-balls/19-5129.html",
-      "note": "Діаметр .440 для ствола .45 і маса 127 гранів: сучасна куля, а не історичний зразок"
+      "note": {
+        "uk": "Діаметр .440 для ствола .45 і маса 127 гранів: сучасна куля, а не історичний зразок",
+        "en": "Diameter .440 for a .45 barrel and weight 127 grains: a modern ball, not a historical specimen"
+      }
     }
   ]
 }

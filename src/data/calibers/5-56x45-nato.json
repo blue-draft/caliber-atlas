@@ -75,17 +75,26 @@
     {
       "title": "C.I.P. TDCC, Tab. I: 223 Rem.",
       "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-i/223-rem-170406-en.pdf",
-      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою. Зовні гільза .223 Remington така сама."
+      "note": {
+        "uk": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою. Зовні гільза .223 Remington така сама.",
+        "en": "Case dimensions, maximum bullet diameter, maximum overall length. The .223 Remington case is the same on the outside."
+      }
     },
     {
       "title": "Everyday Marksman: Rifling Twist Rate",
       "url": "https://www.everydaymarksman.co/equipment/rifling-twist-rate/",
-      "note": "Довжина кулі M855 .906 дюйма. Розмірів звуженого хвоста не вказано, його не описано."
+      "note": {
+        "uk": "Довжина кулі M855 .906 дюйма. Розмірів звуженого хвоста не вказано, його не описано.",
+        "en": "M855 bullet length .906 inch. Boat tail dimensions are not given, so it is not modelled."
+      }
     },
     {
       "title": "Wikipedia: 5.56×45mm NATO",
       "url": "https://en.wikipedia.org/wiki/5.56×45mm_NATO",
-      "note": "Маса кулі 4 г, роки, історія"
+      "note": {
+        "uk": "Маса кулі 4 г, роки, історія",
+        "en": "Bullet weight 4 g, years, history"
+      }
     }
   ]
 }

@@ -67,12 +67,18 @@
     {
       "title": "Wikipedia: 12.7×108mm",
       "url": "https://en.wikipedia.org/wiki/12.7×108mm",
-      "note": "Креслення гільзи (у статті без посилання на стандарт), маса кулі Б-32, історія. Куля Б-32 завдовжки 62,6–63,5 мм за пошуковою видачею, саму сторінку не прочитано; попередня Б-30 мала 64 мм. Звужений хвіст не описано."
+      "note": {
+        "uk": "Креслення гільзи (у статті без посилання на стандарт), маса кулі Б-32, історія. Куля Б-32 завдовжки 62,6–63,5 мм за пошуковою видачею, саму сторінку не прочитано; попередня Б-30 мала 64 мм. Звужений хвіст не описано.",
+        "en": "Case drawing (the article cites no standard), B-32 bullet weight, history. The B-32 bullet length of 62.6–63.5 mm comes from a search result, the page itself was not read; the earlier B-30 was 64 mm long. The boat tail is not modelled."
+      }
     },
     {
       "title": "Wikipedia: DShK",
       "url": "https://en.wikipedia.org/wiki/DShK",
-      "note": "На озброєнні з 1938 року"
+      "note": {
+        "uk": "На озброєнні з 1938 року",
+        "en": "In service since 1938"
+      }
     }
   ]
 }

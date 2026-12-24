@@ -57,12 +57,18 @@
     {
       "title": "ANSI/SAAMI Z299.2-2019, Shotshell",
       "url": "https://saami.org/wp-content/uploads/2025/09/ANSI-SAAMI-Z299.2-Shotshell-2019-Approved-2025-09-23.pdf",
-      "note": "Розміри закритого набою довжиною 2½ дюйма, канал ствола, діаметр дробу № 8, заряд ½ унції. Висоту металевого дна знято з рисунка, стандарт її не задає."
+      "note": {
+        "uk": "Розміри закритого набою довжиною 2½ дюйма, канал ствола, діаметр дробу № 8, заряд ½ унції. Висоту металевого дна знято з рисунка, стандарт її не задає.",
+        "en": "Dimensions of the closed 2½-inch shell, bore, No. 8 shot diameter, ½ oz load. The metal cap height was measured from the picture; the standard does not define it."
+      }
     },
     {
       "title": "Wikipedia: .410 bore",
       "url": "https://en.wikipedia.org/wiki/.410_bore",
-      "note": "Рік набою центрального запалення, історія"
+      "note": {
+        "uk": "Рік набою центрального запалення, історія",
+        "en": "Year of the centre-fire cartridge, history"
+      }
     }
   ]
 }

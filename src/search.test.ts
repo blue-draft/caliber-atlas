@@ -21,6 +21,12 @@ describe('пошук', () => {
     expect(ids('британська')).toEqual(['brown-bess', 'enfield-1853'])
   })
 
+  it('шукає англійською незалежно від мови сторінки', () => {
+    expect(ids('malyuk')).toEqual(ids('малюк'))
+    expect(ids('minié')).toEqual(['springfield-1861'])
+    expect(ids('ak-74')).toEqual(['5-45x39'])
+  })
+
   it('нічого не повертає, якщо одне зі слів не знайдено', () => {
     expect(ids('garand zzz')).toEqual([])
   })
