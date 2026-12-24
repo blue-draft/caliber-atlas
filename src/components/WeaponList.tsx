@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ukraine } from '../data/ukraine'
 import { weaponPhoto } from '../data/weapons'
 import { useLang } from '../i18n'
@@ -7,11 +7,14 @@ import { UkraineMark } from './Tryzub'
 
 const WIDTH = 300
 const GAP = 8
+/** Висота картки з фото; якщо зверху стільки немає, вона стає під назвою. */
+const HEIGHT = 225
 
 interface Preview {
   name: string
   left: number
   top: number
+  below: boolean
 }
 
 /** Назви зброї; фото з'являється після наведення, фокуса або дотику. */
@@ -22,11 +25,25 @@ export function WeaponList(props: { names: string[]; caliberId: string; marked?:
   const photo = preview && weaponPhoto(preview.name, caliberId)
 
   const show = (name: string, target: HTMLElement) => {
-    const { left, top } = target.getBoundingClientRect()
+    const { left, top, bottom } = target.getBoundingClientRect()
     const maxLeft = document.documentElement.clientWidth - WIDTH - GAP
-    setPreview({ name, left: Math.max(GAP, Math.min(left, maxLeft)), top: top - GAP })
+    const below = top < HEIGHT
+    setPreview({
+      name,
+      left: Math.max(GAP, Math.min(left, maxLeft)),
+      top: below ? bottom + GAP : top - GAP,
+      below,
+    })
   }
   const hide = () => setPreview(undefined)
+
+  // Фото стоїть відносно вікна, тож під час прокрутки воно відірвалося б від назви.
+  useEffect(() => {
+    if (!preview) return
+    const close = () => setPreview(undefined)
+    window.addEventListener('scroll', close, { capture: true, passive: true })
+    return () => window.removeEventListener('scroll', close, { capture: true })
+  }, [preview])
 
   return (
     <ul className="weapons">
@@ -51,7 +68,7 @@ export function WeaponList(props: { names: string[]; caliberId: string; marked?:
       ))}
       {preview && photo && (
         <li
-          className="weapon-preview"
+          className={preview.below ? 'weapon-preview below' : 'weapon-preview'}
           role="tooltip"
           style={{ left: preview.left, top: preview.top, width: WIDTH }}
         >

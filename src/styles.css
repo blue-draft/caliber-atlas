@@ -20,6 +20,8 @@ body {
 }
 
 main {
+  /* Масштаб силуетів на шкалі; те саме число в PX_PER_MM. */
+  --mm: 3px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px 16px 48px;
@@ -78,6 +80,7 @@ input {
 }
 
 .scale-bar i {
+  width: calc(var(--mm) * 10);
   height: 6px;
   border: solid var(--ink);
   border-width: 0 1px 1px;
@@ -154,6 +157,7 @@ input {
 
 .item {
   position: relative;
+  margin-left: min(var(--start) * 100%, 100% - var(--w) * var(--mm));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -177,6 +181,8 @@ input {
 
 .item svg {
   flex: none;
+  width: calc(var(--w) * var(--mm));
+  height: calc(var(--h) * var(--mm));
 }
 
 .item-text {
@@ -201,9 +207,15 @@ input {
   text-decoration: underline;
 }
 
+.row-year {
+  display: none;
+}
+
 .bar {
+  width: calc((var(--end) - var(--start)) * 100%);
   height: 6px;
   margin-top: 6px;
+  margin-left: calc(var(--start) * 100%);
   border-radius: 3px;
   background: var(--brass);
 }
@@ -249,6 +261,7 @@ input {
 
 .compare-bar {
   position: sticky;
+  z-index: 2;
   bottom: 12px;
   display: flex;
   flex-wrap: wrap;
@@ -498,12 +511,12 @@ thead th {
 
 .part {
   stroke: var(--ink);
-  stroke-width: 0.2;
+  stroke-width: calc(0.2px * var(--k, 1));
   stroke-linejoin: round;
 }
 
 .part line {
-  stroke-width: 0.12;
+  stroke-width: calc(0.12px * var(--k, 1));
 }
 
 .brass { fill: var(--brass); }
@@ -517,44 +530,44 @@ thead th {
 
 .axis {
   stroke: var(--ink);
-  stroke-width: 0.1;
+  stroke-width: calc(0.1px * var(--k, 1));
   stroke-dasharray: 3 0.8 0.6 0.8;
 }
 
 .dimension {
   fill: none;
   stroke: var(--muted);
-  stroke-width: 0.12;
+  stroke-width: calc(0.12px * var(--k, 1));
 }
 
 .dimension text {
   fill: var(--ink);
   stroke: none;
-  font-size: 2.6px;
+  font-size: calc(2.6px * var(--k, 1));
 }
 
 .hidden {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 0.2;
+  stroke-width: calc(0.2px * var(--k, 1));
   stroke-dasharray: 1 0.6;
 }
 
 .pellets circle {
   fill: var(--lead);
   stroke: var(--ink);
-  stroke-width: 0.08;
+  stroke-width: calc(0.08px * var(--k, 1));
 }
 
 .callout line {
   stroke: var(--ink);
-  stroke-width: 0.1;
+  stroke-width: calc(0.1px * var(--k, 1));
 }
 
 .callout circle,
 .callout text {
   fill: var(--ink);
-  font-size: 2.6px;
+  font-size: calc(2.6px * var(--k, 1));
 }
 
 .dialog-body .legend {
@@ -564,7 +577,7 @@ thead th {
 }
 
 .extension {
-  stroke-width: 0.08;
+  stroke-width: calc(0.08px * var(--k, 1));
 }
 
 .arrow {
@@ -1059,5 +1072,151 @@ html {
 @media (max-height: 520px) {
   .intro .intro-weapon {
     display: none;
+  }
+}
+
+.weapon-preview.below {
+  transform: none;
+}
+
+/* Під палець назви мають бути вищими. */
+@media (pointer: coarse) {
+  .weapons {
+    gap: 2px 16px;
+  }
+
+  .weapons button {
+    padding: 7px 0;
+  }
+}
+
+/* Телефон. Межа та сама, що й NARROW у media.ts. */
+@media (max-width: 700px) {
+  main {
+    /* Найдовший набій атласу вміщується праворуч від років. */
+    --mm: min(3px, (100vw - 96px) / var(--longest));
+  }
+
+  .timeline-scroll {
+    overflow: visible;
+  }
+
+  /* Шкала вертикальна: рік ліворуч від лінії, набої один під одним. */
+  .timeline {
+    min-width: 0;
+    padding: 0 0 24px;
+  }
+
+  .axis-years,
+  .grid {
+    display: none;
+  }
+
+  .epoch h2 {
+    position: sticky;
+    z-index: 1;
+    top: 56px;
+    display: block;
+    margin: 12px 0 0;
+    padding: 8px 0;
+  }
+
+  .row {
+    padding: 14px 0 14px 64px;
+  }
+
+  .row::before {
+    position: absolute;
+    inset: 0 auto 0 49px;
+    border-left: 2px solid var(--line);
+    content: '';
+  }
+
+  .row::after {
+    position: absolute;
+    top: 20px;
+    left: 44px;
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--brass);
+    border-radius: 50%;
+    background: var(--bg);
+    content: '';
+  }
+
+  .row-year {
+    position: absolute;
+    top: 17px;
+    left: 0;
+    display: block;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .item.label-left .item-text {
+    position: static;
+    width: auto;
+    text-align: left;
+  }
+
+  .modal {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .dialog-body {
+    padding: 0 16px 24px;
+  }
+
+  /* Кнопка закриття завжди під рукою. */
+  .dialog-body header {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    padding: 10px 0;
+    background: var(--bg);
+  }
+
+  .dialog-body header button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .model {
+    height: 260px;
+  }
+
+  table {
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+
+  th,
+  td {
+    padding-right: 10px;
+  }
+
+  /* Порівняння гортається вбік, назви рядків лишаються на місці. */
+  .table-scroll:not(.compact) :is(th, td) {
+    min-width: 105px;
+  }
+
+  .table-scroll:not(.compact) :is(tbody th, thead td) {
+    position: sticky;
+    left: 0;
+    min-width: 84px;
+    background: var(--bg);
   }
 }

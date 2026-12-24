@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { usedByUkraine } from '../data/ukraine'
 import { weaponPhoto } from '../data/weapons'
 import { buildProfile, noseStartOf } from '../geometry/profile'
@@ -18,6 +18,7 @@ import {
   yearAt,
 } from '../intro'
 import { localName } from '../labels'
+import { useMedia } from '../media'
 import type { Lang } from '../messages'
 import type { IntroScene } from '../three/introScene'
 import { weaponModels } from '../three/weapons'
@@ -39,13 +40,6 @@ const weapons = stopIds.map((id) => weaponModels[id])
 
 const statFormat = (lang: Lang) =>
   new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-
-const motionQuery = () => window.matchMedia('(prefers-reduced-motion: reduce)')
-const watchMotion = (notify: () => void) => {
-  const query = motionQuery()
-  query.addEventListener('change', notify)
-  return () => query.removeEventListener('change', notify)
-}
 
 /** Місце виробу на шкалі: креслення без 3D, порожній контур, коли 3D готове. */
 function Silhouette({ index, small }: { index: number; small?: boolean }) {
@@ -109,7 +103,7 @@ function Ticks({ row, from, to }: { row: number; from: number; to: number }) {
 /** Вступ «Три століття за один скрол»: виріб падає вздовж шкали років від версії до версії. */
 export function Intro({ now, total }: { now: number; total: number }) {
   const { lang, t } = useLang()
-  const still = useSyncExternalStore(watchMotion, () => motionQuery().matches)
+  const still = useMedia('(prefers-reduced-motion: reduce)')
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<HTMLDivElement>(null)

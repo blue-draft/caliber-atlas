@@ -1,26 +1,43 @@
+import { createContext, useContext, type CSSProperties } from 'react'
 import type { Caliber, Shotshell } from '../data/schema'
 import { buildProfile, noseStartOf } from '../geometry/profile'
 import { hiddenParts, shotshellParts, shotshellPrimer } from '../geometry/hidden'
 import { useLang } from '../i18n'
 import { formatNumber } from '../labels'
+import { NARROW, useMedia } from '../media'
 import { Shape } from './Shape'
 import { TryzubSymbol } from './Tryzub'
 
 /** Поля навколо виробу для розмірних ліній, мм. */
-const LEFT = 20
-const RIGHT = 20
+const SIDE = 20
 const TOP = 3
 /** Додаткове місце вгорі для номерів частин усередині гільзи. */
 const CALLOUTS = 4
 const ROW = 5
 
+/** На телефоні: текст близько 10 пікселів на кресленні завширшки близько 306. */
+const NARROW_WIDTH = 306
+const NARROW_TEXT = 10
+const NARROW_SIDE = 16
+const TEXT = 2.6
+/** Коротші вироби не розтягуються на всю ширину. */
+const NARROW_SPAN = 40
+
+/** У скільки разів збільшити написи, щоб їх було видно на вузькому екрані. */
+const narrowScale = (span: number) =>
+  (NARROW_TEXT * span) / (TEXT * NARROW_WIDTH - NARROW_TEXT * 2 * NARROW_SIDE)
+
+/** Збільшення написів, відступів і тонких ліній; розміри виробу не змінює. */
+const ScaleContext = createContext(1)
+
 function LengthDimension(props: { to: number; y: number; from: number; label: string }) {
   const { to, y, from, label } = props
+  const k = useContext(ScaleContext)
   return (
     <g className="dimension">
-      <path d={`M0 ${from}V${y + 1}M${to} ${from}V${y + 1}`} className="extension" />
+      <path d={`M0 ${from}V${y + k}M${to} ${from}V${y + k}`} className="extension" />
       <line x1={0} x2={to} y1={y} y2={y} markerStart="url(#arrow)" markerEnd="url(#arrow)" />
-      <text x={to / 2} y={y - 0.8} textAnchor="middle">
+      <text x={to / 2} y={y - 0.8 * k} textAnchor="middle">
         {label}
       </text>
     </g>
@@ -31,11 +48,12 @@ function DiameterDimension(props: { x: number; from: number; diameter: number; l
   const { x, from, diameter, label } = props
   const r = diameter / 2
   const side = Math.sign(x - from)
+  const k = useContext(ScaleContext)
   return (
     <g className="dimension">
-      <path d={`M${from} ${-r}H${x + side}M${from} ${r}H${x + side}`} className="extension" />
+      <path d={`M${from} ${-r}H${x + side * k}M${from} ${r}H${x + side * k}`} className="extension" />
       <line x1={x} x2={x} y1={-r} y2={r} markerStart="url(#arrow)" markerEnd="url(#arrow)" />
-      <text x={x + side * 1.2} y={0.9} textAnchor={side > 0 ? 'start' : 'end'}>
+      <text x={x + side * 1.2 * k} y={0.9 * k} textAnchor={side > 0 ? 'start' : 'end'}>
         {label}
       </text>
     </g>
@@ -44,11 +62,12 @@ function DiameterDimension(props: { x: number; from: number; diameter: number; l
 
 /** Номер над гільзою з виноскою до частини всередині. */
 function Callout({ n, x, top }: { n: number; x: number; top: number }) {
+  const k = useContext(ScaleContext)
   return (
     <g className="callout">
-      <line x1={x} x2={x} y1={top - 0.8} y2={-1} />
-      <circle cx={x} cy={-1} r={0.35} />
-      <text x={x} y={top - 1.4} textAnchor="middle">
+      <line x1={x} x2={x} y1={top - 0.8 * k} y2={-1} />
+      <circle cx={x} cy={-1} r={0.35 * k} />
+      <text x={x} y={top - 1.4 * k} textAnchor="middle">
         {n}
       </text>
     </g>
@@ -103,13 +122,25 @@ function HiddenShot({ caliber, top }: { caliber: Shotshell; top: number }) {
   )
 }
 
-/** Креслення в мм. Масштаб однаковий для всіх, доки однакові `span` і ширина на екрані. */
-export function Drawing(props: { caliber: Caliber; span: number; showHidden?: boolean }) {
-  const { caliber, span, showHidden = true } = props
+/**
+ * Креслення в мм. Масштаб однаковий для всіх, доки однакові `span` і ширина на екрані.
+ * На телефоні одиночне креслення займає всю ширину; у порівнянні (`shared`) масштаб лишається спільним.
+ */
+export function Drawing(props: {
+  caliber: Caliber
+  span: number
+  showHidden?: boolean
+  shared?: boolean
+}) {
+  const { caliber, showHidden = true, shared = false } = props
+  const narrow = useMedia(NARROW)
   const { lang, t } = useLang()
   const format = (n: number) => formatNumber(n, lang)
   const profile = buildProfile(caliber)
   const { length, maxDiameter } = profile
+  const span = narrow && !shared ? Math.max(length, NARROW_SPAN) : props.span
+  const k = narrow ? narrowScale(span) : 1
+  const margin = narrow ? NARROW_SIDE * k : SIDE
   const { approximate } = caliber
   const single = caliber.type === 'round-ball' || caliber.type === 'minie'
   const half = maxDiameter / 2
@@ -133,38 +164,41 @@ export function Drawing(props: { caliber: Caliber; span: number; showHidden?: bo
       ? { diameter: caliber.case.profile.at(-1)![1], field: 'case.profile' as const }
       : { diameter: caliber.bullet.diameter, field: 'bullet.diameter' as const }
   const noseStart = noseStartOf(caliber, profile)
-  const top = TOP + (showHidden && !single ? CALLOUTS : 0)
-  const height = top + TOP + maxDiameter + lengths.length * ROW
+  const top = (TOP + (showHidden && !single ? CALLOUTS : 0)) * k
+  const height = top + (TOP + lengths.length * ROW) * k + maxDiameter
 
   return (
-    <svg
-      className="drawing"
-      viewBox={`${-LEFT} ${-half - top} ${LEFT + span + RIGHT} ${height}`}
-      role="img"
-      aria-label={t.drawingOf(caliber.name[lang])}
-    >
-      <Shape profile={profile} noseStart={noseStart} />
-      {showHidden && caliber.type === 'cartridge' && <Hidden caliber={caliber} top={-half} />}
-      {showHidden && caliber.type === 'shotshell' && <HiddenShot caliber={caliber} top={-half} />}
-      <line className="axis" x1={-2} x2={length + 2} y1={0} y2={0} />
-      {lengths.map((d, i) => (
-        <LengthDimension key={d.to} {...d} from={half + 0.8} y={half + (i + 1) * ROW} />
-      ))}
-      {!single && (
+    <ScaleContext value={k}>
+      <svg
+        className="drawing"
+        viewBox={`${-margin} ${-half - top} ${margin + span + margin} ${height}`}
+        style={{ '--k': k } as CSSProperties}
+        role="img"
+        aria-label={t.drawingOf(caliber.name[lang])}
+      >
+        <Shape profile={profile} noseStart={noseStart} />
+        {showHidden && caliber.type === 'cartridge' && <Hidden caliber={caliber} top={-half} />}
+        {showHidden && caliber.type === 'shotshell' && <HiddenShot caliber={caliber} top={-half} />}
+        <line className="axis" x1={-2} x2={length + 2} y1={0} y2={0} />
+        {lengths.map((d, i) => (
+          <LengthDimension key={d.to} {...d} from={half + 0.8 * k} y={half + (i + 1) * ROW * k} />
+        ))}
+        {!single && (
+          <DiameterDimension
+            x={-4 * k}
+            from={-0.6}
+            diameter={maxDiameter}
+            label={`${approx('case.profile')}⌀ ${format(maxDiameter)}`}
+          />
+        )}
         <DiameterDimension
-          x={-4}
-          from={-0.6}
-          diameter={maxDiameter}
-          label={`${approx('case.profile')}⌀ ${format(maxDiameter)}`}
+          x={length + 4 * k}
+          from={noseStart}
+          diameter={front.diameter}
+          label={`${approx(front.field)}⌀ ${format(front.diameter)}`}
         />
-      )}
-      <DiameterDimension
-        x={length + 4}
-        from={noseStart}
-        diameter={front.diameter}
-        label={`${approx(front.field)}⌀ ${format(front.diameter)}`}
-      />
-    </svg>
+      </svg>
+    </ScaleContext>
   )
 }
 
@@ -178,9 +212,9 @@ export function DrawingDefs() {
         viewBox="0 0 6 4"
         refX="6"
         refY="2"
-        markerWidth="1.8"
-        markerHeight="1.2"
-        markerUnits="userSpaceOnUse"
+        // У товщинах лінії (0,12 мм), щоб стрілка росла разом із нею.
+        markerWidth="15"
+        markerHeight="10"
         orient="auto-start-reverse"
       >
         <path d="M0 0L6 2L0 4z" className="arrow" />

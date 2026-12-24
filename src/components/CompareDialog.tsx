@@ -14,7 +14,7 @@ export function CompareDialog({ calibers, onClose }: { calibers: Caliber[]; onCl
       {calibers.map((c) => (
         <figure key={c.id}>
           <figcaption>{c.name[lang]}</figcaption>
-          <Drawing caliber={c} span={span} showHidden={false} />
+          <Drawing caliber={c} span={span} showHidden={false} shared />
         </figure>
       ))}
       <p className="legend">{t.compareHint}</p>

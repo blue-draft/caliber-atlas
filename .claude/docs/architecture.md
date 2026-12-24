@@ -50,6 +50,7 @@ src/App.tsx                → main screen and its state
 
 - `viewBox` is in millimetres. The scale is shared as long as every `Drawing` has the same `span` and on-screen width.
 - `span` is the length of the longest item. `LEFT` and `RIGHT` margins are the same for all.
+- On a phone a single drawing takes the full width, and labels, offsets and thin lines grow by `--k` / `ScaleContext`; in the comparison (`shared`) the scale stays common.
 - `DrawingDefs` (arrowheads) is rendered once per page.
 - Approximate dimensions get a "≈" based on the `approximate` field.
 - Material colors are CSS classes named after the material in `src/styles.css`, with light and dark themes. A new material needs a class.
@@ -77,6 +78,7 @@ src/App.tsx                → main screen and its state
 
 ## Timeline
 
+- Up to 700px wide (`NARROW` in `src/media.ts`, the same limit in `styles.css`) the axis is vertical: year on the left, items one under another, epoch headings stick under the top bar. Same markup, only CSS; rows pass `--start`, `--end`, `--w`, `--h`, and `--mm` is the shared scale, reduced so that the longest item fits.
 - Horizontal axis is years, from the earliest `service.from` rounded down to 50, to the current year. Search does not change the range.
 - One row per caliber, grouped by epoch and ordered by `service.from`. The silhouette starts at `service.from`; the bar spans the service period and ends with an arrow when `service.to` is `null`.
 - From the middle of the axis on, the label moves to the left of the silhouette. A silhouette that would cross the right edge is shifted back to fit; the bar stays exact.

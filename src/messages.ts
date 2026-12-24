@@ -140,7 +140,7 @@ const uk: Messages = {
   model: '3D',
   loading: 'Завантаження…',
   modelHint:
-    'Обертайте мишкою або пальцем, коліщатко змінює відстань. Розмір підігнано під вікно, це не спільний масштаб.',
+    'Обертайте мишкою або пальцем, коліщатко або два пальці змінюють відстань. Розмір підігнано під вікно, це не спільний масштаб.',
   noWebgl: 'Браузер не підтримує 3D (WebGL).',
   drawingOf: (name) => `Креслення: ${name}`,
   modelOf: (name) => `3D-модель: ${name}`,
@@ -275,7 +275,7 @@ const en: Messages = {
   model: '3D',
   loading: 'Loading…',
   modelHint:
-    'Drag with the mouse or a finger to rotate, scroll to zoom. The size is fitted to the window, not to the common scale.',
+    'Drag with the mouse or a finger to rotate, scroll or pinch to zoom. The size is fitted to the window, not to the common scale.',
   noWebgl: 'This browser does not support 3D (WebGL).',
   drawingOf: (name) => `Drawing: ${name}`,
   modelOf: (name) => `3D model: ${name}`,

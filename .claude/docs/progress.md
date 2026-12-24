@@ -17,11 +17,12 @@ Shotshells (12 gauge, .410) are done. Ukraine marks are done (trident on the cas
 
 Code-drawn 3D weapons are in the intro for all five stops (the user liked the style). "Малюк" is drawn without the suppressor, sight and device seen in its photo; its 712 mm length comes from Wikipedia only. The title is flanked by a lineup of atlas calibers; changing numbers and a drafting grid fill the rest. Narrow screens hide the lineup and the numbers (user's decision).
 
+The phone version of the atlas is done (vertical axis, full-screen dialogs, readable drawings), checked only in emulation; the user still has to look at it on a real phone.
+
 Order from here:
 
-1. Mobile version: timeline, card, weapon photos on touch, 3D. Never checked on a phone (the intro only in emulation).
-2. More calibers (goal 50+).
-3. Hosting, last (user's decision; GitHub Pages was suggested).
+1. More calibers (goal 50+).
+2. Hosting, last (user's decision; GitHub Pages was suggested).
 
 Overlaying outlines in the comparison was offered as an optional extra.
 
@@ -40,7 +41,6 @@ Overlaying outlines in the comparison was offered as an optional extra.
 
 - Add the American M193 (1960s) as a separate record? The 5.56 NATO record starts in 1980.
 - Long cartridges near the right edge (.50 BMG, 5.56, .338) are shifted left of their start year.
-- Dimension labels in the dialog are too small on phones; planned for stage 6.
 - Weak data is listed at the end of `data.md`.
 
 ## Working notes

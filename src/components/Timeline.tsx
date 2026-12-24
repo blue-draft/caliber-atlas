@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { epochs, type Caliber } from '../data/schema'
 import { usedByUkraine } from '../data/ukraine'
 import { buildProfile, caseMark, noseStartOf, type Profile } from '../geometry/profile'
@@ -6,7 +7,7 @@ import { serviceYears } from '../labels'
 import { Shape } from './Shape'
 import { TRYZUB_RATIO } from './Tryzub'
 
-/** Єдиний масштаб усіх набоїв на шкалі. */
+/** Єдиний масштаб усіх набоїв на шкалі; те саме число в `--mm` у стилях. */
 export const PX_PER_MM = 3
 
 /** Поле навколо виробу, щоб контур не обрізався, мм. */
@@ -52,17 +53,20 @@ function Row(props: { caliber: Caliber; range: YearRange; onSelect: () => void }
   const labelLeft = start * MIN_WIDTH > LABEL_WIDTH
 
   return (
-    <li className="row">
+    <li
+      className="row"
+      style={{ '--start': start, '--end': end, '--w': w, '--h': h } as CSSProperties}
+    >
+      <span className="row-year" aria-hidden="true">
+        {service.from}
+      </span>
       <button
         type="button"
         className={labelLeft ? 'item label-left' : 'item'}
-        style={{ marginLeft: `min(${start * 100}%, 100% - ${w * PX_PER_MM}px)` }}
         aria-haspopup="dialog"
         onClick={onSelect}
       >
         <svg
-          width={w * PX_PER_MM}
-          height={h * PX_PER_MM}
           viewBox={`${-PAD} ${-h / 2} ${w} ${h}`}
           aria-hidden="true"
         >
@@ -76,15 +80,15 @@ function Row(props: { caliber: Caliber; range: YearRange; onSelect: () => void }
           </span>
         </span>
       </button>
-      <div
-        className={service.to === null ? 'bar ongoing' : 'bar'}
-        style={{ marginLeft: `${start * 100}%`, width: `${(end - start) * 100}%` }}
-      />
+      <div className={service.to === null ? 'bar ongoing' : 'bar'} />
     </li>
   )
 }
 
-/** Шкала років: кожен калібр стоїть на початку служби, смуга показує її тривалість. */
+/**
+ * Шкала років: кожен калібр стоїть на початку служби, смуга показує її тривалість.
+ * На телефоні стилі кладуть її вертикально: рік ліворуч, набої один під одним.
+ */
 export function Timeline(props: {
   calibers: Caliber[]
   range: YearRange

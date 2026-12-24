@@ -2,7 +2,7 @@
 
 Interactive atlas of bullets and cartridges. Each caliber is described by dimensions in JSON; the code builds one profile from them, and the profile produces the 2D drawing (SVG) and the 3D model. Static site: Vite, React, TypeScript, Zod, Three.js, Vitest.
 
-**Status:** stages 1 (data), 2 (geometry, SVG) and 3 (year timeline, 31 calibers) are done. Stage 4 (full caliber card, comparison of 2–4 calibers) is done. Stage 5 (3D model in the card) is done. Stage 6 is in progress: shotshells, Ukraine marks, English and the intro page are done; next are mobile, more calibers, hosting. Update this line when a stage is finished.
+**Status:** stages 1 (data), 2 (geometry, SVG) and 3 (year timeline, 31 calibers) are done. Stage 4 (full caliber card, comparison of 2–4 calibers) is done. Stage 5 (3D model in the card) is done. Stage 6 is in progress: shotshells, Ukraine marks, English, the intro page and the phone version are done; next are more calibers, hosting. Update this line when a stage is finished.
 
 ## Commands
 

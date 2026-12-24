@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { CaliberDialog } from './components/CaliberDialog'
 import { CompareBar, MAX_COMPARED } from './components/CompareBar'
 import { CompareDialog } from './components/CompareDialog'
@@ -6,7 +6,7 @@ import { DrawingDefs } from './components/Drawing'
 import { EquivalentsDialog } from './components/EquivalentsDialog'
 import { Intro } from './components/Intro'
 import { LangMenu } from './components/LangMenu'
-import { PX_PER_MM, Timeline } from './components/Timeline'
+import { Timeline } from './components/Timeline'
 import { Tryzub } from './components/Tryzub'
 import { calibers } from './data'
 import { usedByUkraine } from './data/ukraine'
@@ -66,7 +66,7 @@ export function App() {
         <LangMenu onChange={changeLang} />
       </nav>
       <Intro now={range.to} total={calibers.length} />
-      <main id="atlas">
+      <main id="atlas" style={{ '--longest': span + 1 } as CSSProperties}>
         <DrawingDefs />
         <strong className="site-name">Caliber Atlas</strong>
         <div className="toolbar">
@@ -90,7 +90,7 @@ export function App() {
             {t.shown(visible.length, calibers.length)}
           </span>
           <span className="scale-bar">
-            <i style={{ width: 10 * PX_PER_MM }} /> {t.scale}
+            <i /> {t.scale}
           </span>
         </div>
 

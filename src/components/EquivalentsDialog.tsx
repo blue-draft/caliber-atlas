@@ -3,7 +3,6 @@ import { calibersOf, equivalents, inchToMm } from '../data/equivalents'
 import { useLang } from '../i18n'
 import { Modal } from './Modal'
 
-
 /** Пам'ятка: калібри в дюймах і їхні метричні відповідники. */
 export function EquivalentsDialog({ onClose }: { onClose: () => void }) {
   const { lang, t } = useLang()
@@ -14,7 +13,7 @@ export function EquivalentsDialog({ onClose }: { onClose: () => void }) {
   return (
     <Modal title={t.equivalentsTitle} onClose={onClose}>
       <p>{t.equivalentsIntro}</p>
-      <div className="table-scroll">
+      <div className="table-scroll compact">
         <table>
           <thead>
             <tr>
