@@ -51,10 +51,14 @@
   "weapons": [
     "Luger P08",
     "Browning Hi-Power",
-    "Glock 17",
     "HK MP5",
+    "CZ 75",
     "Beretta 92",
-    "SIG Sauer P320"
+    "Glock 17",
+    "Glock 19",
+    "CZ Scorpion Evo 3",
+    "SIG Sauer P320",
+    "SIG Sauer P365"
   ],
   "description": {
     "uk": "Пістолетний набій Георга Люгера, створений на основі 7,65×21 мм Parabellum. Став найпоширенішим пістолетним набоєм у світі. Показано сучасну оболонкову кулю масою 124 грани.",

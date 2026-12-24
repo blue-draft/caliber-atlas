@@ -1,4 +1,10 @@
 {
+  "AR-15": {
+    "file": "ar-15.jpg",
+    "author": "TheAlphaWolf",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Stag2wi_.jpg"
+  },
   "Accuracy International AWM": {
     "file": "accuracy-international-awm.jpg",
     "author": "Vitaly V. Kuzmin, MathKnight",
@@ -22,6 +28,12 @@
     "author": "United States Marine Corps",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Benelli_m4_2.jpg"
+  },
+  "Beretta 1301": {
+    "file": "beretta-1301.jpg",
+    "author": "Parsecboy",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beretta_1301_Tactical.jpg"
   },
   "Beretta 92": {
     "file": "beretta-92.jpg",
@@ -71,11 +83,35 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Browning_.22.jpg"
   },
+  "CZ 75": {
+    "file": "cz-75.png",
+    "author": "Vidiot savant",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1977_CZ-75.png"
+  },
   "CZ 82": {
     "file": "cz-82.jpg",
     "author": "Asams10",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:CZ_82_IMG_1785_noBg.jpg"
+  },
+  "CZ Bren 2": {
+    "file": "cz-bren-2.jpg",
+    "author": "A209",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:CZ_BREN_2.jpg"
+  },
+  "CZ Bren 2|7-62x39": {
+    "file": "cz-bren-2-762.jpg",
+    "author": "Domenjod",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GIGN_CZ_BREN_2_in_7.62%C3%9739mm.jpg"
+  },
+  "CZ Scorpion Evo 3": {
+    "file": "cz-scorpion-evo-3.jpg",
+    "author": "Land68",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:CZ_SCORPION_EVO_3_A1.jpg"
   },
   "Charleville Model 1777": {
     "file": "charleville-model-1777.jpg",
@@ -125,11 +161,23 @@
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Deagle44.jpg"
   },
+  "FB MSBS Grot": {
+    "file": "fb-msbs-grot.png",
+    "author": "Doxlulzem, Sumek101",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MSB_(both).png"
+  },
   "FN FAL": {
     "file": "fn-fal.jpg",
     "author": "Esquerroa",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:FN-FAL_belgian.jpeg"
+  },
+  "FN FNX-40": {
+    "file": "fn-fnx-40.jpg",
+    "author": "Bradford44",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:FNX-40_left_safe.jpg"
   },
   "FN MAG": {
     "file": "fn-mag.jpg",
@@ -161,11 +209,23 @@
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Glock_17_(6825676904).jpg"
   },
+  "Glock 19": {
+    "file": "glock-19.jpg",
+    "author": "TacticalGuy",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Glock_19_Gen_4_back_(cropped).JPG"
+  },
   "HK G3": {
     "file": "hk-g3.png",
     "author": "Harald Hansen",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_G3_Kunststoffschaft_Display_noBG.png"
+  },
+  "HK G36": {
+    "file": "hk-g36.png",
+    "author": "DomoK",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gewehr_G36_noBG.png"
   },
   "HK MP5": {
     "file": "hk-mp5.jpg",
@@ -197,6 +257,12 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Combater_G27_noBG.png"
   },
+  "HK45": {
+    "file": "hk45.jpg",
+    "author": "Ckindel",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:HK45C_Threaded_Barrel.jpg"
+  },
   "Henry Golden Boy": {
     "file": "henry-golden-boy.jpg",
     "author": "Dcl412",
@@ -215,6 +281,18 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Hotchkiss_8954.JPG"
   },
+  "IWI Tavor X95": {
+    "file": "iwi-tavor-x95.jpg",
+    "author": "TheStriker, MathKnight",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MicroTavorX95MARS-white.jpg"
+  },
+  "Kel-Tec KSG": {
+    "file": "kel-tec-ksg.jpg",
+    "author": "Mesa Tactical",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kel-tec_KSG1.jpg"
+  },
   "Lebel Model 1886": {
     "file": "lebel-model-1886.jpg",
     "author": "Armémuseum (The Swedish Army Museum)",
@@ -232,6 +310,12 @@
     "author": "Armémuseum (The Swedish Army Museum)",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:M1_Garand_rifle_USA_noBG_new.png"
+  },
+  "M110": {
+    "file": "m110.jpg",
+    "author": "Photo Courtesy of PEO Soldier",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:PEO_M110_SASS_Profile.jpg"
   },
   "M14": {
     "file": "m14.jpg",
@@ -335,11 +419,23 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ruger_LCP_380_Pistol.png"
   },
+  "Ruger Mark II": {
+    "file": "ruger-mark-ii.jpg",
+    "author": "Coati077",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruger_Mark_II_Target_22_LR.jpg"
+  },
   "Ruger No. 1": {
     "file": "ruger-no-1.jpg",
     "author": "Arthurrh",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ruger_no1_243_right_open.jpg"
+  },
+  "Ruger Redhawk": {
+    "file": "ruger-redhawk.jpg",
+    "author": "OneMrMom",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Redhawk44wscope.jpg"
   },
   "Ruger Vaquero": {
     "file": "ruger-vaquero.jpg",
@@ -365,6 +461,12 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Sig_Sauer_P320_Modular_Handgun_System.jpg"
   },
+  "SIG Sauer P365": {
+    "file": "sig-sauer-p365.jpg",
+    "author": "Digitallymade",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:SIG_Sauer_P365_left_side.jpg"
+  },
   "Sako TRG-42": {
     "file": "sako-trg-42.jpg",
     "author": "Francis Flinch at English Wikipedia",
@@ -376,6 +478,12 @@
     "author": "Tower [British Ordnance]",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:British_Military_Short_Land_Pattern_Musket.jpg"
+  },
+  "Smith & Wesson Bodyguard 380": {
+    "file": "sw-bodyguard-380.jpg",
+    "author": "Avicennasis",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:S%26W_Bodyguard_.380.jpg"
   },
   "Smith & Wesson M&P15-22": {
     "file": "sw-mp15-22.png",
@@ -406,6 +514,12 @@
     "author": "Kaltduscher",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Smith_%26_Wesson_Model_29_retouched.jpg"
+  },
+  "Smith & Wesson Model 686": {
+    "file": "sw-model-686.jpg",
+    "author": "Stephen Z",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_~Steve_Z~_-_686-2.jpg"
   },
   "Springfield M1903": {
     "file": "springfield-m1903.jpg",
@@ -443,17 +557,35 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Taurus_Judge.jpg"
   },
+  "Taurus TX22": {
+    "file": "taurus-tx22.jpg",
+    "author": "Thornfield Hall",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:TX22_with_magazine.jpg"
+  },
   "Thompson": {
     "file": "thompson.png",
     "author": "National Park Service",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Thompson_submachine_gun_noBG.png"
   },
+  "UAR-10": {
+    "file": "uar-10.jpg",
+    "author": "VoidWanderer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Zbroyar_UAR-10_16_inch,_Kyiv_2021,_02.jpg"
+  },
   "Walther P22": {
     "file": "walther-p22.jpg",
     "author": "Davken1102",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Walther_P22_Corrected.jpg"
+  },
+  "Walther PPK": {
+    "file": "walther-ppk.jpg",
+    "author": "Michael Sullivan",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Walther_PPK-L.jpg"
   },
   "Winchester Model 1887": {
     "file": "winchester-1887.jpg",
@@ -466,6 +598,24 @@
     "author": "Winchester, каталог 1921",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:WncsterCatMod97trench.jpg"
+  },
+  "Zastava M70": {
+    "file": "zastava-m70.jpg",
+    "author": "Srđan Popović",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:M70AB2.jpg"
+  },
+  "vz. 58": {
+    "file": "vz-58.jpg",
+    "author": "Jan Hrdonka",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Sa_58-JH01.jpg"
+  },
+  "«Малюк»": {
+    "file": "maliuk.jpg",
+    "author": "VoidWanderer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vulkan_assault_rifle,_Kyiv_2021,_02.jpg"
   },
   "АК-103": {
     "file": "ak-103.jpg",
@@ -592,5 +742,11 @@
     "author": "Andrey Butko",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:2011._%D0%94%D0%B5%D0%BD%D1%8C_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B_%D0%B4%D0%B5%D1%82%D0%B5%D0%B9_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_016.jpg"
+  },
+  "Форт-17": {
+    "file": "fort-17.jpg",
+    "author": "Andrey Butko",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fort-17.jpg"
   }
 }
