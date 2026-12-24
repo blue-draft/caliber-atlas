@@ -5,7 +5,7 @@ src/data/calibers/*.json   → records
 src/data/schema.ts         → Zod schema and the Caliber type
 src/data/index.ts          → loading and validation, exports calibers
 src/geometry/profile.ts    → dimensions → profile
-src/geometry/hidden.ts     → parts hidden in the case (seated bullet, primer), dashed in Drawing
+src/geometry/hidden.ts     → parts hidden in the case (seated bullet, primer; wad and shot in shotshells), dashed in Drawing
 src/geometry/runs.ts       → splits a profile at creases so 3D edges stay sharp
 src/search.ts              → search (pure function)
 src/labels.ts              → Ukrainian labels, number format, rows of the caliber card
@@ -29,6 +29,7 @@ src/App.tsx                → main screen and its state
 `buildProfile(caliber)` returns `{ length, maxDiameter, parts }`. Each part (`case` or `bullet`) has a material and `[x, radius]` points from base to tip.
 
 - JSON holds diameters, the profile holds radii.
+- A shotshell has two `case` parts: the metal cap and the plastic tube. It has no `bullet`; use `BulletCaliber` where one is required.
 - For a cartridge the bullet is clipped at the case mouth: the part hidden in the case is not drawn.
 - `bulletPoints(bullet)` gives the whole bullet; `volume(points)` gives its volume for the mass check.
 - Geometry does not depend on React or SVG. 3D uses the same points for `LatheGeometry`; do not add separate dimensions for it.

@@ -10,7 +10,7 @@ One caliber = one file, `src/data/calibers/<id>.json`. Files are picked up autom
 | `minie` | Has `boreDiameter`; elongated bullet |
 | `cartridge` | Has `case` and `overallLength` |
 
-The shotshell type is postponed until stage 6.
+Shotshells have the type `shotshell`: `shot` (pellet diameter, total mass) instead of `bullet`, and a `case` with a metal `cap`. `case.profile` describes the closed (folded) shell from SAAMI Z299.2. The powder, wad and primer depth in the drawing are schematic constants in `hidden.ts`, never data.
 
 ## Fields that are easy to get wrong
 
@@ -48,6 +48,7 @@ Photos are optional: a weapon without one is plain text. Only free licenses from
 - `44-henry`: dimensions come from two measured specimens, not a standard.
 - `45-acp`: bullet length was calculated from the mass.
 - `357-magnum`: the bullet is a modern 158-grain semi-wadcutter quoted on a forum, not the 1935 original; the shoulder in front of the nose is not modelled.
+- `12-gauge`, `410-bore`: SAAMI leaves the cap height optional; ours come from a hull listing and from the SAAMI picture.
 - `22-long-rifle`, `380-acp`, `9x18-makarov`, `50-ae`: bullet length was calculated from the mass.
 - `7-62x51-nato`, `40-sw`: bullet length came from a search result; the shop pages could not be opened. The M80 boat tail is not modelled.
 - `44-magnum`: the nose is shortened to fit the maximum cartridge length.

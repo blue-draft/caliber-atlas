@@ -4,7 +4,7 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 ## Done
 
-- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 27 calibers.
+- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 29 calibers.
 - The "Дюйми ↔ мм" button opens a table of inch calibers and their metric counterparts.
 - Clicking a caliber opens a full card: drawing, service years, description, mass, materials, weapons, approximate values and sources.
 - Stage 4: a card has an "add to comparison" button; 2–4 picked calibers open in a dialog with drawings at one scale and a table.
@@ -13,7 +13,7 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 ## Next: stage 6
 
-More calibers (goal 50+), shotshells (12 gauge), mobile version, English interface, hosting. The user wants hosting done last; agree on the order of the rest. Overlaying outlines in the comparison was offered as an optional extra.
+Shotshells (12 gauge, .410) are done. Left: more calibers (goal 50+), mobile version, English interface, hosting. The user wants hosting done last; agree on the order of the rest. Overlaying outlines in the comparison was offered as an optional extra.
 
 ## Decisions made by the user
 

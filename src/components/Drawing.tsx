@@ -1,6 +1,6 @@
-import type { Caliber } from '../data/schema'
+import type { Caliber, Shotshell } from '../data/schema'
 import { buildProfile, noseStartOf } from '../geometry/profile'
-import { hiddenParts } from '../geometry/hidden'
+import { hiddenParts, shotshellParts, shotshellPrimer } from '../geometry/hidden'
 import { formatNumber as format } from '../labels'
 import { Shape } from './Shape'
 
@@ -78,12 +78,36 @@ function Hidden({ caliber, top }: { caliber: Extract<Caliber, { type: 'cartridge
   )
 }
 
+/** Штрихові контури всередині дробового набою: 1 капсуль, 2 порох, 3 пиж, 4 дріб. */
+function HiddenShot({ caliber, top }: { caliber: Shotshell; top: number }) {
+  const { radius, powder, wad, shot, pellets } = shotshellParts(caliber)
+  const { diameter, depth } = shotshellPrimer
+  return (
+    <>
+      <g className="pellets">
+        {pellets.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={caliber.shot.diameter / 2} />
+        ))}
+      </g>
+      <path className="hidden" d={`M0 ${-diameter / 2}H${depth}V${diameter / 2}H0`} />
+      <path
+        className="hidden"
+        d={`M${powder[0]} ${-radius}H${shot[1]}V${radius}H${powder[0]}zM${wad[0]} ${-radius}V${radius}M${shot[0]} ${-radius}V${radius}`}
+      />
+      {[[0, depth], powder, wad, shot].map(([from, to], i) => (
+        <Callout key={i} n={i + 1} x={(from! + to!) / 2} top={top} />
+      ))}
+    </>
+  )
+}
+
 /** Креслення в мм. Масштаб однаковий для всіх, доки однакові `span` і ширина на екрані. */
 export function Drawing(props: { caliber: Caliber; span: number; showHidden?: boolean }) {
   const { caliber, span, showHidden = true } = props
   const profile = buildProfile(caliber)
   const { length, maxDiameter } = profile
-  const { bullet, approximate } = caliber
+  const { approximate } = caliber
+  const single = caliber.type === 'round-ball' || caliber.type === 'minie'
   const half = maxDiameter / 2
   const approx = (field: Caliber['approximate'][number]) => (approximate.includes(field) ? '≈ ' : '')
 
@@ -96,10 +120,16 @@ export function Drawing(props: { caliber: Caliber; span: number; showHidden?: bo
     )
   } else if (caliber.type === 'minie') {
     lengths.push({ to: length, label: approx('bullet.length') + format(length) })
+  } else if (caliber.type === 'shotshell') {
+    lengths.push({ to: length, label: approx('case.profile') + format(length) })
   }
 
+  const front =
+    caliber.type === 'shotshell'
+      ? { diameter: caliber.case.profile.at(-1)![1], field: 'case.profile' as const }
+      : { diameter: caliber.bullet.diameter, field: 'bullet.diameter' as const }
   const noseStart = noseStartOf(caliber, profile)
-  const top = TOP + (showHidden && caliber.type === 'cartridge' ? CALLOUTS : 0)
+  const top = TOP + (showHidden && !single ? CALLOUTS : 0)
   const height = top + TOP + maxDiameter + lengths.length * ROW
 
   return (
@@ -111,11 +141,12 @@ export function Drawing(props: { caliber: Caliber; span: number; showHidden?: bo
     >
       <Shape profile={profile} noseStart={noseStart} />
       {showHidden && caliber.type === 'cartridge' && <Hidden caliber={caliber} top={-half} />}
+      {showHidden && caliber.type === 'shotshell' && <HiddenShot caliber={caliber} top={-half} />}
       <line className="axis" x1={-2} x2={length + 2} y1={0} y2={0} />
       {lengths.map((d, i) => (
         <LengthDimension key={d.to} {...d} from={half + 0.8} y={half + (i + 1) * ROW} />
       ))}
-      {caliber.type === 'cartridge' && (
+      {!single && (
         <DiameterDimension
           x={-4}
           from={-0.6}
@@ -126,8 +157,8 @@ export function Drawing(props: { caliber: Caliber; span: number; showHidden?: bo
       <DiameterDimension
         x={length + 4}
         from={noseStart}
-        diameter={bullet.diameter}
-        label={`${approx('bullet.diameter')}⌀ ${format(bullet.diameter)}`}
+        diameter={front.diameter}
+        label={`${approx(front.field)}⌀ ${format(front.diameter)}`}
       />
     </svg>
   )

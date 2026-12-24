@@ -8,6 +8,7 @@
   --brass: light-dark(#d9b45b, #b8923e);
   --copper: light-dark(#c98258, #ad6a44);
   --lead: light-dark(#a3a9b0, #7c838b);
+  --plastic: light-dark(#c9574c, #9c3b33);
   --steel: light-dark(#bcc2c8, #929aa2);
 }
 
@@ -510,6 +511,7 @@ thead th {
 .copper-jacketed,
 .bimetal-jacketed { fill: var(--copper); }
 .lead { fill: var(--lead); }
+.plastic { fill: var(--plastic); }
 .cupronickel-jacketed,
 .steel { fill: var(--steel); }
 
@@ -536,6 +538,12 @@ thead th {
   stroke: var(--ink);
   stroke-width: 0.2;
   stroke-dasharray: 1 0.6;
+}
+
+.pellets circle {
+  fill: var(--lead);
+  stroke: var(--ink);
+  stroke-width: 0.08;
 }
 
 .callout line {

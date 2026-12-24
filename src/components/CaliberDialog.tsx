@@ -63,6 +63,12 @@ export function CaliberDialog(props: {
               Штрихова лінія показує сховане в гільзі, схематично.
             </p>
           )}
+          {caliber.type === 'shotshell' && (
+            <p className="legend">
+              1 – капсуль, 2 – порох, 3 – пиж, 4 – дріб. Штрихова лінія показує сховане в гільзі,
+              схематично.
+            </p>
+          )}
         </>
       )}
       <p className="service">

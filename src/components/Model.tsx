@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  BoxGeometry,
   CircleGeometry,
   DoubleSide,
   Group,
@@ -16,12 +17,14 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import type { Caliber } from '../data/schema'
-import { hiddenParts } from '../geometry/hidden'
+import { hiddenParts, shotshellPrimer } from '../geometry/hidden'
 import { buildProfile } from '../geometry/profile'
 import { smoothRuns } from '../geometry/runs'
 
 const SEGMENTS = 96
 const FIELD_OF_VIEW = 28
+/** Кількість складок на кінці дробового набою. */
+const FOLDS = 6
 
 const COPPER = { color: 0xc27448, metalness: 1, roughness: 0.32 }
 const BRASS = { color: 0xd6a63f, metalness: 1, roughness: 0.28 }
@@ -33,6 +36,7 @@ const surfaces: Record<string, typeof COPPER> = {
   'bimetal-jacketed': COPPER,
   steel: STEEL,
   'cupronickel-jacketed': { color: 0xc9c8c2, metalness: 1, roughness: 0.3 },
+  plastic: { color: 0xb3261e, metalness: 0, roughness: 0.45 },
   lead: { color: 0x7d838b, metalness: 0.75, roughness: 0.6 },
 }
 
@@ -49,7 +53,24 @@ function buildModel(caliber: Caliber): Group {
       body.add(new Mesh(new LatheGeometry(outline, SEGMENTS), surface))
     }
   }
-  const primer = caliber.type === 'cartridge' && hiddenParts(caliber).primer
+  if (caliber.type === 'shotshell') {
+    // Згин «зіркою» на кінці гільзи, умовно.
+    const crease = caliber.case.profile.at(-1)![1] * 0.44
+    for (let i = 0; i < FOLDS; i++) {
+      const line = new Mesh(
+        new BoxGeometry(crease, 0.05, 0.25),
+        new MeshStandardMaterial({ color: 0x5a100c, roughness: 1 }),
+      )
+      const angle = (i / FOLDS) * Math.PI * 2
+      line.position.set((Math.cos(angle) * crease) / 2, length / 2, (-Math.sin(angle) * crease) / 2)
+      line.rotation.y = angle
+      body.add(line)
+    }
+  }
+  const primer =
+    caliber.type === 'shotshell'
+      ? shotshellPrimer
+      : caliber.type === 'cartridge' && hiddenParts(caliber).primer
   if (primer) {
     const r = primer.diameter / 2
     const cap = new Mesh(new CircleGeometry(r - 0.1, SEGMENTS), new MeshStandardMaterial(STEEL))

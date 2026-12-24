@@ -14,6 +14,7 @@ const approximable = z.enum([
   'boreDiameter',
   'overallLength',
   'case.profile',
+  'case.cap',
   'bullet.diameter',
   'bullet.length',
   'bullet.mass',
@@ -96,18 +97,28 @@ const elongatedBullet = z
 /** Точка зовнішнього профілю гільзи: [відстань від дна, діаметр]. */
 const profilePoint = z.tuple([z.number().nonnegative(), mm])
 
+const caseProfile = z
+  .array(profilePoint)
+  .min(2)
+  .refine((p) => p[0]?.[0] === 0, 'Профіль має починатися від дна (0)')
+  .refine(
+    (p) => p.every((point, i) => i === 0 || point[0] >= p[i - 1]![0]),
+    'Точки профілю мають іти від дна до дульця',
+  )
+
 const cartridgeCase = z.strictObject({
   material: z.enum(['brass', 'copper', 'steel']),
   /** Тип капсуля; `rimfire`: кільцеве запалення, капсуля немає. */
   primer: z.enum(['small', 'large', 'bmg', 'berdan-5.5', 'berdan-6.45', 'rimfire']),
-  profile: z
-    .array(profilePoint)
-    .min(2)
-    .refine((p) => p[0]?.[0] === 0, 'Профіль має починатися від дна (0)')
-    .refine(
-      (p) => p.every((point, i) => i === 0 || point[0] >= p[i - 1]![0]),
-      'Точки профілю мають іти від дна до дульця',
-    ),
+  profile: caseProfile,
+})
+
+/** Гільза дробового набою; профіль описує вже закритий набій, разом із завальцьованим краєм. */
+const shotshellCase = z.strictObject({
+  material: z.enum(['plastic']),
+  /** Металеве дно; висота від дна набою. */
+  cap: z.strictObject({ material: z.enum(['brass', 'steel']), height: mm }),
+  profile: caseProfile,
 })
 
 const common = {
@@ -153,12 +164,29 @@ const cartridgeCaliber = z.strictObject({
   overallLength: mm,
 })
 
+const shotshellCaliber = z.strictObject({
+  ...common,
+  type: z.literal('shotshell'),
+  boreDiameter: mm,
+  /** Типовий заряд дробу: діаметр однієї дробинки й маса всього дробу. */
+  shot: z.strictObject({ material: z.enum(['lead']), diameter: mm, mass: z.number().positive() }),
+  case: shotshellCase,
+})
+
 export const caliberSchema = z
-  .discriminatedUnion('type', [roundBallCaliber, minieCaliber, cartridgeCaliber])
+  .discriminatedUnion('type', [roundBallCaliber, minieCaliber, cartridgeCaliber, shotshellCaliber])
   .superRefine((c, ctx) => {
     const fail = (path: string[], message: string) => ctx.addIssue({ code: 'custom', path, message })
 
     if (c.service.from < c.year) fail(['service', 'from'], 'Служба почалася раніше за появу')
+
+    if (c.type === 'shotshell') {
+      const [endX, endDiameter] = c.case.profile.at(-1)!
+      if (c.case.cap.height >= endX) fail(['case', 'cap'], 'Металеве дно довше за набій')
+      if (endDiameter <= c.boreDiameter) fail(['boreDiameter'], 'Гільза має бути ширшою за канал ствола')
+      if (c.shot.diameter >= c.boreDiameter / 2) fail(['shot', 'diameter'], 'Завеликий дріб')
+      return
+    }
 
     if (c.type !== 'cartridge') {
       if (c.bullet.diameter >= c.boreDiameter)
@@ -176,3 +204,6 @@ export const caliberSchema = z
   })
 
 export type Caliber = z.infer<typeof caliberSchema>
+export type Shotshell = Extract<Caliber, { type: 'shotshell' }>
+/** Усе, що стріляє однією кулею. */
+export type BulletCaliber = Exclude<Caliber, Shotshell>

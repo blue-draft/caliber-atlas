@@ -20,8 +20,8 @@ function edges(points: Point[]): Point[] {
 
 /** Виріб у мм: вісь уздовж x, дно в нулі. `noseStart`: де починається ніс кулі. */
 export function Shape({ profile, noseStart }: { profile: Profile; noseStart: number }) {
-  return profile.parts.map((part) => (
-    <g key={part.kind} className={`part ${part.material}`}>
+  return profile.parts.map((part, i) => (
+    <g key={i} className={`part ${part.material}`}>
       <polygon points={outline(part.points)} />
       {edges(part.points)
         // На носі кулі злами лише від наближення кривої відрізками.

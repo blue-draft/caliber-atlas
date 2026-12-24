@@ -22,12 +22,19 @@ export const equivalents: Equivalent[] = [
   { inch: '.357', metric: '9 мм', nominals: ['.357', '9 mm'] },
   { inch: '.38', metric: '9 мм', nominals: ['.380'], note: 'у .38 Special куля насправді .357' },
   { inch: '.40', metric: '10 мм', nominals: ['.40'] },
+  { inch: '.410', metric: '10,4 мм', nominals: ['.410'], note: 'дробовий, калібр ствола' },
   { inch: '.44', metric: '11 мм', nominals: ['.44'] },
   { inch: '.45', metric: '11,43 мм', nominals: ['.45'] },
   { inch: '.50', metric: '12,7 мм', nominals: ['.50'] },
   { inch: '.577', metric: null, nominals: ['.577'], note: BORE },
   { inch: '.58', metric: null, nominals: ['.58'], note: BORE },
   { inch: '.69', metric: null, nominals: ['.69'], note: BORE },
+  {
+    inch: '.729',
+    metric: '18,5 мм',
+    nominals: ['12 gauge'],
+    note: '12 калібр: дробовий, калібр ствола',
+  },
   { inch: '.75', metric: null, nominals: ['.75'], note: BORE },
 ].sort((a, b) => Number(a.inch) - Number(b.inch))
 

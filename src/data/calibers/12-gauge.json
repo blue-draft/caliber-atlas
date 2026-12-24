@@ -1,0 +1,83 @@
+{
+  "id": "12-gauge",
+  "type": "shotshell",
+  "name": {
+    "uk": "12 калібр",
+    "en": "12 Gauge"
+  },
+  "aliases": [
+    "12 gauge",
+    "12/70",
+    "12×70 мм"
+  ],
+  "epoch": "early-metallic",
+  "year": 1861,
+  "country": "GB",
+  "nominalCaliber": "12 gauge",
+  "boreDiameter": 18.42,
+  "shot": {
+    "material": "lead",
+    "diameter": 2.29,
+    "mass": 31.9
+  },
+  "case": {
+    "material": "plastic",
+    "cap": {
+      "material": "brass",
+      "height": 12
+    },
+    "profile": [
+      [0, 22.5],
+      [1.14, 22.5],
+      [1.83, 20.549],
+      [61.09, 20.24]
+    ]
+  },
+  "service": {
+    "from": 1861,
+    "to": null,
+    "where": {
+      "uk": "мисливці, спортсмени, поліція та армії",
+      "en": "hunters, sport shooters, police and armies"
+    }
+  },
+  "weapons": [
+    "Winchester Model 1887",
+    "Winchester Model 1897",
+    "Remington Model 870",
+    "Mossberg 500",
+    "Сайга-12",
+    "Benelli M4"
+  ],
+  "description": {
+    "uk": "Найпоширеніший дробовий набій. Число 12 означає, що з фунта свинцю виходить 12 куль завширшки з канал ствола. Перші гільзи були латунні та паперові, пластикові поширилися з 1960-х. Показано сучасний набій із дробом № 8.",
+    "en": "The most common shotshell. The number 12 means that a pound of lead makes 12 balls as wide as the bore. Early hulls were brass and paper; plastic ones spread from the 1960s. Shown as a modern shell with No. 8 shot."
+  },
+  "approximate": [
+    "year",
+    "service",
+    "case.cap"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.2-2019, Shotshell",
+      "url": "https://saami.org/wp-content/uploads/2025/09/ANSI-SAAMI-Z299.2-Shotshell-2019-Approved-2025-09-23.pdf",
+      "note": "Розміри закритого набою довжиною 2¾ дюйма, канал ствола, діаметр дробу № 8, заряд 1⅛ унції"
+    },
+    {
+      "title": "Encyclopædia Britannica 1911: Gun",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Gun",
+      "note": "Поява набою центрального запалення в Англії з 1861 року; окремо для 12 калібру рік не вказано"
+    },
+    {
+      "title": "Ballistic Products: Cheddite 12ga 2.75″ hull",
+      "url": "https://www.ballisticproducts.com/Cheddite-12ga-2-3_4-12mm-bag_100/productinfo/139127012",
+      "note": "Висота металевого дна 12 мм; в інших гільз вона інша"
+    },
+    {
+      "title": "Wikipedia: Shotgun cartridge",
+      "url": "https://en.wikipedia.org/wiki/Shotgun_cartridge",
+      "note": "Матеріали гільз, будова, історія"
+    }
+  ]
+}

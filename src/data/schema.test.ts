@@ -22,8 +22,10 @@ describe('записи', () => {
       'springfield-1861',
       '22-short',
       '44-henry',
+      '12-gauge',
       '45-colt',
       '45-70-government',
+      '410-bore',
       '8mm-lebel',
       '22-long-rifle',
       '7-62x54r',
@@ -100,7 +102,7 @@ describe('схема відхиляє', () => {
   it('канавки, що перетинаються або заходять на ніс', () => {
     for (const start of [3, 9]) {
       const c = get('springfield-1861')
-      if (!('length' in c.bullet)) throw new Error('Очікувалася видовжена куля')
+      if (c.type !== 'minie' || !('length' in c.bullet)) throw new Error('Очікувалася видовжена куля')
       c.bullet.grooves![start === 3 ? 1 : 2]!.start = start
       expect(issues(c)).toEqual(['bullet.grooves'])
     }
@@ -112,8 +114,17 @@ describe('схема відхиляє', () => {
     expect(issues({ ...c, service: { ...c.service, to: c.service.from - 1 } })).toEqual(['service'])
   })
 
+  it('дробовий набій із дном, довшим за гільзу, або з кулею', () => {
+    const c = get('12-gauge')
+    if (c.type !== 'shotshell') throw new Error('Очікувався дробовий набій')
+    expect(issues({ ...c, case: { ...c.case, cap: { ...c.case.cap, height: 70 } } })).toEqual(['case.cap'])
+    expect(issues({ ...c, boreDiameter: 21 })).toEqual(['boreDiameter'])
+    expect(caliberSchema.safeParse({ ...c, bullet: cartridge().bullet }).success).toBe(false)
+  })
+
   it('дульнозарядну кулю, більшу за канал ствола', () => {
     const c = get('brown-bess')
+    if (c.type !== 'round-ball') throw new Error('Очікувалася кругла куля')
     c.bullet.diameter = 19.5
     expect(issues(c)).toEqual(['bullet.diameter'])
   })

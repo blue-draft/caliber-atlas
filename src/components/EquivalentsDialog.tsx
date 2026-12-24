@@ -34,7 +34,7 @@ export function EquivalentsDialog({ onClose }: { onClose: () => void }) {
                 </td>
                 <td>
                   {calibersOf(row, calibers)
-                    .map((c) => `${c.name.uk} (${mm(c.bullet.diameter)})`)
+                    .map((c) => `${c.name.uk} (${mm(c.type === 'shotshell' ? c.boreDiameter : c.bullet.diameter)})`)
                     .join('; ') || '–'}
                 </td>
               </tr>

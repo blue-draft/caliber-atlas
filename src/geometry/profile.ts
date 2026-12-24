@@ -1,4 +1,4 @@
-import type { Caliber } from '../data/schema'
+import type { BulletCaliber, Caliber } from '../data/schema'
 
 /** Точка профілю: [відстань уздовж осі, радіус], мм. */
 export type Point = readonly [x: number, r: number]
@@ -16,7 +16,7 @@ export interface Profile {
   parts: ProfilePart[]
 }
 
-type Bullet = Caliber['bullet']
+type Bullet = BulletCaliber['bullet']
 type ElongatedBullet = Extract<Bullet, { length: number }>
 
 const CURVE_STEPS = 48
@@ -76,6 +76,12 @@ export function bulletPoints(bullet: Bullet): Point[] {
   return [...tail, ...grooves, ...nose]
 }
 
+/** Ділить контур гільзи на металеве дно й решту. */
+function splitAt(points: Point[], x: number): [Point[], Point[]] {
+  const right = clipFrom(points, x)
+  return [[...points.filter((p) => p[0] <= x), right[0]!], right]
+}
+
 /** Залишає частину контуру правіше від x. */
 function clipFrom(points: Point[], x: number): Point[] {
   const next = points.findIndex((p) => p[0] > x)
@@ -87,6 +93,20 @@ function clipFrom(points: Point[], x: number): Point[] {
 
 /** Зовнішній профіль: спільна основа для 2D-креслення та 3D-моделі. */
 export function buildProfile(caliber: Caliber): Profile {
+  if (caliber.type === 'shotshell') {
+    const { material, cap, profile } = caliber.case
+    const points = profile.map(([x, d]): Point => [x, d / 2])
+    const [base, tube] = splitAt(points, cap.height)
+    return {
+      length: points.at(-1)![0],
+      maxDiameter: 2 * Math.max(...points.map((p) => p[1])),
+      parts: [
+        { kind: 'case', material: cap.material, points: base },
+        { kind: 'case', material, points: tube },
+      ],
+    }
+  }
+
   const { bullet } = caliber
   const whole = bulletPoints(bullet)
   const bulletLength = whole.at(-1)![0]
@@ -117,7 +137,9 @@ export function buildProfile(caliber: Caliber): Profile {
 }
 
 /** Останнє місце, де куля має повний діаметр: далі починається ніс. */
-export function noseStartOf({ bullet }: Caliber, { length }: Profile): number {
+export function noseStartOf(caliber: Caliber, { length }: Profile): number {
+  if (caliber.type === 'shotshell') return length
+  const { bullet } = caliber
   return 'length' in bullet ? length - bullet.nose.length : length / 2
 }
 

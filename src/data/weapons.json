@@ -17,6 +17,12 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Barrett-MRAD-sniper-rifle-01.png"
   },
+  "Benelli M4": {
+    "file": "benelli-m4.jpg",
+    "author": "United States Marine Corps",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Benelli_m4_2.jpg"
+  },
   "Beretta 92": {
     "file": "beretta-92.jpg",
     "author": "Vitaly V. Kuzmin",
@@ -233,6 +239,12 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:PEO_M4_Carbine_RAS_M68_CCO.png"
   },
+  "M6 Survival Weapon": {
+    "file": "m6-survival.jpg",
+    "author": "Curiosandrelics",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:M6_Survival_Rifle.jpg"
+  },
   "M60": {
     "file": "m60.jpg",
     "author": "TOR",
@@ -263,6 +275,12 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Tac50white1.jpg"
   },
+  "Mossberg 500": {
+    "file": "mossberg-500.png",
+    "author": "Nemo5576",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mossberg_500_2_barrels.png"
+  },
   "NAA-22S": {
     "file": "naa-22s.jpg",
     "author": "Harvey Henkelmann",
@@ -280,6 +298,12 @@
     "author": "M855GT",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Remington_Model_700.JPG"
+  },
+  "Remington Model 870": {
+    "file": "remington-870.jpg",
+    "author": "Burnyburnout",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Remington_870_Wmaster.jpg"
   },
   "Ruger 10/22": {
     "file": "ruger-10-22.jpg",
@@ -419,6 +443,18 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Walther_P22_Corrected.jpg"
   },
+  "Winchester Model 1887": {
+    "file": "winchester-1887.jpg",
+    "author": "Commander Zulu",
+    "license": "Attribution",
+    "page": "https://commons.wikimedia.org/wiki/File:M1887_LH.JPG"
+  },
+  "Winchester Model 1897": {
+    "file": "winchester-1897.jpg",
+    "author": "Winchester, каталог 1921",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:WncsterCatMod97trench.jpg"
+  },
   "АК-103": {
     "file": "ak-103.jpg",
     "author": "Игорь Игнатьев",
@@ -526,6 +562,18 @@
     "author": "Armémuseum (The Swedish Army Museum)",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Simonow_SKS_45_noBG.jpg"
+  },
+  "Сайга-12": {
+    "file": "saiga-12.jpg",
+    "author": "Hrd10",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Saiga_12K.JPG"
+  },
+  "Сайга-410": {
+    "file": "saiga-410.jpg",
+    "author": "Sinodov",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%B9%D0%B3%D0%B0_.410_%D0%9A.JPG"
   },
   "Форт-12": {
     "file": "fort-12.jpg",

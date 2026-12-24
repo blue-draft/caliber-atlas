@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { calibers } from '../data'
 import { buildProfile, bulletPoints, volume } from './profile'
 
-const get = (id: string) => calibers.find((c) => c.id === id)!
+const withBullet = calibers.filter((c) => c.type !== 'shotshell')
+const get = (id: string) => withBullet.find((c) => c.id === id)!
 const bullet = {
   diameter: 10,
   length: 30,
@@ -28,7 +29,8 @@ describe.each(calibers.map((c) => [c.id, c] as const))('профіль %s', (_, 
     }
   })
 
-  it('куля зберігає справжній діаметр і узгоджується зі своєю масою', () => {
+  it.runIf(c.type !== 'shotshell')('куля зберігає справжній діаметр і узгоджується зі своєю масою', () => {
+    if (c.type === 'shotshell') return
     const points = bulletPoints(c.bullet)
     expect(2 * Math.max(...points.map((p) => p[1]))).toBeCloseTo(c.bullet.diameter, 6)
     // Густина за зовнішнім об'ємом: свинець 11.34, менше через канавки й порожнисте дно;
@@ -72,4 +74,11 @@ describe('форми носа', () => {
 it('об’єм кулі збігається з формулою', () => {
   const points = bulletPoints(get('brown-bess').bullet)
   expect(volume(points) / ((Math.PI / 6) * 17.53 ** 3)).toBeCloseTo(1, 2)
+})
+
+it('дробовий набій ділиться на металеве дно й пластикову гільзу без розриву', () => {
+  const [cap, tube] = buildProfile(calibers.find((c) => c.id === '12-gauge')!).parts
+  expect([cap!.material, tube!.material]).toEqual(['brass', 'plastic'])
+  expect(cap!.points.at(-1)).toEqual(tube!.points[0])
+  expect(tube!.points[0]![0]).toBe(12)
 })

@@ -1,0 +1,68 @@
+{
+  "id": "410-bore",
+  "type": "shotshell",
+  "name": {
+    "uk": ".410 калібр",
+    "en": ".410 Bore"
+  },
+  "aliases": [
+    ".410 gauge",
+    "36 gauge"
+  ],
+  "epoch": "early-metallic",
+  "year": 1874,
+  "country": "GB",
+  "nominalCaliber": ".410",
+  "boreDiameter": 10.41,
+  "shot": {
+    "material": "lead",
+    "diameter": 2.29,
+    "mass": 14.2
+  },
+  "case": {
+    "material": "plastic",
+    "cap": {
+      "material": "brass",
+      "height": 9.6
+    },
+    "profile": [
+      [0, 13.59],
+      [1.08, 13.59],
+      [1.6, 12.116],
+      [59.94, 11.73]
+    ]
+  },
+  "service": {
+    "from": 1874,
+    "to": null,
+    "where": {
+      "uk": "полювання на дрібну дичину, навчання, самооборона",
+      "en": "small-game hunting, training and self-defence"
+    }
+  },
+  "weapons": [
+    "M6 Survival Weapon",
+    "Mossberg 500",
+    "Сайга-410",
+    "Taurus Judge"
+  ],
+  "description": {
+    "uk": "Найменший із поширених дробових калібрів. На відміну від 12 калібру, його названо за діаметром ствола в дюймах. Є навіть револьвери під цей набій. Показано сучасний набій із дробом № 8.",
+    "en": "The smallest of the common shotgun calibers. Unlike the 12 gauge, it is named after its bore diameter in inches. Even revolvers are made for it. Shown as a modern shell with No. 8 shot."
+  },
+  "approximate": [
+    "case.cap"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.2-2019, Shotshell",
+      "url": "https://saami.org/wp-content/uploads/2025/09/ANSI-SAAMI-Z299.2-Shotshell-2019-Approved-2025-09-23.pdf",
+      "note": "Розміри закритого набою довжиною 2½ дюйма, канал ствола, діаметр дробу № 8, заряд ½ унції. Висоту металевого дна знято з рисунка, стандарт її не задає."
+    },
+    {
+      "title": "Wikipedia: .410 bore",
+      "url": "https://en.wikipedia.org/wiki/.410_bore",
+      "note": "Рік набою центрального запалення, історія"
+    }
+  ]
+}
