@@ -1,0 +1,85 @@
+{
+  "id": "7-62x51-nato",
+  "type": "cartridge",
+  "name": {
+    "uk": "7,62×51 мм NATO",
+    "en": "7.62×51mm NATO"
+  },
+  "aliases": [
+    ".308 Winchester",
+    "M80"
+  ],
+  "epoch": "modern",
+  "year": 1954,
+  "country": "US",
+  "nominalCaliber": "7.62 mm",
+  "bullet": {
+    "diameter": 7.85,
+    "length": 28.95,
+    "mass": 9.53,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 18.4,
+      "tipDiameter": 1.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 11.47],
+      [0.38, 12.01],
+      [1.37, 12.01],
+      [1.37, 10.39],
+      [2.77, 10.39],
+      [3.84, 11.95],
+      [5.08, 11.946],
+      [39.62, 11.531],
+      [43.475, 8.725],
+      [51.18, 8.725]
+    ]
+  },
+  "overallLength": 71.37,
+  "service": {
+    "from": 1954,
+    "to": null,
+    "where": {
+      "uk": "армії країн НАТО, а як .308 Winchester ще й мисливці",
+      "en": "NATO armies and, as the .308 Winchester, hunters"
+    }
+  },
+  "weapons": [
+    "M14",
+    "FN FAL",
+    "M60",
+    "HK G3",
+    "FN MAG",
+    "HK417"
+  ],
+  "description": {
+    "uk": "Гвинтівковий і кулеметний набій НАТО. Прийшов на зміну .30-06: коротша гільза за майже тієї самої потужності. Цивільна версія зветься .308 Winchester. Показано кулю M80 масою 147 гранів.",
+    "en": "NATO rifle and machine-gun cartridge. It replaced the .30-06 with a shorter case and nearly the same power. The civilian version is the .308 Winchester. Shown with the 147-grain M80 bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.4-2025, Centerfire Rifle",
+      "url": "https://saami.org/wp-content/uploads/2026/10/SAAMI-Z299.4-CFR-2025-Centerfire-Rifle-Approved-2-10-2025-2026-10-21.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою (.308 Winchester). Зовні гільза 7,62×51 мм така сама."
+    },
+    {
+      "title": "Livens Gun Shop: GGG 7.62x51 M80 Ball 147gr",
+      "url": "https://www.livens.co.uk/product/ggg-7-62x51-nato-m80-ball-147gr-ammunition/",
+      "note": "Довжина кулі 28.95 ± 1 мм. Розмірів звуженого хвоста не вказано, його не описано; довжину носа обчислено як для .30-06."
+    },
+    {
+      "title": "Wikipedia: 7.62×51mm NATO",
+      "url": "https://en.wikipedia.org/wiki/7.62×51mm_NATO",
+      "note": "Рік, маса кулі M80 147 гранів, історія"
+    }
+  ]
+}

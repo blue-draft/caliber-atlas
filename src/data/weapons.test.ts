@@ -9,11 +9,18 @@ it('кожне фото має файл, а кожен файл має авто�
 })
 
 it('кожне фото належить зброї з якогось запису', () => {
-  const names = new Set(calibers.flatMap((c) => c.weapons))
-  expect(Object.keys(weaponPhotos).filter((name) => !names.has(name))).toEqual([])
+  const used = new Set(calibers.flatMap((c) => c.weapons.flatMap((w) => [w, `${w}|${c.id}`])))
+  expect(Object.keys(weaponPhotos).filter((key) => !used.has(key))).toEqual([])
+})
+
+it('бере фото під калібр, а без нього загальне', () => {
+  const file = (id: string) => weaponPhoto('Desert Eagle', id)?.file
+  expect(file('357-magnum')).toBe('desert-eagle-357.jpg')
+  expect(file('44-magnum')).toBe('desert-eagle-44.jpg')
+  expect(file('50-ae')).toBe('desert-eagle.jpg')
 })
 
 it('зброя без фото не ламає картку', () => {
-  expect(weaponPhoto('АК-74')?.src).toBeTruthy()
-  expect(weaponPhoto('Невідома')).toBeUndefined()
+  expect(weaponPhoto('АК-74', '5-45x39')?.src).toBeTruthy()
+  expect(weaponPhoto('Невідома', '5-45x39')).toBeUndefined()
 })

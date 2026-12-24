@@ -28,7 +28,7 @@ The shotshell type is postponed until stage 6.
 
 ## Adding a caliber
 
-1. Case: SAAMI drawings (saami.org, Z299.x standards) or C.I.P. (bobp.cip-bobp.org). C.I.P. sheet URLs look like `/uploads/tdcc/tab-i/<name>-en.pdf` (rimless) and `tab-ii` (rimmed); withdrawn ones may be on web.archive.org. Text extracted from the PDFs scrambles dimensions, so render the page to an image and read it visually.
+1. Case: SAAMI drawings (saami.org, Z299.x standards) or C.I.P. (bobp.cip-bobp.org). C.I.P. sheet URLs look like `/uploads/tdcc/tab-i/<name>-en.pdf` (rimless) and `tab-ii` (rimmed), `tab-iv` (pistol, some as `tabivcal-en-page<N>.pdf`; the Wikipedia article usually links the sheet); withdrawn ones may be on web.archive.org. Text extracted from the PDFs scrambles dimensions, so render the page to an image and read it visually.
 2. The drawings give maximum dimensions; record those. Their bullet outline is illustrative only, so the bullet needs its own source.
 3. Calculate bevels and the extractor groove slope from the angles on the drawing.
 4. Historical bullets: look for primary sources (arsenal drawings, museums) rather than seller pages.
@@ -37,7 +37,7 @@ The shotshell type is postponed until stage 6.
 
 ## Weapon photos
 
-Photos are optional: a weapon without one is plain text. Only free licenses from Wikimedia Commons (500 px thumbnails, stored locally); record author, license and file page in `src/data/weapons.json`. Look at every photo before adding it. Commons rate-limits requests: batch titles in one API call, download one by one and honor `retry-after`.
+Photos are optional: a weapon without one is plain text. Only free licenses from Wikimedia Commons (500 px thumbnails, stored locally); record author, license and file page in `src/data/weapons.json`. If a free photo shows the weapon in a specific caliber, add it under the key `<name>|<caliber id>`; the plain name is the fallback. Look at every photo before adding it. Commons rate-limits requests: batch titles in one API call, download one by one and honor `retry-after`.
 
 ## Weak spots in the current data
 
@@ -48,6 +48,9 @@ Photos are optional: a weapon without one is plain text. Only free licenses from
 - `44-henry`: dimensions come from two measured specimens, not a standard.
 - `45-acp`: bullet length was calculated from the mass.
 - `357-magnum`: the bullet is a modern 158-grain semi-wadcutter quoted on a forum, not the 1935 original; the shoulder in front of the nose is not modelled.
+- `22-long-rifle`, `380-acp`, `9x18-makarov`, `50-ae`: bullet length was calculated from the mass.
+- `7-62x51-nato`, `40-sw`: bullet length came from a search result; the shop pages could not be opened. The M80 boat tail is not modelled.
+- `44-magnum`: the nose is shortened to fit the maximum cartridge length.
 - `50-bmg`: bullet length comes from a news article; the boat tail (hidden in the case) was estimated from the mass.
 - `7-62x39`, `5-45x39`, `5-56x45-nato`: these bullets have a boat tail (hidden in the case), but no source gives its size, so it is not modelled.
 - `338-lapua-magnum`: bullet dimensions are an owner's measurements quoted in a search result.

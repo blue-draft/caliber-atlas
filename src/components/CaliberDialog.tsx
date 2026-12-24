@@ -23,7 +23,7 @@ export function CaliberDialog(props: {
   const { caliber, span, compared, compareFull, onToggleCompare, onClose } = props
   const [in3d, setIn3d] = useState(false)
   const photos = caliber.weapons.flatMap((name) => {
-    const photo = weaponPhoto(name)
+    const photo = weaponPhoto(name, caliber.id)
     return photo ? [{ name, ...photo }] : []
   })
 
@@ -73,7 +73,7 @@ export function CaliberDialog(props: {
         {caliberFacts(caliber).map(({ label, value }) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>{label === 'Зброя' ? <WeaponList names={caliber.weapons} /> : value}</dd>
+            <dd>{label === 'Зброя' ? <WeaponList names={caliber.weapons} caliberId={caliber.id} /> : value}</dd>
           </div>
         ))}
       </dl>

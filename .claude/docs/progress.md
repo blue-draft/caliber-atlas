@@ -4,7 +4,7 @@ Last updated: 2026-12-24. Rewrite this file at the end of each work session; kee
 
 ## Done
 
-- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 20 calibers.
+- Stages 1–3: data schema, geometry, SVG drawings, year timeline with search, 27 calibers.
 - The "Дюйми ↔ мм" button opens a table of inch calibers and their metric counterparts.
 - Clicking a caliber opens a full card: drawing, service years, description, mass, materials, weapons, approximate values and sources.
 - Stage 4: a card has an "add to comparison" button; 2–4 picked calibers open in a dialog with drawings at one scale and a table.
@@ -21,6 +21,7 @@ More calibers (goal 50+), shotshells (12 gauge), mobile version, English interfa
 - The drawing opens in a modal dialog.
 - The card drawing shows the primer, powder space and seated bullet as a dashed schematic.
 - The timeline shows the whole period of use, civilian included, not only military service.
+- A weapon photo should show the version in that card's caliber when one exists.
 - 5.45×39mm and .357 Magnum were added to the original list of 18.
 
 ## Open questions

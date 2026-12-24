@@ -1,0 +1,76 @@
+{
+  "id": "9x18-makarov",
+  "type": "cartridge",
+  "name": {
+    "uk": "9×18 мм Макаров",
+    "en": "9×18mm Makarov"
+  },
+  "aliases": [
+    "9mm Makarov",
+    "9×18 ПМ"
+  ],
+  "epoch": "modern",
+  "year": 1951,
+  "country": "SU",
+  "nominalCaliber": "9 mm",
+  "bullet": {
+    "diameter": 9.27,
+    "length": 11.1,
+    "mass": 6.16,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 6.5,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 8.75],
+      [0.6, 9.95],
+      [1.25, 9.95],
+      [1.25, 8.55],
+      [2.25, 8.55],
+      [3.5, 9.95],
+      [18.1, 9.91]
+    ]
+  },
+  "overallLength": 25,
+  "service": {
+    "from": 1951,
+    "to": null,
+    "where": {
+      "uk": "радянська армія та міліція, згодом країни Східної Європи й Україна",
+      "en": "Soviet Army and police, later Eastern Europe and Ukraine"
+    }
+  },
+  "weapons": [
+    "Пістолет Макарова",
+    "АПС",
+    "CZ 82",
+    "ПП-91 «Кедр»",
+    "Форт-12"
+  ],
+  "description": {
+    "uk": "Радянський пістолетний набій, за потужністю між .380 ACP і 9×19 мм. Його куля трохи товща, ніж у 9×19 мм, тому набої не взаємозамінні. Показано оболонкову кулю масою 95 гранів.",
+    "en": "Soviet pistol cartridge, between the .380 ACP and the 9×19mm in power. Its bullet is slightly wider than that of the 9×19mm, so the rounds are not interchangeable. Shown with the 95-grain jacketed bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "C.I.P. TDCC, Tab. IV: 9 mm Makarov",
+      "url": "https://bobp.cip-bobp.org/uploads/tdcc/tab-iv/tabivcal-en-page23.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Wikipedia: 9×18mm Makarov",
+      "url": "https://en.wikipedia.org/wiki/9×18mm_Makarov",
+      "note": "Рік прийняття 1951, маса кулі 95 гранів, історія. Довжину кулі обчислено з маси."
+    }
+  ]
+}

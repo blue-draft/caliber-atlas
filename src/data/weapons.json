@@ -29,6 +29,12 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Beretta950JetfireandClip-Shut.jpg"
   },
+  "Beretta M1934": {
+    "file": "beretta-m1934.jpg",
+    "author": "Askild Antonsen",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beretta_34_(6825664724).jpg"
+  },
   "Browning BAR (мисливська)": {
     "file": "browning-bar-safari.jpg",
     "author": "Arthurrh",
@@ -59,6 +65,12 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Browning_.22.jpg"
   },
+  "CZ 82": {
+    "file": "cz-82.jpg",
+    "author": "Asams10",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:CZ_82_IMG_1785_noBg.jpg"
+  },
   "Charleville Model 1777": {
     "file": "charleville-model-1777.jpg",
     "author": "Rama",
@@ -70,6 +82,12 @@
     "author": "Dkamm at English Wikipedia",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:M1911_and_M1911A1_pistols.JPG"
+  },
+  "Colt Model 1908": {
+    "file": "colt-model-1908.jpg",
+    "author": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "page": "https://commons.wikimedia.org/wiki/File:Frederic_Laboureur_Colt_1903_Pocket_pistol-2013.19.1-IMG_7577-white.jpg"
   },
   "Colt Python": {
     "file": "colt-python.jpg",
@@ -83,6 +101,36 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:1956prime2.jpg"
   },
+  "Desert Eagle": {
+    "file": "desert-eagle.jpg",
+    "author": "Bobbfwed",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DesertEagle_50AE.jpg"
+  },
+  "Desert Eagle|357-magnum": {
+    "file": "desert-eagle-357.jpg",
+    "author": "LWF",
+    "license": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Desert_Eagle_.357_Magnum.jpg"
+  },
+  "Desert Eagle|44-magnum": {
+    "file": "desert-eagle-44.jpg",
+    "author": "Surv1v4l1st",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Deagle44.jpg"
+  },
+  "FN FAL": {
+    "file": "fn-fal.jpg",
+    "author": "Esquerroa",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:FN-FAL_belgian.jpeg"
+  },
+  "FN MAG": {
+    "file": "fn-mag.jpg",
+    "author": "FN Herstal",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:FN_MAG_Machine_Gun_Left.jpg"
+  },
   "FN Minimi": {
     "file": "fn-minimi.jpg",
     "author": "FN Herstal",
@@ -94,6 +142,12 @@
     "author": "Askild Antonsen",
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Glock_17_(6825676904).jpg"
+  },
+  "HK G3": {
+    "file": "hk-g3.png",
+    "author": "Harald Hansen",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_G3_Kunststoffschaft_Display_noBG.png"
   },
   "HK MP5": {
     "file": "hk-mp5.jpg",
@@ -107,11 +161,23 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:HKUMP45.JPG"
   },
+  "HK USP": {
+    "file": "hk-usp.png",
+    "author": "lifesizepotato",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:First-year_H%26K_USP_9mm_(32415150000)_modified.png"
+  },
   "HK416": {
     "file": "hk416.png",
     "author": "Dybdal",
     "license": "CC BY-SA 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:HK416N.png"
+  },
+  "HK417": {
+    "file": "hk417.png",
+    "author": "Wald-Burger8",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Combater_G27_noBG.png"
   },
   "Henry Golden Boy": {
     "file": "henry-golden-boy.jpg",
@@ -149,6 +215,12 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:M1_Garand_rifle_USA_noBG_new.png"
   },
+  "M14": {
+    "file": "m14.jpg",
+    "author": "Sgt. James Stanfield",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:M14_rifle.jpg"
+  },
   "M16A2": {
     "file": "m16a2.jpg",
     "author": "Armémuseum (The Swedish Army Museum)",
@@ -161,6 +233,12 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:PEO_M4_Carbine_RAS_M68_CCO.png"
   },
+  "M60": {
+    "file": "m60.jpg",
+    "author": "TOR",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:M60.jpg"
+  },
   "Magnum Research BFR": {
     "file": "magnum-research-bfr.jpg",
     "author": "Arthurrh",
@@ -172,6 +250,12 @@
     "author": "Elshad",
     "license": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Marlin_Model_1894_Classic_.357_Magnum.jpg"
+  },
+  "Marlin Model 60": {
+    "file": "marlin-model-60.jpg",
+    "author": "Nemo5576",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Marlin_Model_60_22LR.JPG"
   },
   "McMillan TAC-50": {
     "file": "mcmillan-tac-50.jpg",
@@ -197,11 +281,23 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Remington_Model_700.JPG"
   },
+  "Ruger 10/22": {
+    "file": "ruger-10-22.jpg",
+    "author": "ATF",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruger_10-22.jpg"
+  },
   "Ruger GP100": {
     "file": "ruger-gp100.jpg",
     "author": "Gordon Gartrell",
     "license": "CC BY-SA 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ruger_GP100_.357_Stainless.jpg"
+  },
+  "Ruger LCP": {
+    "file": "ruger-lcp.png",
+    "author": "Cyberstarboy",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruger_LCP_380_Pistol.png"
   },
   "Ruger No. 1": {
     "file": "ruger-no-1.jpg",
@@ -221,6 +317,12 @@
     "license": "CC BY-SA 2.0 fr",
     "page": "https://commons.wikimedia.org/wiki/File:SIG220-Morges_two_sides.jpg"
   },
+  "SIG Sauer P238": {
+    "file": "sig-sauer-p238.jpg",
+    "author": "DGaw",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sig-sauer-P238.jpg"
+  },
   "SIG Sauer P320": {
     "file": "sig-sauer-p320.jpg",
     "author": "Digitallymade",
@@ -239,6 +341,18 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:British_Military_Short_Land_Pattern_Musket.jpg"
   },
+  "Smith & Wesson M&P15-22": {
+    "file": "sw-mp15-22.png",
+    "author": "Scarafax",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:M%26P15-22.png"
+  },
+  "Smith & Wesson M&P40": {
+    "file": "sw-mp40.jpg",
+    "author": "Parsecboy, Georgfotoart",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:S%26W_M%26P_.40_left_side_b.jpg"
+  },
   "Smith & Wesson Model 1": {
     "file": "smith-wesson-model-1.jpg",
     "author": "Mikehelms",
@@ -250,6 +364,12 @@
     "author": "Stephen Z",
     "license": "CC BY-SA 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_~Steve_Z~_-_S%5EW_Pre_27_Six_Inch_(4).jpg"
+  },
+  "Smith & Wesson Model 29": {
+    "file": "sw-model-29.jpg",
+    "author": "Kaltduscher",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Smith_%26_Wesson_Model_29_retouched.jpg"
   },
   "Springfield M1903": {
     "file": "springfield-m1903.jpg",
@@ -293,6 +413,12 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Thompson_submachine_gun_noBG.png"
   },
+  "Walther P22": {
+    "file": "walther-p22.jpg",
+    "author": "Davken1102",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Walther_P22_Corrected.jpg"
+  },
   "АК-103": {
     "file": "ak-103.jpg",
     "author": "Игорь Игнатьев",
@@ -329,6 +455,12 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:AKS74U_(noBG).jpg"
   },
+  "АПС": {
+    "file": "stechkin-aps.jpg",
+    "author": "Vitaly V. Kuzmin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stechkin_APS.jpg"
+  },
   "Гвинтівка Мосіна": {
     "file": "mosin-nagant.png",
     "author": "Armémuseum (The Swedish Army Museum)",
@@ -352,6 +484,18 @@
     "author": "MKFI",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:7,62_KK_PKM_Helsinki_2012.JPG"
+  },
+  "ПП-91 «Кедр»": {
+    "file": "pp-91-kedr.jpg",
+    "author": "Vitaly V. Kuzmin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%9F-91_%D0%9A%D0%B5%D0%B4%D1%80_-_%D0%9E%D0%A1%D0%9D_%D0%A1%D0%B0%D1%82%D1%83%D1%80%D0%BD_04.jpg"
+  },
+  "Пістолет Макарова": {
+    "file": "makarov-pm.png",
+    "author": "Razumhak",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%82_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.png"
   },
   "РПК": {
     "file": "rpk.png",
@@ -382,5 +526,11 @@
     "author": "Armémuseum (The Swedish Army Museum)",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Simonow_SKS_45_noBG.jpg"
+  },
+  "Форт-12": {
+    "file": "fort-12.jpg",
+    "author": "Andrey Butko",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2011._%D0%94%D0%B5%D0%BD%D1%8C_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B_%D0%B4%D0%B5%D1%82%D0%B5%D0%B9_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_016.jpg"
   }
 }

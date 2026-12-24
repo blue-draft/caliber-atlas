@@ -11,9 +11,9 @@ interface Preview {
 }
 
 /** Назви зброї; фото з'являється після наведення, фокуса або дотику. */
-export function WeaponList({ names }: { names: string[] }) {
+export function WeaponList({ names, caliberId }: { names: string[]; caliberId: string }) {
   const [preview, setPreview] = useState<Preview>()
-  const photo = preview && weaponPhoto(preview.name)
+  const photo = preview && weaponPhoto(preview.name, caliberId)
 
   const show = (name: string, target: HTMLElement) => {
     const { left, top } = target.getBoundingClientRect()
@@ -26,7 +26,7 @@ export function WeaponList({ names }: { names: string[] }) {
     <ul className="weapons">
       {names.map((name) => (
         <li key={name}>
-          {weaponPhoto(name) ? (
+          {weaponPhoto(name, caliberId) ? (
             <button
               type="button"
               onMouseEnter={(e) => show(name, e.currentTarget)}

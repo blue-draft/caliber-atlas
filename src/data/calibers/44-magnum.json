@@ -1,0 +1,78 @@
+{
+  "id": "44-magnum",
+  "type": "cartridge",
+  "name": {
+    "uk": ".44 Magnum",
+    "en": ".44 Magnum"
+  },
+  "aliases": [
+    ".44 Remington Magnum",
+    "10.9×33mmR"
+  ],
+  "epoch": "modern",
+  "year": 1956,
+  "country": "US",
+  "nominalCaliber": ".44",
+  "bullet": {
+    "diameter": 10.97,
+    "length": 19.66,
+    "mass": 16.2,
+    "material": "lead",
+    "nose": {
+      "shape": "cone",
+      "length": 8.25,
+      "tipDiameter": 7.24
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 12.5],
+      [0.4, 13.06],
+      [1.52, 13.06],
+      [1.52, 11.608],
+      [5.08, 11.605],
+      [30.48, 11.585],
+      [32.64, 11.583]
+    ]
+  },
+  "overallLength": 40.89,
+  "service": {
+    "from": 1956,
+    "to": null,
+    "where": {
+      "uk": "мисливці й цивільна зброя",
+      "en": "hunters and civilian arms"
+    }
+  },
+  "weapons": [
+    "Smith & Wesson Model 29",
+    "Ruger Super Blackhawk",
+    "Desert Eagle"
+  ],
+  "description": {
+    "uk": "Потужний револьверний набій на основі .44 Special. Його поява багато в чому заслуга мисливця й письменника Елмера Кіта. Показано свинцеву кулю його конструкції масою 250 гранів.",
+    "en": "Powerful revolver cartridge based on the .44 Special. It owes much to the hunter and writer Elmer Keith. Shown with a 250-grain lead bullet of his design."
+  },
+  "approximate": [
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": "Розміри гільзи, діаметр свинцевої кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Handloader: .44 Magnum (Pet Loads)",
+      "url": "https://www.handloadermagazine.com/44-magnum-pet-loads",
+      "note": "Куля Кіта (Lyman 429421): довжина .774, притуплення .285–.290 дюйма, 250 гранів. Ніс там .420 дюйма, на кресленні його вкорочено під найбільшу довжину набою; уступ перед ним не описано."
+    },
+    {
+      "title": "Wikipedia: .44 Magnum",
+      "url": "https://en.wikipedia.org/wiki/.44_Magnum",
+      "note": "Рік, історія"
+    }
+  ]
+}

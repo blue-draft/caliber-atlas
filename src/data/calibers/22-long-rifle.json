@@ -1,0 +1,76 @@
+{
+  "id": "22-long-rifle",
+  "type": "cartridge",
+  "name": {
+    "uk": ".22 Long Rifle",
+    "en": ".22 Long Rifle"
+  },
+  "aliases": [
+    ".22 LR",
+    "5.6×15mmR"
+  ],
+  "epoch": "early-metallic",
+  "year": 1887,
+  "country": "US",
+  "nominalCaliber": ".22",
+  "bullet": {
+    "diameter": 5.73,
+    "length": 11.5,
+    "mass": 2.59,
+    "material": "lead",
+    "nose": {
+      "shape": "round",
+      "length": 5,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "rimfire",
+    "profile": [
+      [0, 6.3],
+      [0.11, 6.84],
+      [0.38, 7.06],
+      [0.71, 7.06],
+      [0.98, 6.84],
+      [1.09, 6.3],
+      [1.09, 5.74],
+      [15.57, 5.74]
+    ]
+  },
+  "overallLength": 25.4,
+  "service": {
+    "from": 1887,
+    "to": null,
+    "where": {
+      "uk": "спортивна стрільба, навчання й полювання на дрібну дичину",
+      "en": "target shooting, training and small-game hunting"
+    }
+  },
+  "weapons": [
+    "Marlin Model 60",
+    "Ruger 10/22",
+    "Walther P22",
+    "Smith & Wesson M&P15-22"
+  ],
+  "description": {
+    "uk": "Набій кільцевого запалення з довшою гільзою, ніж у .22 Short. Тихий, дешевий і майже без віддачі, тому з нього часто починають вчитися стріляти. Показано свинцеву кулю масою 40 гранів.",
+    "en": "Rimfire cartridge with a longer case than the .22 Short. Quiet, cheap and nearly recoil-free, so many people learn to shoot with it. Shown with the 40-grain lead bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.1-R2026, Rimfire",
+      "url": "https://saami.org/wp-content/uploads/2026/05/SAAMI-Z299.1-R2026-Rimfire-FINAL-Approved-2026-05-08.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Wikipedia: .22 Long Rifle",
+      "url": "https://en.wikipedia.org/wiki/.22_Long_Rifle",
+      "note": "Рік, маса кулі 40 гранів, історія. Довжину кулі обчислено з маси; вужчий хвостик у гільзі не описано."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "50-ae",
+  "type": "cartridge",
+  "name": {
+    "uk": ".50 Action Express",
+    "en": ".50 Action Express"
+  },
+  "aliases": [
+    ".50 AE",
+    "12.7×33mmRB"
+  ],
+  "epoch": "modern",
+  "year": 1988,
+  "country": "US",
+  "nominalCaliber": ".50",
+  "bullet": {
+    "diameter": 12.75,
+    "length": 16.7,
+    "mass": 19.44,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 7.87,
+      "tipDiameter": 7.5
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "large",
+    "profile": [
+      [0, 12.55],
+      [0.38, 13.08],
+      [1.52, 13.08],
+      [1.52, 11.68],
+      [2.49, 11.68],
+      [3.75, 13.8],
+      [5.08, 13.792],
+      [30.48, 13.465],
+      [32.64, 13.437]
+    ]
+  },
+  "overallLength": 40.51,
+  "service": {
+    "from": 1988,
+    "to": null,
+    "where": {
+      "uk": "цивільна зброя, спортивна стрільба й полювання",
+      "en": "civilian arms, target shooting and hunting"
+    }
+  },
+  "weapons": [
+    "Desert Eagle"
+  ],
+  "description": {
+    "uk": "Один із найпотужніших серійних пістолетних набоїв, відомий завдяки Desert Eagle. Фланець вужчий за гільзу, майже як у .44 Magnum. Куля завтовшки як у .50 BMG, але це зовсім інший, набагато слабший набій. Показано оболонкову кулю масою 300 гранів.",
+    "en": "One of the most powerful production pistol cartridges, known for the Desert Eagle. Its rim is narrower than the case, nearly the size of the .44 Magnum rim. The bullet is about as wide as that of the .50 BMG, but the round is entirely different and far weaker. Shown with a 300-grain jacketed bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Wikipedia: .50 Action Express",
+      "url": "https://en.wikipedia.org/wiki/.50_Action_Express",
+      "note": "Рік, маса кулі 300 гранів, історія. Довжину кулі обчислено з маси."
+    }
+  ]
+}

@@ -25,16 +25,23 @@ describe('записи', () => {
       '45-colt',
       '45-70-government',
       '8mm-lebel',
+      '22-long-rifle',
       '7-62x54r',
       '9x19-parabellum',
       '45-acp',
       '30-06-springfield',
+      '380-acp',
       '50-bmg',
       '357-magnum',
       '7-62x39',
+      '9x18-makarov',
+      '7-62x51-nato',
+      '44-magnum',
       '5-45x39',
       '5-56x45-nato',
+      '50-ae',
       '338-lapua-magnum',
+      '40-sw',
     ])
   })
 

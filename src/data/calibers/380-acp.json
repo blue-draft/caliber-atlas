@@ -1,0 +1,78 @@
+{
+  "id": "380-acp",
+  "type": "cartridge",
+  "name": {
+    "uk": ".380 ACP",
+    "en": ".380 ACP"
+  },
+  "aliases": [
+    ".380 Auto",
+    "9mm Short",
+    "9×17mm",
+    "9mm Kurz"
+  ],
+  "epoch": "smokeless",
+  "year": 1908,
+  "country": "US",
+  "nominalCaliber": ".380",
+  "bullet": {
+    "diameter": 9.06,
+    "length": 11.4,
+    "mass": 6.16,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "round",
+      "length": 7,
+      "tipDiameter": 0
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 8.96],
+      [0.38, 9.5],
+      [1.14, 9.5],
+      [1.14, 8.36],
+      [1.78, 8.36],
+      [3.34, 9.5],
+      [5.08, 9.497],
+      [17.27, 9.474]
+    ]
+  },
+  "overallLength": 24.99,
+  "service": {
+    "from": 1908,
+    "to": null,
+    "where": {
+      "uk": "цивільна зброя, до Другої світової також армії кількох країн Європи",
+      "en": "civilian arms, before World War II also several European armies"
+    }
+  },
+  "weapons": [
+    "Colt Model 1908",
+    "Beretta M1934",
+    "Ruger LCP",
+    "SIG Sauer P238"
+  ],
+  "description": {
+    "uk": "Набій Джона Браунінга для невеликих кишенькових пістолетів. Куля того ж калібру, що й у 9×19 мм, але гільза коротша й набій слабший. Показано оболонкову кулю масою 95 гранів.",
+    "en": "John Browning's cartridge for small pocket pistols. The bullet has the same caliber as the 9×19mm, but the case is shorter and the round weaker. Shown with the 95-grain jacketed bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "Wikipedia: .380 ACP",
+      "url": "https://en.wikipedia.org/wiki/.380_ACP",
+      "note": "Рік, маса кулі 95 гранів, історія. Довжину кулі обчислено з маси."
+    }
+  ]
+}

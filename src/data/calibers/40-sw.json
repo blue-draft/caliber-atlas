@@ -1,0 +1,80 @@
+{
+  "id": "40-sw",
+  "type": "cartridge",
+  "name": {
+    "uk": ".40 S&W",
+    "en": ".40 S&W"
+  },
+  "aliases": [
+    ".40 Smith & Wesson",
+    "10×22mm"
+  ],
+  "epoch": "modern",
+  "year": 1990,
+  "country": "US",
+  "nominalCaliber": ".40",
+  "bullet": {
+    "diameter": 10.17,
+    "length": 14.35,
+    "mass": 11.66,
+    "material": "copper-jacketed",
+    "nose": {
+      "shape": "ogive",
+      "length": 6.5,
+      "tipDiameter": 7
+    }
+  },
+  "case": {
+    "material": "brass",
+    "primer": "small",
+    "profile": [
+      [0, 10.06],
+      [0.51, 10.77],
+      [1.4, 10.77],
+      [1.4, 8.81],
+      [2.54, 8.81],
+      [3.52, 10.77],
+      [5.08, 10.77],
+      [20.27, 10.747],
+      [21.59, 10.74]
+    ]
+  },
+  "overallLength": 28.83,
+  "service": {
+    "from": 1990,
+    "to": null,
+    "where": {
+      "uk": "поліція США й цивільна зброя",
+      "en": "US police and civilian arms"
+    }
+  },
+  "weapons": [
+    "HK USP",
+    "Smith & Wesson M&P40"
+  ],
+  "description": {
+    "uk": "Вкорочена версія 10mm Auto, створена після перестрілки ФБР у Маямі 1986 року. Довго була популярна в американській поліції. Показано оболонкову кулю з плоским носом масою 180 гранів.",
+    "en": "A shortened 10mm Auto, created in the aftermath of the 1986 FBI Miami shootout. Long popular with US police. Shown with the 180-grain flat-nosed jacketed bullet."
+  },
+  "approximate": [
+    "bullet.length",
+    "bullet.nose"
+  ],
+  "sources": [
+    {
+      "title": "ANSI/SAAMI Z299.3-2022, Centerfire Pistol & Revolver",
+      "url": "https://saami.org/wp-content/uploads/2025/05/SAAMI-Z299.3-2022-Centerfire-Pistol-Revolver-Approved-12-13-2022.pdf",
+      "note": "Розміри гільзи, найбільший діаметр кулі, найбільша довжина набою"
+    },
+    {
+      "title": "SIG Sauer: 40S&W 180gr Elite Ball FMJ",
+      "url": "https://www.sigsauer.com/40s-w-180gr-elite-ball-fmj.html",
+      "note": "Довжина кулі 14.351 мм"
+    },
+    {
+      "title": "Wikipedia: .40 S&W",
+      "url": "https://en.wikipedia.org/wiki/.40_S&W",
+      "note": "Рік, маса кулі 180 гранів, історія"
+    }
+  ]
+}
